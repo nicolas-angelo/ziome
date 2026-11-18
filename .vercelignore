@@ -1,0 +1,7 @@
+archive/
+.agents/
+.aws/
+.codex/
+.git/
+node_modules/
+.next/
