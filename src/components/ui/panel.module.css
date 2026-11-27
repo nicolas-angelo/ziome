@@ -1,0 +1,41 @@
+.panel {
+  position: relative;
+  overflow: hidden;
+  --panel-loading-color: var(--primary);
+}
+.current {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--panel-loading-color) 3%, transparent);
+}
+.current::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--panel-loading-color),
+    transparent
+  );
+  animation: panel-current 1.2s ease-in-out infinite;
+}
+@keyframes panel-current {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(390%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .current::after {
+    animation: none;
+    width: 100%;
+  }
+}

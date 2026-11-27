@@ -7,12 +7,13 @@
     "includes": [
       "**",
       "!archive",
+      "!backup",
       "!public",
       "!.next",
       "!node_modules",
       "!.vercel",
       "!.codex-attachments",
-      "!package-lock.json",
+      "!bun.lock",
       "!next-env.d.ts"
     ]
   },
@@ -34,7 +35,16 @@
   },
   "overrides": [
     {
-      "includes": ["app/page.tsx"],
+      "includes": ["src/app/globals.css"],
+      "linter": {
+        "rules": {
+          "complexity": { "noImportantStyles": "off" },
+          "style": { "noDescendingSpecificity": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["src/app/page.tsx", "src/app/story/page.tsx"],
       "linter": {
         "rules": {
           "a11y": {
@@ -45,5 +55,10 @@
         }
       }
     }
-  ]
+  ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
 }

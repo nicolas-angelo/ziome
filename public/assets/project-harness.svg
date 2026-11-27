@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
 <defs>
-<radialGradient id="field"><stop stop-color="#254c34" stop-opacity=".65"/><stop offset="1" stop-color="#080f0a"/></radialGradient>
+<radialGradient id="field"><stop stop-color="#254c3f" stop-opacity=".65"/><stop offset="1" stop-color="#080f0d"/></radialGradient>
 </defs>
-<rect width="640" height="320" fill="#080f0a"/><rect width="640" height="320" fill="url(#field)"/>
+<rect width="640" height="320" fill="#080f0d"/><rect width="640" height="320" fill="url(#field)"/>
 <!-- Restrained flight marks frame the emblem. -->
-<g stroke="#5fa77d" stroke-width="2" stroke-linecap="round" opacity=".45"><path d="M175 114l28-26M420 239l29-27M176 237l18-17M441 103l19-18"/></g>
+<g stroke="#5fa78f" stroke-width="2" stroke-linecap="round" opacity=".45"><path d="M175 114l28-26M420 239l29-27M176 237l18-17M441 103l19-18"/></g>
 <g transform="translate(319 156) rotate(30) translate(-319 -156)">
 <!-- Backpack silhouette and twin rounded tanks. -->
-<path d="M253 120Q220 119 212 146L211 196Q213 214 234 218L265 207L281 145Z" fill="#5d7d69" stroke="#0b1710" stroke-width="5" stroke-linejoin="round"/>
-<path d="M232 133Q217 139 220 159L226 193Q230 207 244 201L253 194L243 140Z" fill="#adc5b4"/>
-<path d="M218 171L247 161" stroke="#294a35" stroke-width="6"/>
-<path d="M217 204L231 215L222 230L206 221Z" fill="#6df0ac" stroke="#0b1710" stroke-width="4"/>
+<path d="M253 120Q220 119 212 146L211 196Q213 214 234 218L265 207L281 145Z" fill="#5d7d72" stroke="#0b1713" stroke-width="5" stroke-linejoin="round"/>
+<path d="M232 133Q217 139 220 159L226 193Q230 207 244 201L253 194L243 140Z" fill="#adc5bd"/>
+<path d="M218 171L247 161" stroke="#294a3f" stroke-width="6"/>
+<path d="M217 204L231 215L222 230L206 221Z" fill="#6df0c4" stroke="#0b1713" stroke-width="4"/>
 <!-- Static exhaust streak, no flickering flames. -->
-<path d="M211 227L207 247L195 240L189 278L222 243L216 242L225 231Z" fill="#63dc9a" opacity=".8"/>
-<path d="M212 232L202 260L218 239Z" fill="#d5f7e4"/>
+<path d="M211 227L207 247L195 240L189 278L222 243L216 242L225 231Z" fill="#63dcb4" opacity=".8"/>
+<path d="M212 232L202 260L218 239Z" fill="#d5f7ec"/>
 <!-- Far arm and bent boots. -->
-<path d="M324 182Q347 181 357 204L362 218Q362 230 352 232Q341 231 339 219L331 206L317 207Z" fill="#70c992" stroke="#0b1710" stroke-width="5"/>
-<path d="M284 222L286 246L270 258Q258 261 253 251Q249 241 260 235L264 218Z" fill="#a8ceba" stroke="#0b1710" stroke-width="5" stroke-linejoin="round"/>
-<path d="M308 225L320 246L306 264Q298 272 289 266Q281 258 289 249L294 241L287 227Z" fill="#e0eee4" stroke="#0b1710" stroke-width="5"/>
-<path d="M255 250L269 257M289 263L302 269" stroke="#61e5a2" stroke-width="6" stroke-linecap="round"/>
+<path d="M324 182Q347 181 357 204L362 218Q362 230 352 232Q341 231 339 219L331 206L317 207Z" fill="#70c9ab" stroke="#0b1713" stroke-width="5"/>
+<path d="M284 222L286 246L270 258Q258 261 253 251Q249 241 260 235L264 218Z" fill="#a8cec1" stroke="#0b1713" stroke-width="5" stroke-linejoin="round"/>
+<path d="M308 225L320 246L306 264Q298 272 289 266Q281 258 289 249L294 241L287 227Z" fill="#e0eee9" stroke="#0b1713" stroke-width="5"/>
+<path d="M255 250L269 257M289 263L302 269" stroke="#61e5b9" stroke-width="6" stroke-linecap="round"/>
 <!-- Compact spacesuit, edged in green with a visible shoulder strap. -->
-<path d="M263 161Q289 149 318 168L330 207Q329 230 306 236L280 233Q258 224 253 203Z" fill="#cfdfd3" stroke="#0b1710" stroke-width="5"/>
-<path d="M263 167L274 162L301 229L288 234Z" fill="#244631"/>
-<rect x="274" y="195" width="15" height="18" rx="3" fill="#75aa89" stroke="#122a1c" stroke-width="3" transform="rotate(-22 281 204)"/>
+<path d="M263 161Q289 149 318 168L330 207Q329 230 306 236L280 233Q258 224 253 203Z" fill="#cfdfda" stroke="#0b1713" stroke-width="5"/>
+<path d="M263 167L274 162L301 229L288 234Z" fill="#24463b"/>
+<rect x="274" y="195" width="15" height="18" rx="3" fill="#75aa98" stroke="#122a22" stroke-width="3" transform="rotate(-22 281 204)"/>
 <!-- Near arm reaching forward. -->
-<path d="M266 176Q250 173 240 187L230 202Q226 214 237 219Q247 222 252 210L262 199L278 195" fill="#e0eee4" stroke="#0b1710" stroke-width="5" stroke-linejoin="round"/>
-<path d="M230 202Q226 214 237 219Q247 222 252 210L246 204Z" fill="#66d99a"/>
+<path d="M266 176Q250 173 240 187L230 202Q226 214 237 219Q247 222 252 210L262 199L278 195" fill="#e0eee9" stroke="#0b1713" stroke-width="5" stroke-linejoin="round"/>
+<path d="M230 202Q226 214 237 219Q247 222 252 210L246 204Z" fill="#66d9b3"/>
 <!-- Helmet turned into the direction of flight. -->
 <g transform="rotate(-50 323 111)">
-<path d="M266 148C242 110 257 64 295 49C335 33 381 55 388 96C396 134 374 165 342 174C312 183 281 171 266 148Z" fill="#e6f2e9" stroke="#0b1710" stroke-width="5"/>
-<path d="M273 75Q294 45 327 47" fill="none" stroke="#6ee5a3" stroke-width="8" stroke-linecap="round"/>
-<path d="M263 108Q282 77 323 77Q363 77 385 102L383 129Q358 143 323 140Q289 139 267 124Z" fill="#09160f" stroke="#345a40" stroke-width="2"/>
-<path d="M285 90L302 85L317 133L300 130Z" fill="#b9e4cc" opacity=".9"/>
-<path d="M326 83L334 84L348 134L339 136Z" fill="#5f9a77" opacity=".45"/>
-<path d="M343 146Q364 144 380 133Q371 159 345 168Q333 171 322 169Z" fill="#98b9a5"/>
-<ellipse cx="264" cy="132" rx="10" ry="14" fill="#3f7955" stroke="#0b1710" stroke-width="4"/>
-<svg x="352" y="145" width="10" height="19" viewBox="600 200 800 1600"><path fill="#254c34" d="M 874.335938 1023.640625 C 874.335938 1173.453125 951.757812 1251.386719 1106.601562 1257.4375 C 1177.226562 1260.46875 1233.71875 1281.40625 1276.085938 1320.25 C 1323 1364.636719 1346.460938 1426.679688 1346.460938 1506.375 C 1346.460938 1580.53125 1323.507812 1640.554688 1277.601562 1686.453125 C 1235.234375 1728.828125 1178.234375 1750.015625 1106.601562 1750.015625 L 1106.601562 1579.765625 C 1141.914062 1579.765625 1165.371094 1572.453125 1176.976562 1557.828125 C 1189.578125 1542.691406 1195.882812 1525.539062 1195.882812 1506.375 C 1195.882812 1487.207031 1189.324219 1470.5625 1176.210938 1456.4375 C 1159.5625 1437.269531 1136.359375 1427.6875 1106.601562 1427.6875 C 804.964844 1427.6875 653.898438 1293.007812 653.398438 1023.640625 C 652.886719 785.058594 778.234375 584.054688 1029.445312 420.625 L 673.070312 420.625 L 673.070312 250.375 L 1335.867188 250.375 L 1335.867188 420.625 C 1028.179688 611.292969 874.335938 812.296875 874.335938 1023.640625 Z M 1478.125 1427.6875 "/></svg>
+<path d="M266 148C242 110 257 64 295 49C335 33 381 55 388 96C396 134 374 165 342 174C312 183 281 171 266 148Z" fill="#e6f2ee" stroke="#0b1713" stroke-width="5"/>
+<path d="M273 75Q294 45 327 47" fill="none" stroke="#6ee5bd" stroke-width="8" stroke-linecap="round"/>
+<path d="M263 108Q282 77 323 77Q363 77 385 102L383 129Q358 143 323 140Q289 139 267 124Z" fill="#091612" stroke="#345a4d" stroke-width="2"/>
+<path d="M285 90L302 85L317 133L300 130Z" fill="#b9e4d6" opacity=".9"/>
+<path d="M326 83L334 84L348 134L339 136Z" fill="#5f9a86" opacity=".45"/>
+<path d="M343 146Q364 144 380 133Q371 159 345 168Q333 171 322 169Z" fill="#98b9ae"/>
+<ellipse cx="264" cy="132" rx="10" ry="14" fill="#3f7966" stroke="#0b1713" stroke-width="4"/>
+<svg x="352" y="145" width="10" height="19" viewBox="600 200 800 1600"><path fill="#254c3f" d="M 874.335938 1023.640625 C 874.335938 1173.453125 951.757812 1251.386719 1106.601562 1257.4375 C 1177.226562 1260.46875 1233.71875 1281.40625 1276.085938 1320.25 C 1323 1364.636719 1346.460938 1426.679688 1346.460938 1506.375 C 1346.460938 1580.53125 1323.507812 1640.554688 1277.601562 1686.453125 C 1235.234375 1728.828125 1178.234375 1750.015625 1106.601562 1750.015625 L 1106.601562 1579.765625 C 1141.914062 1579.765625 1165.371094 1572.453125 1176.976562 1557.828125 C 1189.578125 1542.691406 1195.882812 1525.539062 1195.882812 1506.375 C 1195.882812 1487.207031 1189.324219 1470.5625 1176.210938 1456.4375 C 1159.5625 1437.269531 1136.359375 1427.6875 1106.601562 1427.6875 C 804.964844 1427.6875 653.898438 1293.007812 653.398438 1023.640625 C 652.886719 785.058594 778.234375 584.054688 1029.445312 420.625 L 673.070312 420.625 L 673.070312 250.375 L 1335.867188 250.375 L 1335.867188 420.625 C 1028.179688 611.292969 874.335938 812.296875 874.335938 1023.640625 Z M 1478.125 1427.6875 "/></svg>
 </g>
 </g>
 </svg>

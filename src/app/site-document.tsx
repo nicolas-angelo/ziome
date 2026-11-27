@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import { Geist, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { socialImage } from "@/lib/social-image";
+import { FloatingMenu } from "./components/floating-menu";
+import { SiteFooter } from "./components/site-footer";
+import { SiteHeader } from "./components/site-header";
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const ioskeleyMono = localFont({
+  src: [
+    { path: "./fonts/ioskeley/IoskeleyMono-Regular.ttf", weight: "400" },
+    { path: "./fonts/ioskeley/IoskeleyMono-Medium.ttf", weight: "500" },
+    { path: "./fonts/ioskeley/IoskeleyMono-SemiBold.ttf", weight: "600" },
+    { path: "./fonts/ioskeley/IoskeleyMono-Bold.ttf", weight: "700" },
+  ],
+  variable: "--font-ioskeley-mono",
+  display: "swap",
+});
+
+export const siteMetadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://zonos-ai.vercel.app",
+  ),
+  title: "Zonos - Open, AI Native Tools",
+  description:
+    "Proactive by nature, durable by design, and yours to extend. Run Zonos anywhere and everywhere.",
+  openGraph: {
+    title: "Zonos - Open, AI Native Tools",
+    description:
+      "Proactive by nature, durable by design, and yours to extend. Run Zonos anywhere and everywhere.",
+    siteName: "Zonos",
+    images: [socialImage],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [socialImage],
+    title: "Zonos - Open, AI Native Tools",
+    description:
+      "Proactive by nature, durable by design, and yours to extend. Run Zonos anywhere and everywhere.",
+  },
+  icons: {
+    icon: [
+      {
+        url: "/favicon.ico?v=2",
+        sizes: "16x16 32x32 48x48",
+        type: "image/x-icon",
+      },
+      { url: "/favicon-32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/zonos-mark.svg?v=2", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-touch-icon.png?v=2",
+  },
+};
+
+export function SiteDocument({
+  children,
+  theme,
+}: Readonly<{ children: React.ReactNode; theme: "home" | "microsite" }>) {
+  return (
+    <html
+      lang="en"
+      data-site-theme={theme}
+      data-colorway={theme === "home" ? "midnight" : "mint"}
+      className={`${geist.variable} ${jetbrainsMono.variable} ${theme === "home" ? ioskeleyMono.variable : ""}`}
+    >
+      <body>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+        <FloatingMenu />
+      </body>
+    </html>
+  );
+}

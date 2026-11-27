@@ -1,5 +1,6 @@
-(()=>{
-const track=document.querySelector('.sector-track');if(!track)return;
+window.initZonosStorySectors=()=>{
+const controller=new AbortController();const listen=(target,type,handler,options={})=>target.addEventListener(type,handler,{...options,signal:controller.signal});
+const track=document.querySelector('.sector-track');if(!track)return()=>{};
 const cards=[...track.querySelectorAll('.sector-card')],prev=document.querySelector('.sector-prev'),next=document.querySelector('.sector-next'),position=document.querySelector('.sector-position'),progress=document.querySelector('.sector-progress span');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0;
@@ -12,7 +13,9 @@ progress.style.width=(track.clientWidth/(track.scrollWidth)*100)+'%';
 progress.style.transform='translateX('+(track.scrollLeft/track.clientWidth*100)+'%)';
 }
 function move(dir){const target=Math.max(0,Math.min(cards.length-1,current+dir));track.scrollTo({left:cards[target].offsetLeft-track.offsetLeft,behavior:reduced.matches?'instant':'smooth'});}
-prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
-track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}});
-track.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(track);update();
-})();
+listen(prev,'click',()=>move(-1));listen(next,'click',()=>move(1));
+listen(track,'keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}});
+listen(track,'scroll',update,{passive:true});const observer=new ResizeObserver(update);observer.observe(track);update();
+return()=>{controller.abort();observer.disconnect()};
+};
+

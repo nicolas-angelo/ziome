@@ -2,6 +2,10 @@ archive/
 .agents/
 .aws/
 .codex/
+.codex-attachments/
+plans/
 .git/
 node_modules/
 .next/
+
+backup/

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 248" fill="none">
+  <defs>
+    <linearGradient id="groove" x1=".05" y1=".1" x2=".95" y2=".85">
+      <stop stop-color="#adb6bc" stop-opacity=".08"/><stop offset=".28" stop-color="#a5afb6" stop-opacity=".56"/>
+      <stop offset=".62" stop-color="#adb7bc" stop-opacity=".34"/><stop offset="1" stop-color="#a1acb2" stop-opacity=".08"/>
+    </linearGradient>
+    <g id="flutes" stroke-linecap="round">
+      <path d="M32.0 140.0 C38.0 89.0 81.0 42.0 141.0 46.0 S228.0 94.0 210.0 116.0"/>
+      <path d="M33.6 143.3 C39.0 92.0 84.0 46.0 142.7 49.3 S226.0 95.0 207.9 116.4"/>
+      <path d="M35.2 146.6 C40.0 95.0 87.0 50.0 144.4 52.6 S224.0 96.0 205.8 116.8"/>
+      <path d="M36.8 149.9 C41.0 98.0 90.0 54.0 146.1 55.9 S222.0 97.0 203.7 117.2"/>
+      <path d="M38.4 153.2 C42.0 101.0 93.0 58.0 147.8 59.2 S220.0 98.0 201.6 117.6"/>
+      <path d="M40.0 156.5 C43.0 104.0 96.0 62.0 149.5 62.5 S218.0 99.0 199.5 118.0"/>
+      <path d="M41.6 159.8 C44.0 107.0 99.0 66.0 151.2 65.8 S216.0 100.0 197.4 118.4"/>
+      <path d="M43.2 163.1 C45.0 110.0 102.0 70.0 152.9 69.1 S214.0 101.0 195.3 118.8"/>
+    </g>
+    <g id="relief">
+      <use href="#flutes" stroke="white" stroke-width="2.3" transform="translate(.5 1.5)"/>
+      <use href="#flutes" stroke="url(#groove)" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <use href="#relief"/>
+  <use href="#relief" transform="translate(320 248) rotate(180)"/>
+</svg>

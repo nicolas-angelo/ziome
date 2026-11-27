@@ -1,0 +1,815 @@
+.section {
+  --background: var(--comparison-background, var(--light-background));
+  --foreground: var(--comparison-foreground, var(--light-foreground));
+  --card: var(--comparison-card, var(--light-card));
+  --secondary: var(--comparison-secondary, var(--light-secondary));
+  --muted-foreground: var(
+    --comparison-muted-foreground,
+    var(--light-muted-foreground)
+  );
+  --label: var(--comparison-label, var(--light-label));
+  --primary: var(--comparison-primary, var(--light-primary));
+  --primary-foreground: var(
+    --comparison-primary-foreground,
+    var(--light-primary-foreground)
+  );
+  --border: var(--comparison-border, var(--light-border));
+  --cut-depth: var(--section-cut-depth);
+  --cut-inset: clamp(24px, 7.5vw, 120px);
+  position: relative;
+  padding: 100px 5% 90px;
+  background: var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+}
+.section::before {
+  content: "";
+  position: absolute;
+  top: calc(1px - var(--cut-depth));
+  left: 0;
+  width: 100%;
+  height: var(--cut-depth);
+  background: var(--background);
+  clip-path: polygon(
+    0 0,
+    var(--cut-inset) 0,
+    calc(var(--cut-inset) + var(--cut-depth)) 100%,
+    calc(100% - var(--cut-inset) - var(--cut-depth)) 100%,
+    calc(100% - var(--cut-inset)) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  pointer-events: none;
+}
+
+.inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.inner > div:first-child {
+  max-width: 850px;
+}
+.inner > div:first-child > div:last-child {
+  max-width: 650px;
+}
+.proactivityCallout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 76px);
+  margin-top: clamp(48px, 7vw, 96px);
+}
+.proactivityFigure {
+  margin: 0;
+  padding: 20px 0 0;
+}
+.proactivityFigure figcaption {
+  max-width: 29ch;
+  margin: 12px auto 0;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .proactivityCallout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.demoToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 52px 0 18px;
+  min-height: 0;
+}
+.mobileViews {
+  display: none;
+  margin: 0;
+}
+.playback {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 16px auto 0;
+  max-width: 960px;
+}
+.playback button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+}
+.playback svg {
+  width: 15px;
+  height: 15px;
+}
+.playback button:hover {
+  color: var(--primary);
+  background: var(--secondary);
+}
+.windows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.demo {
+  min-width: 0;
+}
+.window {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--background) 78%, var(--card));
+  box-shadow: var(--comparison-shadow, var(--light-window-shadow));
+}
+.demo:not([data-kind="other"]) .window {
+  border-color: var(--border);
+}
+.windowBar {
+  height: 36px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: color-mix(in srgb, var(--card) 35%, var(--background));
+  border-bottom: 1px solid var(--border);
+}
+.windowApp {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.windowApp svg {
+  width: 14px;
+  height: 14px;
+}
+.chatMark {
+  color: var(--label);
+  font-size: 16px;
+}
+.windowContents {
+  height: clamp(250px, 35svh, 320px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.conversation {
+  min-height: 0;
+  flex: 1;
+  padding: 24px 18px 16px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.thinking {
+  display: flex;
+  align-items: center;
+  margin: 22px 3px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.thinking i {
+  font-style: normal;
+  animation: breathe 1s ease-in-out infinite;
+}
+.thinking i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.thinking i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.scopePicker {
+  flex-shrink: 0;
+  min-width: 0;
+  margin: 0 10px 8px;
+  padding: 6px 10px 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--card) 50%, var(--background));
+  animation: arrive 0.35s ease both;
+}
+.scopePicker legend {
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.scopeOption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  cursor: default;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.fakeRadio {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--label);
+  border-radius: 50%;
+  background: transparent;
+}
+.scopeOption .recommended {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--secondary);
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.composerTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.composerTools > svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted-foreground);
+}
+.planBadge {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 6px;
+  color: var(--label);
+  background: var(--secondary);
+  font-size: 9px;
+  line-height: 1.5;
+}
+.waiting {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.waitingMark {
+  font-size: 30px;
+  opacity: 0.3;
+}
+.userMessage {
+  max-width: 95%;
+  margin-left: auto;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 3px 14px;
+  background: var(--secondary);
+  animation: arrive 0.35s ease both;
+}
+.messageLabel {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.userMessage p,
+.agentReply p {
+  margin: 8px 0 11px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+.issueReference {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: 11px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.issueReference svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.toolCall {
+  margin: 20px 0;
+  padding: 10px 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  animation: arrive 0.35s ease both;
+}
+.toolCall > svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.toolCall > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.toolCall span {
+  font-size: 11px;
+  color: var(--foreground);
+}
+.toolCall code {
+  font: 9px / 1.4 var(--font-code);
+  color: var(--muted-foreground);
+}
+.toolCall .toolCheck {
+  width: 13px;
+  margin-left: auto;
+  color: var(--primary);
+}
+.loadingDot {
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: breathe 1s ease-in-out infinite;
+}
+.agentReply {
+  animation: arrive 0.35s ease both;
+  padding: 0 3px;
+}
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 34px;
+  margin: 0 10px 10px;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 35%, transparent);
+}
+.composerText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.placeholder {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  opacity: 0.65;
+}
+.composer > .placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.send {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--foreground) 9%, var(--background));
+  color: var(--muted-foreground);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+.send[data-flash="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transition-duration: 0.12s;
+}
+.send svg {
+  width: 15px;
+  height: 15px;
+}
+.messageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  animation: arrive 0.35s ease both;
+  pointer-events: none;
+}
+.messageActions button {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: default;
+}
+.primaryAction {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.messageActions .secondaryAction {
+  color: var(--foreground);
+  background: transparent;
+  border-color: var(--border);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--secondary);
+}
+.avatar svg {
+  height: 17px;
+  width: 9px;
+  color: var(--primary);
+}
+.appBadge {
+  display: inline-block;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font: 8px / 1.6 var(--font-code);
+  letter-spacing: 0.4px;
+  color: var(--muted-foreground);
+  background: var(--secondary);
+}
+.slackConversation {
+  flex: 1;
+  min-height: 0;
+  padding: 0 14px 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.dayRule {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  flex-shrink: 0;
+  margin: 12px 14px 10px;
+}
+.dayRule > span {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.dayRule::before,
+.dayRule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+.slackMessage {
+  display: flex;
+  gap: 9px;
+  animation: arrive 0.35s ease both;
+}
+.slackMessage > .avatar {
+  width: 25px;
+  height: 25px;
+}
+.slackMessageContent {
+  flex: 1;
+  min-width: 0;
+}
+.sender {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 25px;
+}
+.sender strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.sender time {
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.slackMessageContent > p {
+  margin: 3px 0 12px;
+  color: var(--foreground);
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.composerHint {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.notification {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--card);
+  box-shadow: var(--comparison-shadow, var(--light-toast-shadow));
+  opacity: 0;
+  transform: translateY(-14px) scale(0.97);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.notification[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.notification > svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.notification > div {
+  min-width: 0;
+}
+.notificationTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.notificationTitle strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.notificationTitle span {
+  font-size: 9px;
+  color: var(--muted-foreground);
+}
+.notification p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  margin: 5px 0 0;
+}
+.caret[data-active="true"] {
+  display: inline-block;
+  margin-left: 2px;
+  height: 11px;
+  width: 1px;
+  background: var(--primary);
+  animation: blink 0.8s steps(2) infinite;
+  vertical-align: -1px;
+}
+.windows[data-paused="true"] .caret,
+.windows[data-paused="true"] .loadingDot,
+.windows[data-paused="true"] .thinking i {
+  animation-play-state: paused;
+}
+.screenReaderSummary {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.playback button:focus-visible,
+.mobileViews button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1050px) {
+  .windows {
+    gap: 15px;
+  }
+  .slackMessage {
+    gap: 7px;
+  }
+  .slackConversation {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .conversation {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 56px 6% 56px;
+  }
+  .desktopBreak {
+    display: none;
+  }
+  .demoToolbar {
+    margin-top: 32px;
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+  .mobileViews {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    min-width: 0;
+  }
+  .mobileViews button {
+    min-width: 0;
+    width: 100%;
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground);
+    padding: 8px 9px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .mobileViews button[aria-pressed="true"] {
+    color: var(--foreground);
+    background: var(--secondary);
+    box-shadow: 0 1px 3px #0003;
+  }
+  .playback {
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .playback button {
+    width: 28px;
+    height: 32px;
+    border-color: transparent;
+  }
+  .windows {
+    display: block;
+  }
+  .demo[data-selected="false"] {
+    display: none;
+  }
+  .window {
+    border-radius: 18px;
+  }
+  .conversation {
+    padding: 24px 18px 16px;
+  }
+  .slackConversation {
+    padding: 0 15px 10px;
+  }
+  .scopeOption {
+    min-height: 26px;
+    font-size: 11px;
+  }
+  .scopePicker legend {
+    font-size: 13px;
+  }
+  .slackMessage {
+    gap: 10px;
+  }
+  .slackMessage > .avatar {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section *,
+  .section *::before,
+  .section *::after {
+    animation: none;
+    transition: none;
+  }
+  .section .caret[data-active] {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 760px) {
+  .mobileViews {
+    flex: none;
+    width: auto;
+    min-width: 320px;
+  }
+}
+
+.windowTools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted-foreground);
+}
+.windowTools svg {
+  width: 15px;
+  height: 15px;
+}
+.plainLink {
+  color: var(--comparison-link, #197d99);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  pointer-events: none;
+}
+.issueCard {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 245px);
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--background);
+}
+.issueCardIcon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #18191c;
+}
+.issueCardIcon svg {
+  width: 20px;
+  height: 20px;
+}
+.issueCard > div {
+  display: grid;
+  gap: 2px;
+  font-size: 11px;
+}
+.issueCard strong {
+  font-weight: 500;
+  color: var(--foreground);
+}
+.issueCard > div > span {
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+
+.issueCardIcon svg {
+  filter: grayscale(1) brightness(0) invert(1);
+}
