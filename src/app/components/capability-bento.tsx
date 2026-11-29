@@ -5,51 +5,23 @@ import {
   Linear,
   Stripe,
   Slack,
-  ResendDark,
   Sentry,
 } from "@ridemountainpig/svgl-react";
 import {
+  IconAdjustmentsHorizontal,
   IconCheck,
   IconMail,
   IconMinus,
   IconMcp,
   IconSearch,
-  IconShieldCheck,
   IconTarget,
   IconWebhook,
 } from "@tabler/icons-react";
-import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useId, useState } from "react";
 import { ZonosIcon } from "@/components/icons/zonos";
 import { BentoCard, BentoGrid } from "@/components/ui/bento";
 import styles from "./capability-bento.module.css";
-import { proactivityModes } from "./proactivity-modes";
-
-function useVisibleAnimation() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [running, setRunning] = useState(false);
-  useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    const sync = () =>
-      setRunning(visible && !motion.matches && !document.hidden);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        sync();
-      },
-      { threshold: 0.2 },
-    );
-    if (ref.current) observer.observe(ref.current);
-    motion.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, []);
-  return { ref, running };
-}
+import { useVisibleAnimation } from "./use-visible-animation";
 
 const goalEvents = [
   {
@@ -169,68 +141,6 @@ function GoalVisual() {
   );
 }
 
-const dialTicks = Array.from({ length: 33 }, (_, index) => ({
-  angle: index * 3.75 - 60,
-  major: index % 8 === 0,
-}));
-
-export function ProactivityVisual() {
-  const { ref, running } = useVisibleAnimation();
-
-  return (
-    <div
-      ref={ref}
-      data-running={running}
-      className={styles.proactivityVisual}
-      role="img"
-      aria-label={proactivityModes
-        .map((mode) => `${mode.label}: ${mode.description}`)
-        .join(" ")}
-    >
-      <div className={styles.dialInstrument} aria-hidden="true">
-        <div className={styles.dialLabels}>
-          {proactivityModes.map((mode) => (
-            <span key={mode.label}>{mode.label}</span>
-          ))}
-        </div>
-        <div className={styles.dialAssembly}>
-          <svg
-            className={styles.dialScale}
-            viewBox="0 0 220 220"
-            fill="none"
-            aria-hidden="true"
-          >
-            {dialTicks.map((tick) => (
-              <path
-                key={tick.angle}
-                d={tick.major ? "M110 13V22" : "M110 14V19"}
-                transform={`rotate(${tick.angle} 110 110)`}
-              />
-            ))}
-            {[-60, 0, 60].map((angle) => (
-              <circle
-                key={angle}
-                className={styles.dialStop}
-                cx="110"
-                cy="26"
-                r="2.8"
-                transform={`rotate(${angle} 110 110)`}
-              />
-            ))}
-          </svg>
-          <div className={styles.dialTrack} />
-          <div className={styles.dialKnob}>
-            <div className={styles.dialFace}>
-              <span className={styles.dialIndicator} />
-              <ZonosIcon />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function MemoryVisual() {
   const { ref, running } = useVisibleAnimation();
   return (
@@ -253,7 +163,7 @@ function MemoryVisual() {
           <strong>Checkout retries</strong>
           <span>Reuse the same idempotency key.</span>
         </div>
-        <div className={styles.memoryFileFront}>Project memory</div>
+        <div className={styles.memoryFileFront} />
       </div>
     </div>
   );
@@ -379,19 +289,22 @@ function InboxVisual() {
         className={`${styles.inboxEnvelope} ${styles.inboxEnvelopeFront}`}
         aria-hidden="true"
       >
+        <span className={styles.inboxFlap} />
+        <div className={styles.inboxLetterSlot}>
+          <div className={styles.inboxMessage}>
+            <span className={styles.inboxMessageIcon}>
+              <IconMail size={19} stroke={1.6} />
+            </span>
+            <div>
+              <small>Account setup</small>
+              <strong>Your API key is ready</strong>
+            </div>
+          </div>
+        </div>
         <span className={styles.inboxSeal}>
           <ZonosIcon />
         </span>
         <span className={styles.inboxAddress}>agent-01@agentmail.to</span>
-      </div>
-      <div className={styles.inboxMessage} aria-hidden="true">
-        <span className={styles.inboxMessageIcon}>
-          <IconMail size={19} stroke={1.6} />
-        </span>
-        <div>
-          <small>Account setup</small>
-          <strong>Your API key is ready</strong>
-        </div>
       </div>
     </div>
   );
@@ -400,39 +313,31 @@ function InboxVisual() {
 function PaymentsVisual() {
   const { ref, running } = useVisibleAnimation();
   return (
-    <div
-      className={styles.paymentScene}
-      ref={ref}
-      data-running={running}
-      role="img"
-      aria-label="A Marketing virtual Visa card has a $25 per-purchase limit. A $20 Resend Pro subscription is marked paid."
-    >
-      <div className={styles.paymentNotice} aria-hidden="true">
-        <span className={styles.noticeIcon}>
-          <ResendDark />
-        </span>
-        <span className={styles.noticeMerchant}>
-          <strong>Pro Subscription</strong>
-          <small>Resend</small>
-        </span>
-        <span className={styles.noticeTotal}>
-          $20.00
-          <small>
-            <span className={styles.approvalMedallion}>
-              <IconCheck />
-            </span>
-            Paid
-          </small>
-        </span>
+    <div ref={ref} className={styles.paymentScene} data-running={running} role="img"
+      aria-label="The agent wallet includes a virtual card, auto-pay, a $25 spending limit, Browserbase and AgentMail as allowed tools, and two example purchases: $0.06 for a 30-minute Browserbase session and $2.00 to create an AgentMail inbox.">
+      <div className={styles.agentPayCard} aria-hidden="true">
+        <i className={styles.payChip} />
+        <small><i />Auto-pay</small>
       </div>
-      <span className={styles.paymentSeal} aria-hidden="true">
-        <IconShieldCheck />
-      </span>
-      <div className={styles.marketingVisa} aria-hidden="true">
-        <span>Marketing</span>
-        <small className={styles.cardLimit}>$25 per purchase</small>
-        <ZonosIcon />
-        <img src="/brands/visa-white.svg" alt="" />
+      <div className={styles.spendingCap} aria-hidden="true">
+        <IconAdjustmentsHorizontal /><b>$25</b> cap
+      </div>
+      <div className={styles.payAllowlist} aria-hidden="true">
+        <img src="/brands/browserbase.svg" alt="" />
+        <img src="/brands/agentmail.png" alt="" />
+        <IconCheck />
+      </div>
+      <div className={styles.payActivity} aria-hidden="true">
+        <ul>
+          <li>
+            <span>Browserbase<small>30-minute session</small></span>
+            <b>−$0.06</b>
+          </li>
+          <li>
+            <span>AgentMail<small>Inbox creation</small></span>
+            <b>−$2.00</b>
+          </li>
+        </ul>
       </div>
     </div>
   );
@@ -454,15 +359,15 @@ export function CapabilityBento() {
         </div>
       </BentoCard>
       <BentoCard className={`${styles.card} ${styles.context}`}>
+        <div className={styles.cardArtwork}>
+          <MemoryVisual />
+        </div>
         <div className={styles.copy}>
           <h3>Memory that carries forward</h3>
           <p>
             Give agents a place to keep decisions, past work, and lessons learned
             so the next task can build on the last.
           </p>
-        </div>
-        <div className={styles.cardArtwork}>
-          <MemoryVisual />
         </div>
       </BentoCard>
       <BentoCard className={`${styles.card} ${styles.inbox}`}>

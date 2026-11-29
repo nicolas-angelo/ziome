@@ -1,46 +1,49 @@
-import { CapabilityBento, ProactivityVisual } from "./capability-bento";
+import { CapabilityBento } from "./capability-bento";
 import styles from "./proactive-runtime.module.css";
 import { SectionHeading } from "./section-heading";
+import { Eyebrow, Heading, Lead } from "./typography";
 
 export function ProactiveRuntime() {
   return (
     <section
       className={styles.section}
+      data-home-divider=""
       aria-labelledby="proactive-title"
       id="proactive-runtime"
       data-nav-theme="light"
     >
       <div className={styles.inner}>
-        <SectionHeading
-          className="[&_.eyebrow]:font-semibold"
-          eyebrow="First principles"
-          id="proactive-title"
-          title="What makes an agent independent?"
-          description="We think an agent should start with goals, memory, an inbox, and a wallet. Zonos brings those pieces together so you can build more capable agents faster."
-        />
-        <CapabilityBento />
-        <div className={styles.proactivityCallout}>
+        <header className={styles.editorial}>
+          <Eyebrow className="font-semibold">First principles</Eyebrow>
+          <Heading as="h2" id="proactive-title">
+            New primitives for more capable agents.
+          </Heading>
+          <div className={styles.manifesto}>
+            <Lead className="lg:mt-0">
+              Modern agents need real identity, spending power, long-horizon
+              goals, and real-time awareness.
+            </Lead>
+            <Lead className="mt-4">
+              You shouldn't have to build that foundation from scratch—so we
+              made it native in one open framework.
+            </Lead>
+          </div>
+        </header>
+        <section
+          className={styles.essentials}
+          aria-labelledby="essentials-title"
+        >
           <SectionHeading
             as="h3"
             className="[&_.eyebrow]:font-semibold"
-            eyebrow="SIGNAL-DRIVEN. GOAL-AWARE."
-            title={
-              <>
-                You set the objective.
-                <br />
-                They find the way.
-              </>
-            }
-            description="Zonos grounds agents in your goals and connects them to what’s happening, giving them the judgment to find useful work and the initiative to carry it forward."
+            align="center"
+            eyebrow="The essentials"
+            id="essentials-title"
+            title="What ships with Zonos"
+            description="Goals, memory, an inbox, a wallet, and live signals—unified in one framework so you start building real agency from day one."
           />
-          <figure className={styles.proactivityFigure}>
-            <ProactivityVisual />
-            <figcaption>
-              In Auto, agents handle routine work and ask before consequential
-              actions.
-            </figcaption>
-          </figure>
-        </div>
+          <CapabilityBento />
+        </section>
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ export function ScrollReveals() {
     const initiallyHidden = !!document.querySelector("main.story-page");
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        "main section .chapter-rule, main section h1, main section h2, main section h3, main section p, main section .story-cta, main section .voyage-link, main section .begin-story, main section .encounter-traits, main section .sector-controls, main section .project-status, main section .sector-status, main section [data-reveal-on-view]",
+        "main section .chapter-rule, main section h1, main section h2, main section h3, main section p, main section .story-cta, main section .voyage-link, main section .begin-story, main section .encounter-traits, main section .swipe-controls, main section .project-status, main section .sector-status, main section [data-reveal-on-view]",
       ),
     ).filter(
       (element) =>

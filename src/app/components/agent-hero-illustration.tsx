@@ -1,75 +1,59 @@
 "use client";
 
-import { GitHubDark, Linear, Slack } from "@ridemountainpig/svgl-react";
-import { IconShieldCheck, IconTarget, IconTerminal } from "@tabler/icons-react";
+import {
+  GitHubDark,
+  Linear,
+  Slack,
+  VercelDark,
+} from "@ridemountainpig/svgl-react";
+import {
+  IconChevronDown,
+  IconShieldCheck,
+  IconTarget,
+} from "@tabler/icons-react";
 import { useLayoutEffect, useRef } from "react";
 import { ZonosIcon } from "@/components/icons/zonos";
 import styles from "./agent-hero-illustration.module.css";
 
 const objectives = ["Catch API regressions", "Keep error rates below 1%"];
 const agentEmail = "agent-01@agentmail.to";
-const sandboxCpuHoursUsed = 1.7;
-const sandboxCpuHoursLimit = 5;
 
 export function AgentHeroIllustration() {
   const canvasRef = useRef<HTMLElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
-  const objectivesRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
     const scene = sceneRef.current;
-    const objectivesPanel = objectivesRef.current;
-    const controls = canvas?.previousElementSibling;
-    if (!canvas || !scene || !objectivesPanel || !controls) return;
+    if (!canvas || !scene) return;
 
     const measure = () => {
       canvas.style.setProperty("--scene-height", `${scene.offsetHeight}px`);
-      // Use the controls as the baseline so sticky positioning and the added margin cannot affect the measurement.
-      const objectivesStart =
-        controls.getBoundingClientRect().bottom +
-        window.scrollY +
-        objectivesPanel.getBoundingClientRect().top -
-        scene.getBoundingClientRect().top;
-      canvas.style.setProperty("--objectives-start", `${objectivesStart}px`);
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(scene);
-    for (
-      let sibling: Element | null = controls;
-      sibling;
-      sibling = sibling.previousElementSibling
-    ) {
-      observer.observe(sibling);
-    }
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
     <figure
       ref={canvasRef}
       className={styles.canvas}
-      aria-label={`Workspace for agent-01, always on in region iad-1 with its own inbox at ${agentEmail}. Connected to GitHub, Slack, and Linear. Objectives: ${objectives.join(". ")}. Wallet with a virtual card, a $25.00 balance and a $10 per-purchase limit. Sandbox usage is ${sandboxCpuHoursUsed} of ${sandboxCpuHoursLimit} CPU hours this month. Proactivity is set to Unrestricted.`}
+      aria-label={`Workspace for agent-01 in region iad-1 with its own inbox at ${agentEmail}. Connected to GitHub, Slack, and Linear. Wallet with a virtual card, a $25.00 balance and a $10 per-purchase limit. Sandbox provider is Vercel. Proactivity is set to Unrestricted. Objectives: ${objectives.join(". ")}.`}
     >
       <div ref={sceneRef} className={styles.scene} aria-hidden="true">
         <div className={styles.profile}>
-          <div className={styles.identity}>
-            <span className={styles.avatar}>
-              <ZonosIcon />
-            </span>
-            <div>
-              <strong>agent-01</strong>
-              <span className={styles.overviewLabel}>{agentEmail}</span>
+          <div className={styles.identitySlot}>
+            <div className={styles.identity}>
+              <span className={styles.avatar}>
+                <ZonosIcon />
+              </span>
+              <div>
+                <strong>agent-01</strong>
+                <span className={styles.overviewLabel}>{agentEmail}</span>
+              </div>
             </div>
-            <span className={styles.alwaysOn}>
-              Always on
-              <span className={styles.alwaysOnSwitch} />
-            </span>
           </div>
           <div className={styles.appsSlot}>
             <div className={styles.appsTray}>
@@ -86,15 +70,6 @@ export function AgentHeroIllustration() {
                 </span>
               </div>
             </div>
-          </div>
-          <div ref={objectivesRef} className={styles.objectives}>
-            <span className={styles.overviewLabel}>Objectives</span>
-            {objectives.map((objective) => (
-              <div key={objective}>
-                <IconTarget size={15} stroke={1.6} />
-                {objective}
-              </div>
-            ))}
           </div>
           <div className={styles.runtimeColumn}>
             <div className={styles.runtimeRegion}>
@@ -148,16 +123,22 @@ export function AgentHeroIllustration() {
               </div>
             </div>
             <div className={styles.sandbox}>
-              <span>
-                <IconTerminal size={16} stroke={1.6} />
-                Sandbox
+              <span className={styles.overviewLabel}>Sandbox</span>
+              <span className={styles.sandboxTrigger}>
+                <VercelDark />
+                Vercel
+                <IconChevronDown size={13} stroke={1.7} />
               </span>
-              <progress
-                className={styles.usageMeter}
-                value={sandboxCpuHoursUsed}
-                max={sandboxCpuHoursLimit}
-              />
             </div>
+          </div>
+          <div className={styles.objectives}>
+            <span className={styles.overviewLabel}>Objectives</span>
+            {objectives.map((objective) => (
+              <div key={objective}>
+                <IconTarget size={15} stroke={1.6} />
+                {objective}
+              </div>
+            ))}
           </div>
           <div className={styles.spendLimit}>
             <IconShieldCheck size={19} stroke={1.6} />

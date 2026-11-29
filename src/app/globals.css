@@ -73,7 +73,7 @@
 @layer components {
   .home-page {
     --section-cut-depth: clamp(32px, 4vw, 56px);
-    --section-heading-size: clamp(24px, 8.1vw, 34px);
+    --section-heading-size: clamp(24px, 7.2vw, var(--text-3xl, 1.875rem));
   }
   .home-hero {
     min-height: calc(100svh + var(--section-cut-depth));
@@ -3261,12 +3261,12 @@
     max-width: 440px;
     margin: 0;
   }
-  .sector-controls {
+  .swipe-controls {
     display: flex;
     gap: 10px;
     padding-bottom: 5px;
   }
-  .sector-controls button {
+  .swipe-controls button {
     width: 46px;
     height: 46px;
     border: 1px solid var(--sector-controls-border);
@@ -3280,15 +3280,15 @@
       background 0.2s,
       border-color 0.2s;
   }
-  .sector-controls button:hover:not(:disabled) {
+  .swipe-controls button:hover:not(:disabled) {
     background: var(--sector-controls-background);
     border-color: var(--sector-controls-border-color);
   }
-  .sector-controls button:disabled {
+  .swipe-controls button:disabled {
     opacity: 0.3;
     cursor: default;
   }
-  .sector-controls svg {
+  .swipe-controls svg {
     width: 20px;
     height: 20px;
     fill: none;
@@ -3297,12 +3297,12 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .sector-controls button:focus-visible,
-  .sector-track:focus-visible {
+  .swipe-controls button:focus-visible,
+  .swipe-track:focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 5px;
   }
-  .sector-track {
+  .swipe-track {
     position: relative;
     display: flex;
     gap: 22px;
@@ -3312,10 +3312,10 @@
     padding: 2px 0 6px;
     overscroll-behavior-x: contain;
   }
-  .sector-track::-webkit-scrollbar {
+  .swipe-track::-webkit-scrollbar {
     display: none;
   }
-  .sector-footer {
+  .swipe-footer {
     display: flex;
     align-items: center;
     gap: 22px;
@@ -3324,23 +3324,23 @@
     font: 7px var(--mono);
     letter-spacing: 1.2px;
   }
-  .sector-position {
+  .swipe-position {
     color: var(--sector-position-text);
     min-width: 48px;
   }
-  .sector-progress {
+  .swipe-progress {
     height: 2px;
     max-width: 180px;
     flex: 1;
     background: var(--sector-progress-background);
     overflow: hidden;
   }
-  .sector-progress span {
+  .swipe-progress span {
     display: block;
     height: 100%;
     background: var(--sector-progress-background-2);
   }
-  .sector-footer > span:last-child {
+  .swipe-footer > span:last-child {
     margin-left: auto;
     font-size: 6px;
   }
@@ -3364,21 +3364,21 @@
     .sectors-heading > div > p:last-child {
       font-size: 13px;
     }
-    .sector-controls {
+    .swipe-controls {
       margin-top: 25px;
       justify-content: flex-end;
     }
-    .sector-controls button {
+    .swipe-controls button {
       width: 40px;
       height: 40px;
     }
-    .sector-track {
+    .swipe-track {
       gap: 14px;
     }
-    .sector-footer {
+    .swipe-footer {
       gap: 14px;
     }
-    .sector-footer > span:last-child {
+    .swipe-footer > span:last-child {
       font-size: 5px;
       letter-spacing: 0.6px;
     }
@@ -3478,8 +3478,8 @@
     .sector-tag,
     .sector-status,
     .sector-coordinate,
-    .sector-footer,
-    .sector-footer > span:last-child,
+    .swipe-footer,
+    .swipe-footer > span:last-child,
     .project-type,
     .project-status,
     .project-number,
@@ -3493,17 +3493,17 @@
     .lore-disclosure summary > span,
     .sector-tag,
     .sector-status,
-    .sector-footer,
+    .swipe-footer,
     .project-type,
     .project-status,
     footer > span,
     footer > a:last-child {
       color: var(--chapter-rule-text-3);
     }
-    .sector-footer {
+    .swipe-footer {
       flex-wrap: wrap;
     }
-    .sector-footer > span:last-child {
+    .swipe-footer > span:last-child {
       flex-basis: 100%;
       margin-left: 0;
     }
@@ -5273,7 +5273,7 @@
   .scroll-sector-intro .sector-map {
     flex-shrink: 0;
   }
-  .sectors > .sector-controls {
+  .sectors > .swipe-controls {
     display: flex;
     justify-content: flex-end;
     gap: 12px;

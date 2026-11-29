@@ -36,6 +36,21 @@
   grid-column: span 5;
   min-height: 370px;
 }
+.context::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 25% 10%;
+  background: radial-gradient(circle, #8493a459 0.65px, transparent 1px) right
+    top / 9px 9px;
+  mask-image: radial-gradient(
+    ellipse at 94% 5%,
+    #000 8%,
+    #0009 31%,
+    transparent 75%
+  );
+  pointer-events: none;
+  content: "";
+}
 .inbox,
 .resources,
 .environments {
@@ -60,6 +75,11 @@
     rgb(0 0 0 / 24%) calc(var(--art-overlap) - 8px),
     #000 calc(var(--art-overlap) + 32px)
   );
+}
+.context .cardArtwork {
+  margin: 0;
+  padding: 16px 14px 4px;
+  mask-image: none;
 }
 .copy:first-child {
   padding-block: var(--card-padding) 0;
@@ -102,6 +122,7 @@
   padding: 12px 14px 16px;
 }
 .inboxScene {
+  --inbox-cycle: 7.6s;
   position: relative;
   isolation: isolate;
   container-type: inline-size;
@@ -121,7 +142,7 @@
   box-shadow: 0 12px 18px -10px #252c3b68;
 }
 .inboxEnvelope::before,
-.inboxEnvelope::after {
+.inboxEnvelopeBack::after {
   position: absolute;
   inset: 0;
   content: "";
@@ -130,7 +151,7 @@
   clip-path: polygon(0 100%, 50% 35%, 100% 100%);
   background: var(--envelope-pocket);
 }
-.inboxEnvelope::after {
+.inboxEnvelopeBack::after {
   clip-path: polygon(0 0, 100% 0, 60% 55%, 52% 62%, 48% 62%, 40% 55%);
   background: var(--envelope-flap);
 }
@@ -144,18 +165,42 @@
   rotate: 12deg;
 }
 .inboxEnvelopeFront {
+  --pocket-crease: 60%;
+  --fold-edge: 40% 53%, 48% var(--pocket-crease), 52% var(--pocket-crease), 60% 53%;
   --envelope-edge: #45494f;
-  --envelope-body: #25282d;
+  --envelope-body: linear-gradient(155deg, #14171b, #25282d 70%);
   --envelope-pocket: linear-gradient(155deg, #363b42, #202226 72%);
   --envelope-flap: linear-gradient(170deg, #50555c, #30343a 75%, #25282c);
   left: 9%;
   bottom: 12%;
+  isolation: isolate;
+  overflow: visible;
   rotate: -10deg;
+}
+.inboxEnvelopeFront::before {
+  z-index: 2;
+  border-radius: inherit;
+  clip-path: polygon(0 0, var(--fold-edge), 100% 0, 100% 100%, 0 100%);
+}
+.inboxFlap {
+  --flap-edge: 4%;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  scale: 1 -0.95;
+  transform-origin: 50% 2px;
+  border-radius: inherit;
+  clip-path: polygon(
+    calc(100% - var(--flap-edge)) 0,
+    var(--flap-edge) 0,
+    var(--fold-edge)
+  );
+  background: var(--envelope-flap);
 }
 .inboxSeal {
   position: absolute;
-  z-index: 1;
-  top: 55%;
+  z-index: 4;
+  top: var(--pocket-crease);
   left: 50%;
   display: grid;
   place-items: center;
@@ -174,7 +219,7 @@
 }
 .inboxAddress {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   right: 5px;
   bottom: 11%;
   left: 5px;
@@ -182,18 +227,24 @@
   font: 500 clamp(7px, 3.1cqw, 10px) / 1.2 var(--font-code);
   text-align: center;
 }
+.inboxLetterSlot {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  clip-path: inset(-100% 0 1px);
+}
 .inboxMessage {
   position: absolute;
-  z-index: 2;
-  top: 12%;
-  right: 4%;
+  top: 0;
+  left: 50%;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   width: max-content;
-  max-width: 90%;
-  padding: 9px 13px 9px 9px;
-  rotate: 5deg;
+  max-width: calc(100% - 12px);
+  padding: 8px 11px 8px 8px;
+  translate: -50% -113%;
+  rotate: 10deg;
   border: 1px solid #dee2e8;
   border-radius: 12px;
   background: linear-gradient(155deg, #fff, #f1f3f6);
@@ -221,20 +272,37 @@
 }
 .inboxMessage strong {
   color: #29313c;
-  font-size: clamp(11px, 4.25cqw, 13px);
+  font-size: clamp(10px, 3.8cqw, 12px);
   font-weight: 600;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .inboxScene[data-running="true"] .inboxFlap {
+    animation: inbox-flap-open var(--inbox-cycle) ease-in-out infinite;
+  }
   .inboxScene[data-running="true"] .inboxMessage {
-    animation: inbox-notification-lift 7s ease-in-out infinite;
+    animation: inbox-message-emerge var(--inbox-cycle) ease-in-out infinite;
   }
 }
-@keyframes inbox-notification-lift {
-  0%, 18%, 100% {
-    translate: 0 0;
+@keyframes inbox-flap-open {
+  0%, 10%, 92%, 100% {
+    --flap-edge: 0%;
+    scale: 1 1;
   }
-  40%, 65% {
-    translate: 0 -6px;
+  24%, 78% {
+    --flap-edge: 4%;
+    scale: 1 -0.95;
+  }
+}
+@keyframes inbox-message-emerge {
+  0%, 23%, 78%, 100% {
+    top: var(--pocket-crease);
+    translate: -50% 0;
+    rotate: 0deg;
+  }
+  39%, 65% {
+    top: 0;
+    translate: -50% -113%;
+    rotate: 10deg;
   }
 }
 .cardArtwork > .paymentsVisual {
@@ -277,11 +345,11 @@
 .goalLens {
   position: absolute;
   z-index: -1;
-  right: -30px;
-  bottom: -32px;
+  right: -36px;
+  bottom: -38px;
   display: grid;
   place-items: center;
-  width: clamp(150px, 37%, 228px);
+  width: clamp(170px, 43%, 266px);
   aspect-ratio: 1;
   scale: 0.97;
   border-radius: 50%;
@@ -1688,58 +1756,6 @@
     0 2px 5px #28384414,
     0 14px 22px -13px #28384464;
 }
-.paymentSeal {
-  position: absolute;
-  z-index: 1;
-  right: 5%;
-  bottom: 10%;
-  display: grid;
-  place-items: center;
-  width: clamp(40px, 15cqw, 61px);
-  aspect-ratio: 1;
-  border: 1px solid #ffffffb0;
-  border-radius: 50%;
-  background: linear-gradient(155deg, #f8f9fb, #e6eaee);
-  box-shadow:
-    inset 0 -3px 5px #9ba7b740,
-    0 8px 12px -7px #5263785e;
-  color: #367e67;
-  rotate: 12deg;
-  animation: paymentSealImprint var(--payment-loop) ease-out infinite;
-}
-.paymentSeal::before,
-.paymentSeal::after {
-  content: "";
-  position: absolute;
-  border: 1px solid #a2adb980;
-  border-radius: 50%;
-}
-.paymentSeal::before {
-  inset: 6px;
-}
-.paymentSeal::after {
-  inset: -12px;
-  border-style: dashed;
-  opacity: 0.65;
-}
-.paymentSeal svg {
-  width: 26px;
-  height: 26px;
-  stroke-width: 1.6;
-}
-@keyframes paymentSealImprint {
-  0%,
-  35%,
-  100% {
-    opacity: 0.65;
-    scale: 0.94;
-  }
-  43%,
-  87% {
-    opacity: 1;
-    scale: 1;
-  }
-}
 .purchaseHeader,
 .purchaseFooter {
   display: flex;
@@ -1862,8 +1878,7 @@
 @media (prefers-reduced-motion: reduce) {
   .checkingPayment,
   .approvedPayment,
-  .paidPayment,
-  .paymentSeal {
+  .paidPayment {
     animation: none;
   }
   .checkingPayment {
@@ -3551,12 +3566,6 @@
   }
 }
 
-.context .copy:first-child + .cardArtwork {
-  align-items: center;
-  margin: 0;
-  padding: 16px 14px 22px;
-  mask-image: none;
-}
 .memoryVisual {
   display: grid;
   place-items: center;
@@ -3654,16 +3663,11 @@
 .memoryFileFront {
   position: absolute;
   inset: auto -2px 16px;
-  display: grid;
-  place-items: center;
   height: 47px;
   border: 1px solid #d2d7df;
   border-radius: 8px 8px 17px 17px;
   background: linear-gradient(170deg, #f2f4f6, #e0e4e9);
   box-shadow: inset 0 1px #fff, 0 3px 6px #3b465620;
-  color: #505d6d;
-  font-size: 11px;
-  font-weight: 600;
 }
 @media (prefers-reduced-motion: no-preference) {
   .memoryVisual[data-running="true"] .memoryNote {
@@ -3826,102 +3830,49 @@
   }
 }
 .environments .copy:first-child + .cardArtwork {
-  padding: 14px 0 0;
+  padding: 0 0 clamp(20px, 2vw, 30px);
   margin: 0;
   mask-image: none;
-  align-items: end;
+  align-items: center;
   overflow: clip;
 }
-.paymentScene { aspect-ratio: 320 / 224; }
-.paymentNotice {
-  position: absolute;
-  z-index: 1;
-  top: 10%;
-  right: 6%;
-  width: 76%;
-  padding: 3.7cqw 4.1cqw;
-  display: flex;
-  align-items: center;
-  gap: 2.7cqw;
-  rotate: -6deg;
-  border-radius: 3.6cqw;
-  background: linear-gradient(155deg, #fff 4%, #f5f6f7 64%, #e9ecee);
-  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 1px #bfc5c961, 0 2px #d8dde0, 2px 6px 7px -4px #252e3940, 5px 16px 22px -10px #29333e50;
-  font-size: 3.35cqw;
+.paymentScene { aspect-ratio: 360 / 208; }
+.paymentScene > div { position: absolute; }
+.agentPayCard {
+  left: 7%; top: 38%; width: 51%; aspect-ratio: 85.6 / 53.98; rotate: -9deg;
+  overflow: hidden; padding: 3.5cqw; border-radius: 2.8cqw; color: #f4f6f6;
+  background: repeating-radial-gradient(ellipse at 106% 120%, transparent 0 2.2cqw,#ffffff09 2.3cqw,transparent 2.55cqw), linear-gradient(128deg,#404447,#202326 75%);
+  box-shadow: inset 0 1px #ffffff65, 0 1px 1px #202427, 0 8px 14px -7px #27303768;
+  font-size: 3.45cqw;
 }
-.noticeIcon { display: grid; place-items: center; width: 10cqw; aspect-ratio: 1; background: linear-gradient(145deg,#373a3d,#191b1d); box-shadow: 0 0 0 3px #e8eaeb, 0 2px 0 3px white, inset 0 1px #ffffff30; border-radius: 25%; }
-.noticeIcon svg { width: 52%; height: 52%; }
-.noticeMerchant, .noticeTotal { display: grid; gap: .8cqw; }
-.noticeMerchant strong { font-weight: 550; }
-.noticeMerchant small { color: #788189; }
-.noticeTotal { margin-left: auto; justify-items: end; font-family: ui-monospace, monospace; }
-.noticeTotal small { display: flex; align-items: center; gap: .7cqw; color: #518271; font-family: var(--font-sans), sans-serif; }
-.marketingVisa {
-  position: absolute;
-  left: 3%;
-  bottom: 1%;
-  width: 72%;
-  aspect-ratio: 85.6 / 53.98;
-  rotate: 7deg;
-  border-radius: 3cqw;
-  background: linear-gradient(140deg, #343536, #202122 50%, #151617);
-  box-shadow: inset 0 1px 1px #ffffff47, 2px 4px 8px #20232829;
-  color: #f2f3f2;
+.payChip {
+  position: absolute; left: 3.5cqw; top: 26%; width: 6.3cqw; height: 4.8cqw; border-radius: 1cqw;
+  background: linear-gradient(90deg,transparent 32%,#767c7988 34% 37%,transparent 39% 67%,#767c7988 69% 72%,transparent 74%),linear-gradient(160deg,#dddcd1,#9a9e98);
 }
-.marketingVisa span { position: absolute; top: 12%; left: 12%; font-size: 3.5cqw; }
-.cardLimit {
-  position: absolute;
-  top: 29%;
-  left: 12%;
-  color: #c5ccca;
-  font-size: 3cqw;
+.agentPayCard small { position: absolute; bottom: 2.6cqw; left: 3.5cqw; display: flex; gap: 1.3cqw; align-items: center; color: #bcdfcf; font-size: 2.9cqw; }
+.agentPayCard small i { width: 1.45cqw; aspect-ratio: 1; border-radius: 50%; background: #91d7b4; }
+.spendingCap,.payAllowlist,.payActivity {
+  color: #3b4548; font-size: 3.4cqw; background: linear-gradient(145deg,#fff,#edf0f2);
+  box-shadow: inset 0 1px white,0 1px 2px #57606b30,0 7px 12px -7px #303c4945;
 }
-.marketingVisa svg { position: absolute; top: 12%; right: 8%; width: 5%; height: 17%; color: #82debf; }
-.marketingVisa img { position: absolute; right: 8%; bottom: 13%; width: 16%; }
-
-.marketingVisa::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: repeating-radial-gradient(ellipse at -12% 125%, transparent 0 7px, #ffffff0d 8px, #0002 9px, transparent 10px);
-  mask-image: linear-gradient(35deg, black, transparent 57%);
+.spendingCap {
+  top: 20%; left: 11%; rotate: -4deg; display: flex; align-items: center; gap: 1.7cqw;
+  padding: 2.1cqw 3cqw; border-radius: 8cqw;
 }
-.approvalMedallion {
-  display: grid;
-  place-items: center;
-  width: clamp(13px, 4.4cqw, 19px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  color: #498674;
-  background: linear-gradient(145deg, #fff, #e5eeeb);
-  box-shadow:
-    inset 0 1px white,
-    inset 0 -1px 1px #bccbc7a0,
-    0 1px 2px #38484230;
-}
-.approvalMedallion svg {
-  width: 72%;
-  height: 72%;
-  stroke-width: 2;
-}
+.spendingCap svg { width: 4cqw; height: 4cqw; color: #57776c; }
+.spendingCap b { font: 550 3.7cqw ui-monospace,monospace; color: #242d29; }
+.payAllowlist { right: 8%; top: 12%; padding: 2.5cqw 3cqw; border-radius: 2.8cqw; rotate: 5deg; }
+.payAllowlist { display: flex; align-items: center; gap: 1.4cqw; }
+.payAllowlist img, .payAllowlist svg { width: 5.6cqw; height: 5.6cqw; }
+.payAllowlist img { border-radius: 1.4cqw; object-fit: contain; }
+.payAllowlist svg { padding: .8cqw; color: #39795e; }
+.payActivity { right: 5%; bottom: 9%; width: 48%; padding: .8cqw 3cqw; border-radius: 3cqw; rotate: 2deg; }
+.payActivity ul { margin: 0; padding: 0; list-style: none; }
+.payActivity li { display: flex; justify-content: space-between; align-items: center; gap: 1cqw; padding: 1.8cqw 0; font-size: 3.4cqw; font-weight: 550; line-height: 1.25; }
+.payActivity li + li { border-top: 1px solid #dce1e2; }
+.payActivity small { display: block; margin-top: .45cqw; color: #596469; font-size: 2.95cqw; font-weight: 400; }
+.payActivity b { white-space: nowrap; font: 500 3.3cqw ui-monospace, monospace; }
 @media (prefers-reduced-motion: no-preference) {
-  .paymentScene[data-running="true"] .paymentNotice { animation: noticeArrives 5.2s ease-out infinite; }
-  .paymentScene[data-running="true"] .marketingVisa { animation: visaSettles 5.2s ease-in-out infinite; }
-  .paymentScene[data-running="true"] .approvalMedallion { animation: approvalLands 5.2s ease-out infinite; }
+  .paymentScene[data-running="true"] .spendingCap { animation: floatCap 6s ease-in-out infinite; }
 }
-@keyframes noticeArrives {
-  0%, 100% { transform: translate(9px,-6px) rotate(2deg); opacity: 0; }
-  13% { transform: translate(-2px,2px) rotate(-1deg); opacity: 1; }
-  21%, 88% { transform: none; opacity: 1; }
-}
-@keyframes visaSettles {
-  0%, 8%, 31%, 100% { transform: none; }
-  16% { transform: translateY(3px) rotate(1.3deg); }
-  24% { transform: translateY(-1px) rotate(-.4deg); }
-}
-@keyframes approvalLands {
-  0%, 20%, 100% { opacity: 0; transform: translate(4px,-5px) scale(.7); }
-  30% { opacity: 1; transform: scale(1.1) rotate(-7deg); }
-  38%, 88% { opacity: 1; transform: none; }
-}
+@keyframes floatCap { 50% { transform: translateY(-.8cqw) rotate(1deg); } }

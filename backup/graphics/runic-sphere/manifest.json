@@ -1,0 +1,66 @@
+{
+  "kind": "graphics-source-snapshot",
+  "restore": "Copy the saved source files back to their restore_to paths. The globals and palette snapshots preserve the original styles; the package manifest and Bun lock preserve dependency versions.",
+  "files": [
+    {
+      "restore_to": "src/app/components/runic-sphere.tsx",
+      "saved_as": "src/app/components/runic-sphere.tsx",
+      "sha256": "f5837e9a4bc3feef4f716207854ba23d7f2b359bb1dc58a9252cc6b6695fa38b"
+    },
+    {
+      "restore_to": "src/app/components/geometric-core.tsx",
+      "saved_as": "src/app/components/geometric-core.tsx",
+      "sha256": "30b1a7d4ec95cc3cc9dcf62237dbc485bf2f4905eeb86b76b805893af6e510f8"
+    },
+    {
+      "restore_to": "src/app/components/hero-zonos-sigil.tsx",
+      "saved_as": "src/app/components/hero-zonos-sigil.tsx",
+      "sha256": "3cd01d4e10c94b5223533657aab297b20cac2a64c033390aa8b322453dbc3119"
+    },
+    {
+      "restore_to": "src/app/components/runic-geometry.ts",
+      "saved_as": "src/app/components/runic-geometry.ts",
+      "sha256": "f4a0771e64c4768386f76d73b6ce0d3de2c523d7580b7ccf3ec06ced2f636852"
+    },
+    {
+      "restore_to": "src/app/components/rune-brand-medallions.tsx",
+      "saved_as": "src/app/components/rune-brand-medallions.tsx",
+      "sha256": "09caebf1a1d97366454e951e60d6c0041a0100460de1d1f331d96c0157aeaf2a"
+    },
+    {
+      "restore_to": "src/components/icons/linear.tsx",
+      "saved_as": "src/components/icons/linear.tsx",
+      "sha256": "98a9958338c563ad6b4e2ff36d8cdce0c98c20c1c6aa566cc8b11e106e059444"
+    },
+    {
+      "restore_to": "src/components/react-bits/electric-border.tsx",
+      "saved_as": "src/components/react-bits/electric-border.tsx",
+      "sha256": "87d1618d558987489a371baa99590d77fac6b8c86c2e12760fb0bca2f4731b52"
+    },
+    {
+      "restore_to": "src/components/react-bits/LICENSE.md",
+      "saved_as": "src/components/react-bits/LICENSE.md",
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02"
+    },
+    {
+      "restore_to": "src/app/globals.css",
+      "saved_as": "src/app/globals.css",
+      "sha256": "32a1437c4bc6c81aba995f8e6abdf91b68f053dc785da24ed93a72a363f1bd39"
+    },
+    {
+      "restore_to": "src/app/mint-theme.css",
+      "saved_as": "src/app/mint-theme.css",
+      "sha256": "5e4f4b847bd18077822f5c3d1a2fde7b864b2fc870cee5c61bddf5a22c800048"
+    },
+    {
+      "restore_to": "package.json",
+      "saved_as": "package.json",
+      "sha256": "91c712c85ab18569d39fe86898b855f84bc10f766072a18f6a2414705ce9b9a0"
+    },
+    {
+      "restore_to": "bun.lock",
+      "saved_as": "bun.lock",
+      "sha256": "7fe49b04194fb8cd821b5ae26bed7fe11209edf24b87de86358b7c5fcd9f3c39"
+    }
+  ]
+}

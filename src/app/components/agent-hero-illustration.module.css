@@ -5,14 +5,6 @@
   pointer-events: none;
   user-select: none;
 }
-@media (max-width: 1024px), (max-width: 1366px) and (pointer: coarse) {
-  .canvas {
-    margin-top: max(
-      clamp(56px, 8vw, 104px),
-      calc(100svh - var(--objectives-start, 100svh) + 8px)
-    );
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .canvas::after {
     content: "";
@@ -54,7 +46,7 @@
   margin-inline: 8px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(98px, 23cqw, 168px);
-  grid-template-areas: "identity identity" "apps apps" "objectives objectives" "resources proactivity";
+  grid-template-areas: "identity identity" "apps apps" "resources proactivity" "objectives objectives";
   align-items: center;
   gap: clamp(22px, 4.5cqw, 34px) clamp(14px, 2.8cqw, 20px);
 
@@ -95,11 +87,18 @@
   color: #efefef;
   font-weight: 500;
 }
-.identity {
+.identitySlot {
   grid-area: identity;
+  z-index: 1;
+  --overhang: clamp(18px, 5cqw, 40px);
+}
+.identity {
   display: flex;
   align-items: center;
   gap: clamp(7px, 1.65cqw, 13px);
+  padding: clamp(9px, 1.6cqw, 14px);
+  transform-origin: 8% 50%;
+  transform: translate(calc(var(--overhang) + 2px), -4px) rotate(-2deg);
 }
 .identity > div {
   min-width: 0;
@@ -151,41 +150,7 @@
   width: 25%;
   height: 57%;
 }
-.identity .alwaysOn {
-  display: inline-flex;
-  flex-shrink: 0;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  margin-left: auto;
-  margin-inline-end: 2px;
-  color: #ced6d3;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.alwaysOnSwitch {
-  position: relative;
-  width: 27px;
-  height: 15px;
-  flex: none;
-  border-radius: 12px;
-  background:
-    radial-gradient(ellipse at 6px 7.5px, #88af9e 0 1px, transparent 1.5px),
-    linear-gradient(165deg, #192421, #35433e);
-  box-shadow: inset 0 1px 3px #000b, inset 0 0 0 1px #111815, 0 1px #ffffff24;
-}
-.alwaysOnSwitch::after {
-  content: "";
-  position: absolute;
-  left: 13px;
-  top: 50%;
-  translate: 0 -50%;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: linear-gradient(155deg, #c6f8e6, #92d9bd 55%, #68aa90);
-  box-shadow: inset 0 1px #e4fff19c, inset 0 -1px #568b77, 0 1px 2px #0009;
-}
+.identitySlot,
 .appsSlot,
 .proactivity {
   position: relative;
@@ -268,6 +233,7 @@
 .proactivity {
   --overhang: calc(var(--panel-offset) + 2px);
 }
+.identity,
 .appsTray,
 .proactivityPlate {
   position: relative;
@@ -393,43 +359,30 @@
   padding-left: 3px;
 }
 .sandbox {
-  width: min(100%, 156px);
-  min-height: 60px;
-  padding: 8px 10px;
   display: grid;
-  align-content: space-between;
+  width: min(100%, 156px);
   gap: 4px;
-  border-radius: 9px;
-  background: linear-gradient(160deg, #171719, #202023);
-  box-shadow:
-    inset 0 1px 3px #0008,
-    0 1px #ffffff14;
 }
-.sandbox > span {
+.sandboxTrigger {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  min-height: 27px;
+  padding-inline: 7px;
+  border: 1px solid #ffffff16;
+  border-radius: 6px;
+  background: linear-gradient(#29292c, #222225);
+  color: #e7e7e9;
   font-size: 12px;
+}
+.sandboxTrigger svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.sandboxTrigger svg:last-child {
+  margin-inline-start: auto;
   color: #b5b5ba;
-}
-.usageMeter {
-  --usage-fill: #80bda9;
-  appearance: none;
-  width: 100%;
-  height: 2px;
-  border: 0;
-  border-radius: 2px;
-  overflow: hidden;
-  background: #39393c;
-}
-.usageMeter::-webkit-progress-bar {
-  background: #39393c;
-}
-.usageMeter::-webkit-progress-value {
-  background: var(--usage-fill);
-}
-.usageMeter::-moz-progress-bar {
-  background: var(--usage-fill);
 }
 .resources b {
   font-size: clamp(14px, 2.25cqw, 18px);
@@ -520,10 +473,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .identity,
   .appsTray,
   .proactivityPlate,
   .spendLimit {
     animation: panelHover var(--hover-duration) ease-in-out infinite alternate;
+  }
+  .identity {
+    --hover-x: 2px;
+    --hover-y: -3px;
+    --hover-tilt: -0.7deg;
+    --hover-duration: 3s;
+    animation-delay: -0.8s;
   }
   .appsTray {
     --hover-x: -1.5px;
@@ -552,12 +513,20 @@
     column-gap: clamp(14px, 5cqw, 22px);
   }
 
+  .identitySlot {
+    --overhang: clamp(22px, 8.5cqw, 34px);
+  }
+
   .appsSlot {
     --overhang: calc(-8px - var(--panel-offset));
   }
 
   .resources {
     padding-left: 0;
+  }
+
+  .wallet {
+    translate: 0 -6px;
   }
 
   .wallet,

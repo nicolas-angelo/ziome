@@ -6,7 +6,6 @@ import { useCallback, useEffect, useRef } from "react";
 const initializers = {
   hero: "initZonosStoryHero",
   awakening: "initZonosStoryAwakening",
-  sectors: "initZonosStorySectors",
 } as const;
 type AnimationName = keyof typeof initializers;
 type StoryAnimationWindow = Window &
@@ -42,10 +41,6 @@ export function StoryAnimations() {
       <Script
         src="/birth.js?v=story-lifecycle-1"
         onReady={() => initialize("awakening")}
-      />
-      <Script
-        src="/sectors.js?v=story-lifecycle-1"
-        onReady={() => initialize("sectors")}
       />
     </>
   );

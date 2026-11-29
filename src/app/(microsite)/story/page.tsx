@@ -328,35 +328,7 @@ export default async function Page() {
               />
             </div>
           </div>
-          <div className={"sector-controls"}>
-            <button
-              type={"button"}
-              className={"sector-prev"}
-              aria-label={"Previous sector"}
-            >
-              <svg aria-hidden="true" viewBox={"0 0 24 24"}>
-                <path d={"m14 6-6 6 6 6"}></path>
-              </svg>
-            </button>
-            <button
-              type={"button"}
-              className={"sector-next"}
-              aria-label={"Next sector"}
-            >
-              <svg aria-hidden="true" viewBox={"0 0 24 24"}>
-                <path d={"m10 6 6 6-6 6"}></path>
-              </svg>
-            </button>
-          </div>
           <SectorCards sectors={sectors} />
-          <div className={"sector-footer"}>
-            <span className={"sector-position"} aria-live={"polite"}>
-              {"01 / 04"}
-            </span>
-            <div className={"sector-progress"} aria-hidden={"true"}>
-              <span></span>
-            </div>
-          </div>
         </section>
         {"\n\n"}
 

@@ -1,4 +1,5 @@
 .section {
+  position: relative;
   --background: var(--comparison-background, var(--light-background));
   --foreground: var(--comparison-foreground, var(--light-foreground));
   --card: var(--comparison-card, var(--light-card));
@@ -14,67 +15,146 @@
     var(--light-primary-foreground)
   );
   --border: var(--comparison-border, var(--light-border));
-  --cut-depth: var(--section-cut-depth);
-  --cut-inset: clamp(24px, 7.5vw, 120px);
-  position: relative;
-  padding: 100px 5% 90px;
+  padding: 0 5% calc(var(--section-cut-depth) + 88px);
   background: var(--background);
   color: var(--foreground);
   color-scheme: light;
-}
-.section::before {
-  content: "";
-  position: absolute;
-  top: calc(1px - var(--cut-depth));
-  left: 0;
-  width: 100%;
-  height: var(--cut-depth);
-  background: var(--background);
-  clip-path: polygon(
-    0 0,
-    var(--cut-inset) 0,
-    calc(var(--cut-inset) + var(--cut-depth)) 100%,
-    calc(100% - var(--cut-inset) - var(--cut-depth)) 100%,
-    calc(100% - var(--cut-inset)) 0,
-    100% 0,
-    100% 100%,
-    0 100%
-  );
-  pointer-events: none;
 }
 
 .inner {
   max-width: 1180px;
   margin: 0 auto;
 }
-.inner > div:first-child {
-  max-width: 850px;
+.editorial {
+  padding-block: clamp(96px, 9vw, 120px);
 }
-.inner > div:first-child > div:last-child {
-  max-width: 650px;
+.manifesto {
+  max-width: 65ch;
+}
+
+@media (min-width: 64rem) {
+  .editorial {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 18px;
+    align-items: first baseline;
+  }
+  .editorial > p,
+  .editorial > h2 {
+    grid-column: 1 / span 5;
+  }
+  .editorial > h2,
+  .manifesto {
+    grid-row: 2;
+  }
+  .manifesto {
+    grid-column: 7 / -1;
+  }
+}
+.essentials {
+  border-top: 1px solid var(--border);
+  padding-top: clamp(36px, 5vw, 64px);
 }
 .proactivityCallout {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(28px, 5vw, 52px);
+}
+.initiativeBody {
+  width: min(100%, 1080px);
+}
+.proactivityCallout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pillars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(24px, 6vw, 76px);
-  margin-top: clamp(48px, 7vw, 96px);
+  gap: 12px;
 }
-.proactivityFigure {
+.pillars [data-swipe-track] {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  gap: 14px;
+}
+.pillars [data-swipe-controls] {
+  grid-column: 2;
+  grid-row: 2;
   margin: 0;
-  padding: 20px 0 0;
+  padding: 0;
+  gap: 6px;
 }
-.proactivityFigure figcaption {
-  max-width: 29ch;
-  margin: 12px auto 0;
+.pillars :where([data-swipe-controls]) button {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border-color: var(--border);
+  color: var(--foreground);
+}
+.pillars [data-swipe-footer] {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  gap: 10px;
+  font: 12px var(--font-code);
   color: var(--muted-foreground);
-  font-size: 14px;
-  line-height: 1.6;
-  text-align: center;
 }
-@media (max-width: 760px) {
-  .proactivityCallout {
-    grid-template-columns: minmax(0, 1fr);
+.pillars :where([data-swipe-footer]) span {
+  color: inherit;
+}
+.pillars :where([data-swipe-footer]) div {
+  background: var(--border);
+  max-width: 72px;
+}
+.pillars :where([data-swipe-footer] div) span {
+  background: var(--label);
+}
+.pillars [hidden] {
+  display: none;
+}
+.pillars:has([data-swipe-controls][hidden]) {
+  row-gap: 0;
+}
+.pillar {
+  flex: 0 0 calc((100% - 28px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+  padding-block: clamp(20px, 2.5vw, 30px);
+  padding-inline: clamp(26px, 3vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(150deg, #232426, #141516);
+}
+.drawing {
+  display: block;
+  width: 100%;
+  height: clamp(118px, 12vw, 152px);
+  margin: 0 auto 12px;
+  color: #b0bbbc;
+}
+.wireAccent {
+  stroke: var(--primary);
+}
+.node {
+  fill: var(--primary);
+  stroke: #18191a;
+}
+.pillar h3 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 580;
+}
+.pillar p {
+  margin: 9px 0 0;
+  color: var(--muted-foreground);
+  font-size: 16px;
+  line-height: 1.55;
+}
+@media (max-width: 850px) {
+  .pillar {
+    flex-basis: min(86%, 390px);
   }
 }
 .demoToolbar {
@@ -657,7 +737,7 @@
 
 @media (max-width: 760px) {
   .section {
-    padding: 56px 6% 56px;
+    padding: 0 6% calc(var(--section-cut-depth) + 64px);
   }
   .desktopBreak {
     display: none;

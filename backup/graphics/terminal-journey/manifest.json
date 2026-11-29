@@ -1,0 +1,51 @@
+{
+  "kind": "graphics-source-snapshot",
+  "restore": "Copy the saved source files back to their restore_to paths. The globals and palette snapshots preserve the original styles; the package manifest and Bun lock preserve dependency versions.",
+  "files": [
+    {
+      "restore_to": "src/app/components/nervous-system-hero.tsx",
+      "saved_as": "src/app/components/nervous-system-hero.tsx",
+      "sha256": "b7cb2d035e74c19403effa94b71779a9ede075e6057b10a24a1d634e404f29dc"
+    },
+    {
+      "restore_to": "src/app/components/nervous-system-hero.module.css",
+      "saved_as": "src/app/components/nervous-system-hero.module.css",
+      "sha256": "2481ff3713142f9c1ee891203300072cfea4c72cef50915afbbde18493b7d684"
+    },
+    {
+      "restore_to": "src/components/icons/sidebar.tsx",
+      "saved_as": "src/components/icons/sidebar.tsx",
+      "sha256": "4f83f8c8207d8e0291c04ad9211b3f3f7947afb87f7a40947a63a29e31dbfbd4"
+    },
+    {
+      "restore_to": "src/components/icons/zonos.tsx",
+      "saved_as": "src/components/icons/zonos.tsx",
+      "sha256": "18b3b7069a8919acd350bdd52d5545e0f88b675a60f7c1c7e917a6e44263ccc0"
+    },
+    {
+      "restore_to": "src/app/page.tsx",
+      "saved_as": "src/app/page.tsx",
+      "sha256": "00b64f32723494fc3d6fbe0c894ae0ee322d94bde29a65cdbeaa7451d0c1b3c7"
+    },
+    {
+      "restore_to": "src/app/globals.css",
+      "saved_as": "src/app/globals.css",
+      "sha256": "32a1437c4bc6c81aba995f8e6abdf91b68f053dc785da24ed93a72a363f1bd39"
+    },
+    {
+      "restore_to": "src/app/mint-theme.css",
+      "saved_as": "src/app/mint-theme.css",
+      "sha256": "5e4f4b847bd18077822f5c3d1a2fde7b864b2fc870cee5c61bddf5a22c800048"
+    },
+    {
+      "restore_to": "package.json",
+      "saved_as": "package.json",
+      "sha256": "91c712c85ab18569d39fe86898b855f84bc10f766072a18f6a2414705ce9b9a0"
+    },
+    {
+      "restore_to": "bun.lock",
+      "saved_as": "bun.lock",
+      "sha256": "7fe49b04194fb8cd821b5ae26bed7fe11209edf24b87de86358b7c5fcd9f3c39"
+    }
+  ]
+}

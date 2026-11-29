@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AgentHeroIllustration } from "@/app/components/agent-hero-illustration";
+import { GetStartedCta } from "@/app/components/get-started-cta";
+import { IntegrationsSection } from "@/app/components/integrations-section";
 import { PageArrival } from "@/app/components/page-link";
 import { ProactiveRuntime } from "@/app/components/proactive-runtime";
 import { Heading, Lead } from "@/app/components/typography";
@@ -33,7 +35,10 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main id="top" className="home-page relative isolate overflow-x-clip">
+    <main
+      id="top"
+      className="home-page relative isolate overflow-x-clip max-sm:[&_.eyebrow]:mb-4"
+    >
       <PageArrival pathname="/" />
       <div className="home-hero flex flex-col overflow-x-clip pt-[116px] pb-[calc(var(--section-cut-depth)+64px)] sm:pt-32 sm:pb-[calc(var(--section-cut-depth)+80px)]">
         <section
@@ -66,7 +71,10 @@ export default function HomePage() {
           <Lead className="mx-auto mt-5 w-full max-w-[680px] px-[5%] text-left sm:text-center">
             {description}
           </Lead>
-          <div className="mt-6 flex flex-col items-start gap-5 px-[5%] sm:items-center">
+          <div
+            id="sdk-quickstart"
+            className="mt-6 flex scroll-mt-24 flex-col items-start gap-5 px-[5%] sm:items-center"
+          >
             <HeroCommandTabs />
           </div>
           <AgentHeroIllustration />
@@ -74,6 +82,8 @@ export default function HomePage() {
       </div>
       <ProactiveRuntime />
       <ZonosStack />
+      <IntegrationsSection />
+      <GetStartedCta />
     </main>
   );
 }
