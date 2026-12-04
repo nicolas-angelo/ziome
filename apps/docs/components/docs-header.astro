@@ -5,6 +5,15 @@ import Header from "blume/components/layout/Header.astro";
 <Header {...Astro.props} />
 
 <script>
+  function syncScrollState() {
+    document.documentElement.toggleAttribute("data-docs-scrolled", window.scrollY > 24);
+  }
+
+  syncScrollState();
+  window.addEventListener("scroll", syncScrollState, { passive: true });
+  window.addEventListener("pageshow", syncScrollState);
+  document.addEventListener("astro:page-load", syncScrollState);
+
   // Close the mobile navigation drawer before Blume opens its search dialog.
   document.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest("[data-blume-search-open]") &&
