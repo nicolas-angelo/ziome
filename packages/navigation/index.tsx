@@ -6,9 +6,76 @@ import { ZonosIcon } from "./zonos-icon";
 
 
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+type NavLink = ComponentType<LinkProps> | "a";
+
+function Resources({ pathname, Link, onNavigate }: {
+  pathname: string;
+  Link: NavLink;
+  onNavigate: () => void;
+}) {
+  const details = useRef<HTMLDetailsElement>(null);
+  const summary = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (details.current?.open && !details.current.contains(event.target as Node)) {
+        details.current.open = false;
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
+
+  return (
+    <details
+      className="nav-resources"
+      ref={details}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && event.currentTarget.open) {
+          event.preventDefault();
+          event.stopPropagation();
+          event.currentTarget.open = false;
+          summary.current?.focus();
+        }
+      }}
+    >
+      <summary ref={summary}>
+        Resources
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="m4 6 4 4 4-4" />
+        </svg>
+      </summary>
+      <div className="nav-resource-links">
+        {[
+          { label: "Documentation", href: "/docs", icon: "m8 8-4 4 4 4m8-8 4 4-4 4m-3-12-2 16" },
+          { label: "Blog", href: "/blog", icon: "M4 19V5h16v14H4Zm4-10h8m-8 5h5" },
+        ].map(({ label, href, icon }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={pathname === href ? "page" : undefined}
+            onClick={() => {
+              if (details.current) details.current.open = false;
+              onNavigate();
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d={icon} />
+            </svg>
+            {label}
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 export function Navigation({ pathname, Link = "a" }: {
   pathname: string;
-  Link?: ComponentType<LinkProps> | "a";
+  Link?: NavLink;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [surface, setSurface] = useState<"dark" | "light">("dark");
@@ -86,7 +153,7 @@ export function Navigation({ pathname, Link = "a" }: {
     document.body.style.top = `-${scrollPosition}px`;
     document.body.style.width = "100%";
     const dismiss = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !event.defaultPrevented) {
         setOpen(false);
         toggleRef.current?.focus();
       }
@@ -111,25 +178,14 @@ export function Navigation({ pathname, Link = "a" }: {
       <ZonosIcon /><span>zonos</span>
     </Link>
   );
-  const links = [
-    { label: "Home", href: "/" },
-    { label: "Docs", href: "/docs" },
-    { label: "Blog", href: "/blog" },
-    // { label: "Story", href: "/story" },
-    // { label: "Proactive Agents", href: "/proactive", isNew: true },
-  ].map(({ label, href }) => (
-    <Link
-      key={href}
-      href={href}
-      aria-current={pathname === href ? "page" : undefined}
-      className="inline-flex items-center gap-2"
-      onClick={() => {
-        setOpen(false);
-      }}
-    >
-      {label}
-    </Link>
-  ));
+  const links = (
+    <>
+      <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => setOpen(false)}>
+        Home
+      </Link>
+      <Resources pathname={pathname} Link={Link} onNavigate={() => setOpen(false)} />
+    </>
+  );
   const accountActions = (
     <div className="nav-account-actions">
       {[

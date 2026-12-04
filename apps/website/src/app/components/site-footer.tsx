@@ -12,12 +12,18 @@ const footerGroups: {
   // },
   {
     title: "Developers",
-    items: [{ label: "Documentation", href: "/docs" }, { label: "MCP" }],
+    items: [{ label: "MCP" }],
+  },
+  {
+    title: "Resources",
+    items: [
+      { label: "Documentation", href: "/docs" },
+      { label: "Blog", href: "/blog" },
+    ],
   },
   {
     title: "Company",
     items: [
-      { label: "Blog", href: "/blog" },
       { label: "About" },
       { label: "Contact" },
     ],
@@ -31,7 +37,7 @@ export function SiteFooter() {
         <Brand />
         <nav
           aria-label="Footer navigation"
-          className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-10"
+          className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-3 sm:gap-10"
         >
           {footerGroups.map(({ title, items }) => (
             <div key={title}>
