@@ -1,5 +1,5 @@
 export const siteFooter = {
-  copyright: "2026 VANDAL LABS",
+  copyright: "2026 Zonos",
   groups: [
     {
       title: "Developers",
@@ -14,7 +14,7 @@ export const siteFooter = {
     },
     {
       title: "Company",
-      items: [{ label: "About" }, { label: "Contact" }],
+      items: [{ label: "About" }],
     },
   ],
 };
