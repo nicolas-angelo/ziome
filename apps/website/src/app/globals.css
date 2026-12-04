@@ -72,107 +72,11 @@
     isolation: isolate;
     container-type: size;
   }
-  .runic-seal {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(86cqw, 86cqh, 520px);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-  }
-  .runic-sphere-art,
-  .rune-brand-layer {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .rune-brand-layer {
-    z-index: 2;
-    pointer-events: none;
-  }
-  .rune-brand-orbit {
-    transform-origin: 0 0;
-    transform: rotate(var(--rune-orbit-angle, 0deg));
-  }
-  .rune-brand-medallion {
-    transform-origin: 0 0;
-    transform: rotate(calc(-1 * var(--rune-orbit-angle, 0deg)));
-  }
-  .rune-brand-icon {
-    color: var(--rune-light);
-    opacity: 0.85;
-    filter: drop-shadow(0 0 2px var(--rune-energy));
-  }
-  .rune-electric-stage {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    clip-path: url(#rune-electric-clearance);
-    transform: rotate(var(--rune-orbit-angle, 0deg));
-  }
-  .rune-electric-wrap {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 70.3333%;
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-  }
-  .electric-border {
-    position: relative;
-    isolation: isolate;
-  }
-  .rune-electric-border {
-    width: 100%;
-    height: 100%;
-  }
   .electric-border__canvas {
     position: absolute;
     z-index: 1;
     display: block;
     pointer-events: none;
-  }
-  .rune-inscriptions {
-    color: var(--rune-energy);
-    opacity: 0.85;
-    stroke-width: 1.1;
-    filter: drop-shadow(0 0 0.8px var(--rune-energy));
-    transition:
-      color 0.25s ease,
-      opacity 0.25s ease,
-      filter 0.3s ease;
-  }
-  .rune-exterior-letter {
-    stroke: var(--rune-light);
-    stroke-width: 1.4;
-  }
-  .runic-sphere[data-active="true"] .rune-inscriptions {
-    color: var(--rune-light);
-    opacity: 1;
-    filter: drop-shadow(0 0 3px var(--rune-energy));
-  }
-  .rune-outer-wheel {
-    transform: rotate(var(--rune-orbit-angle, 0deg));
-  }
-  .hero-zonos-sigil {
-    transform-origin: 0 0;
-  }
-  .rune-outer-wheel,
-  .rune-inner-wheel,
-  .rune-cluster,
-  .rune-sigil {
-    transform-origin: 0 0;
-  }
-  .rune-sigil {
-    opacity: var(--hero-sigil-opacity, 1);
-    transform: scale(1);
-    transition:
-      opacity 0.55s ease,
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .hero-sigil-halo {
     filter: blur(5px);
@@ -183,60 +87,6 @@
   }
   .hero-sigil-highlight {
     opacity: 0.85;
-  }
-  .rune-engraved-ring {
-    filter: drop-shadow(0 0 2.5px var(--rune-energy));
-  }
-  .rune-ring-engraving {
-    filter: drop-shadow(0 0 1px var(--rune-energy));
-  }
-  .rune-cluster {
-    opacity: 0.9;
-    transform: scale(1);
-    transition:
-      opacity 0.5s ease,
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-    filter: drop-shadow(0 0 3px var(--rune-energy));
-  }
-  .rune-center-aura {
-    opacity: 1;
-    transition: opacity 0.6s;
-  }
-  .runic-sphere[data-active="true"] .rune-sigil {
-    filter: drop-shadow(0 0 7px var(--rune-energy));
-  }
-  .runic-sphere[data-active="true"] .rune-cluster {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-  .runic-sphere[data-active="true"] .rune-center-aura {
-    opacity: 1;
-  }
-  .rune-activate {
-    display: none;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: clamp(64px, 16vw, 140px);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .runic-sphere[data-ready="true"] .rune-activate {
-    display: block;
-  }
-  .rune-activate:focus-visible {
-    outline: 1px solid var(--primary);
-    outline-offset: 12px;
-  }
-  .rune-activate[aria-disabled="true"] {
-    cursor: default;
   }
   @media (max-width: 640px) {
     .runic-sphere {
@@ -253,25 +103,11 @@
     .runic-sphere[data-in-view="true"] .hero-sigil-etch {
       animation-play-state: running;
     }
-    .runic-sphere[data-ready="true"] .hero-zonos-sigil {
-      animation: hero-sigil-breathe 6s ease-in-out infinite;
-      animation-play-state: paused;
-    }
-    .runic-sphere[data-in-view="true"] .hero-zonos-sigil {
-      animation-play-state: running;
-    }
     .runic-sphere[data-ready="true"] .hero-sigil-halo {
       animation: hero-halo-breathe 6s ease-in-out infinite;
       animation-play-state: paused;
     }
     .runic-sphere[data-in-view="true"] .hero-sigil-halo {
-      animation-play-state: running;
-    }
-    .runic-sphere[data-ready="true"] .rune-particles circle {
-      animation: rune-drift 8s ease-in-out infinite alternate;
-      animation-play-state: paused;
-    }
-    .runic-sphere[data-in-view="true"] .rune-particles circle {
       animation-play-state: running;
     }
   }
@@ -304,29 +140,6 @@
     50% {
       opacity: 0.65;
       filter: blur(7px);
-    }
-  }
-  @keyframes rune-drift {
-    from {
-      transform: translate(0, 5px);
-      opacity: 0.35;
-    }
-    to {
-      transform: translate(3px, -7px);
-      opacity: 0.85;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .rune-inscriptions,
-    .rune-sigil,
-    .rune-cluster,
-    .rune-center-aura {
-      transition: none;
-    }
-    .rune-cluster,
-    .runic-sphere[data-active="true"] .rune-cluster,
-    .runic-sphere[data-active="true"] .rune-sigil {
-      transform: none;
     }
   }
   h1,
@@ -442,52 +255,6 @@
     margin: 0 0 30px;
     line-height: 1.6;
   }
-  .arrival {
-    position: relative;
-    isolation: isolate;
-    min-height: 890px;
-    height: 100svh;
-    max-height: 1200px;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    text-align: center;
-  }
-  .arrival canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -2;
-  }
-  .arrival-shade {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      color-mix(in srgb, var(--background) 0.0000%, transparent),
-      color-mix(in srgb, var(--background) 73.3333%, transparent) 21%,
-      color-mix(in srgb, var(--background) 53.3333%, transparent) 48%,
-      color-mix(in srgb, var(--background) 0.0000%, transparent) 70%,
-      color-mix(in srgb, var(--background) 0.0000%, transparent)
-    );
-  }
-  .hero-copy {
-    padding-top: 174px;
-    position: relative;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .arrival-eyebrow {
-    font-size: 7px;
-    letter-spacing: 2px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    color: var(--arrival-eyebrow-text);
-    margin-bottom: 30px;
-  }
   .live-dot {
     width: 4px;
     height: 4px;
@@ -499,13 +266,6 @@
   }
   h1 em {
     color: var(--h1-text);
-  }
-  .arrival-intro {
-    font-size: 14px;
-    line-height: 1.85;
-    color: var(--arrival-intro-text);
-    margin: 28px 0 0;
-    letter-spacing: 0.1px;
   }
   .hero-glyph {
     position: absolute;
@@ -524,61 +284,9 @@
     height: 57px;
     width: 29px;
   }
-  .arrival-foot {
-    position: absolute;
-    bottom: 37px;
-    left: 5%;
-    right: 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font: 7px var(--mono);
-    letter-spacing: 1px;
-    color: var(--arrival-foot-text);
-  }
-  .begin-story {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    font-size: 7px;
-    color: var(--begin-story-text);
-  }
-  .begin-story span {
-    font-size: 18px;
-    color: var(--green);
-    animation: signal-down 3s ease-in-out infinite;
-  }
-  .begin-story:hover {
-    color: var(--green);
-  }
-  .chapter {
-    position: relative;
-    margin: 0 5%;
-  }
-  .chapter-rule {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid var(--line);
-    padding-top: 26px;
-    font: 7px var(--mono);
-    letter-spacing: 1.1px;
-    color: var(--chapter-rule-text);
-  }
-  .chapter-rule > span:first-child {
-    color: var(--chapter-rule-text-2);
-  }
   .awakening {
     padding-top: 0;
     padding-bottom: 80px;
-  }
-  .awakening-inner {
-    min-height: 650px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 65px;
   }
   .thread-sculpture {
     width: 100%;
@@ -605,16 +313,6 @@
     color: var(--sculpture-label-text);
     white-space: nowrap;
   }
-  .awakening-copy h2 > span {
-    color: var(--awakening-copy-text);
-  }
-  .awakening-copy > p:not(.eyebrow) {
-    font-size: 14px;
-    line-height: 1.9;
-    color: var(--awakening-copy-text-2);
-    max-width: 410px;
-    margin: 20px 0;
-  }
   .small-principle {
     font: 6px var(--mono);
     letter-spacing: 1.4px;
@@ -624,45 +322,6 @@
   }
   .world {
     padding-bottom: 70px;
-  }
-  .world-inner {
-    min-height: 720px;
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    align-items: center;
-    gap: 40px;
-  }
-  .world-copy {
-    padding-left: 6%;
-  }
-  .world-copy h2 {
-    font-size: clamp(42px, 4.8vw, 67px);
-    letter-spacing: -2.9px;
-    line-height: 1.06;
-    margin-bottom: 34px;
-  }
-  .world-copy h2 em {
-    color: var(--primary);
-  }
-  .world-copy > p:not(.eyebrow) {
-    font-size: 14px;
-    line-height: 1.9;
-    max-width: 370px;
-    color: var(--world-copy-text);
-    margin: 20px 0;
-  }
-  .world-copy strong {
-    font-weight: 450;
-    color: var(--world-copy-text-2);
-  }
-  .world-signature {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 35px;
-    font: 6px var(--mono);
-    letter-spacing: 1.3px;
-    color: var(--world-signature-text);
   }
   .signature-line {
     width: 30px;
@@ -913,11 +572,6 @@
     opacity: 1;
     transform: none;
   }
-  @keyframes signal-down {
-    50% {
-      transform: translateY(6px);
-    }
-  }
   @keyframes portal-breathe {
     50% {
       filter: drop-shadow(
@@ -927,7 +581,6 @@
     }
   }
   @media (min-width: 1600px) {
-    .chapter,
     footer {
       max-width: 1440px;
       margin-inline: auto;
@@ -938,53 +591,8 @@
     }
   }
   @media (max-width: 1000px) {
-    .arrival {
-      min-height: 850px;
-    }
-    .hero-copy {
-      padding-top: 165px;
-    }
-    .arrival-intro {
-      font-size: 13px;
-    }
-    .awakening-inner {
-      gap: 35px;
-      min-height: 630px;
-    }
-    .awakening-copy > p:not(.eyebrow) {
-      font-size: 12px;
-    }
-    .awakening-copy h2 {
-      font-size: 39px;
-    }
-    .awakening-copy .eyebrow {
-      font-size: 6px;
-      letter-spacing: 1.3px;
-    }
     .thread-sculpture {
       height: 390px;
-    }
-    .world-inner {
-      min-height: 650px;
-      gap: 10px;
-    }
-    .world-copy {
-      padding-left: 2%;
-    }
-    .world-copy h2 {
-      font-size: 48px;
-      letter-spacing: -2px;
-    }
-    .world-copy > p:not(.eyebrow) {
-      font-size: 12px;
-      max-width: 300px;
-    }
-    .world-copy .eyebrow {
-      font-size: 7px;
-    }
-    .world-signature {
-      font-size: 5px;
-      letter-spacing: 0.8px;
     }
     .portal-glyph img {
       height: 65px;
@@ -1039,24 +647,6 @@
     .nav-enter span {
       margin-left: 15px;
     }
-    .arrival {
-      min-height: 790px;
-      height: 100svh;
-      max-height: 1000px;
-    }
-    .hero-copy {
-      padding: 160px 5% 0;
-    }
-    .arrival-eyebrow {
-      font-size: 6px;
-      letter-spacing: 1.7px;
-      margin-bottom: 29px;
-    }
-    .arrival-intro {
-      font-size: 12px;
-      margin-top: 26px;
-      line-height: 1.9;
-    }
     .hero-glyph {
       top: 78%;
       height: 46px;
@@ -1066,81 +656,20 @@
       height: 46px;
       width: 24px;
     }
-    .arrival-foot {
-      left: 6%;
-      right: 6%;
-      bottom: 29px;
-      font-size: 5px;
-      align-items: flex-end;
-    }
-    .begin-story {
-      font-size: 5px;
-      letter-spacing: 0.9px;
-      gap: 12px;
-    }
-    .begin-story span {
-      font-size: 17px;
-    }
     .field-coordinate {
       font-size: 5px;
       max-width: 100px;
       line-height: 1.8;
       text-align: right;
     }
-    .chapter-index {
-      max-width: 90px;
-      line-height: 1.8;
-    }
-    .chapter {
-      margin-inline: 6%;
-    }
-    .chapter-rule {
-      font-size: 5px;
-      letter-spacing: 0.8px;
-      padding-top: 22px;
-      gap: 20px;
-    }
-    .chapter-rule > span:last-child {
-      max-width: 160px;
-      text-align: right;
-      line-height: 1.7;
-      font-size: 5px;
-    }
     .awakening {
       padding-bottom: 70px;
-    }
-    .awakening-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 35px;
-      min-height: 0;
-      padding-top: 45px;
     }
     .thread-sculpture {
       height: 260px;
       width: 80%;
       max-width: 300px;
       order: 1;
-    }
-    .awakening-copy {
-      order: 0;
-      padding-top: 30px;
-      width: 100%;
-    }
-    .awakening-copy h2 {
-      font-size: 37px;
-      letter-spacing: -1.7px;
-      margin-bottom: 25px;
-    }
-    .awakening-copy > p:not(.eyebrow) {
-      font-size: 13px;
-      max-width: 100%;
-      line-height: 1.9;
-    }
-    .awakening-copy .eyebrow {
-      font-size: 6px;
-      letter-spacing: 1.4px;
-      margin-bottom: 24px;
     }
     .small-principle {
       font-size: 5px;
@@ -1152,37 +681,6 @@
     }
     .world {
       padding-bottom: 60px;
-    }
-    .world-inner {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      gap: 15px;
-      padding-top: 70px;
-    }
-    .world-copy {
-      padding: 0;
-      width: 100%;
-    }
-    .world-copy h2 {
-      font-size: 48px;
-      letter-spacing: -2.3px;
-      margin-bottom: 26px;
-    }
-    .world-copy > p:not(.eyebrow) {
-      font-size: 13px;
-      max-width: 100%;
-      line-height: 1.9;
-    }
-    .world-copy .eyebrow {
-      font-size: 6px;
-      letter-spacing: 1.6px;
-      margin-bottom: 26px;
-    }
-    .world-signature {
-      font-size: 5px;
-      letter-spacing: 1px;
-      margin-top: 30px;
     }
     .portal {
       max-width: 440px;
@@ -1310,7 +808,6 @@
     html {
       scroll-behavior: auto;
     }
-    .begin-story span,
     .portal-glyph {
       animation: none;
     }
@@ -1336,20 +833,6 @@
   }
   .nav-enter {
     font-size: 10px;
-  }
-  .hero-copy {
-    padding-top: 205px;
-  }
-  .arrival h1 {
-    font-size: clamp(64px, 7.8vw, 113px);
-    letter-spacing: -5.2px;
-    line-height: 1.06;
-  }
-  .arrival-intro {
-    font-size: 16px;
-    letter-spacing: 0.1px;
-    margin-top: 30px;
-    color: var(--arrival-intro-text-2);
   }
   .hero-glyph {
     top: 78%;
@@ -1455,10 +938,6 @@
     padding-left: 18px;
     font-size: 12px !important;
     margin-top: 28px !important;
-  }
-  .philosophy-reading {
-    max-width: 1000px;
-    margin: 0 auto;
   }
   .lore-disclosure {
     border-top: 1px solid var(--lore-disclosure-border-top);
@@ -1615,11 +1094,6 @@
     line-height: 1.8;
     color: var(--pillars-heading-text);
   }
-  .relic-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 45px;
-  }
   .relic {
     text-align: center;
     position: relative;
@@ -1631,49 +1105,6 @@
     position: absolute;
     left: -28px;
     top: 45%;
-  }
-  .relic-art {
-    height: 330px;
-    max-width: 300px;
-    margin: 0 auto;
-    position: relative;
-  }
-  .relic-art:after {
-    content: "";
-    position: absolute;
-    bottom: 3%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--relic-art-background),
-      transparent
-    );
-  }
-  .relic-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 13px 30px var(--relic-art-filter));
-    transition:
-      transform 0.5s,
-      filter 0.5s;
-  }
-  .relic:hover .relic-art img {
-    transform: translateY(-6px);
-    filter: drop-shadow(
-      0 15px 35px color-mix(in srgb, var(--primary) 3.9216%, transparent)
-    );
-  }
-  .relic-index {
-    font: 6px var(--mono);
-    letter-spacing: 1.5px;
-    color: var(--relic-index-text);
-    display: block;
-    margin-top: 14px;
   }
   .relic h3 {
     font-size: 25px;
@@ -1715,108 +1146,10 @@
     color: var(--relic-text-2);
     margin: 0 0 3px;
   }
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .project-card {
-    border: 1px solid var(--project-card-border);
-    border-radius: 15px;
-    overflow: hidden;
-    background: linear-gradient(
-      var(--project-card-background),
-      var(--project-card-background-2)
-    );
-    transition:
-      border-color 0.4s,
-      transform 0.4s;
-  }
-  .project-card:hover {
-    border-color: var(--project-card-border-color);
-    transform: translateY(-4px);
-  }
-  .project-image {
-    position: relative;
-    aspect-ratio: 640 / 400;
-    border-bottom: 1px solid var(--project-image-border-bottom);
-    overflow: hidden;
-  }
-  .project-image > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.6s;
-  }
-  .project-card:hover .project-image > img {
-    transform: scale(1.035);
-  }
-  .project-number {
-    position: absolute;
-    left: 18px;
-    top: 15px;
-    font: 8px var(--mono);
-    letter-spacing: 1px;
-    color: var(--project-number-text);
-  }
-  .project-copy {
-    padding: 26px 24px;
-  }
-  .project-type {
-    font: 6px var(--mono);
-    letter-spacing: 1.4px;
-    color: var(--project-type-text);
-    margin: 0 0 16px;
-  }
-  .project-copy h3 {
-    font-size: 25px;
-    letter-spacing: -0.5px;
-    font-weight: 500;
-    margin: 0 0 17px;
-  }
-  .project-copy > p:not(.project-type) {
-    font-size: 12px;
-    line-height: 1.85;
-    color: var(--project-copy-text);
-    min-height: 89px;
-    margin: 0 0 25px;
-  }
-  .project-status {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    align-items: center;
-    border-top: 1px solid var(--project-status-border-top);
-    padding-top: 18px;
-    font: 5px var(--mono);
-    letter-spacing: 1px;
-    color: var(--project-status-text);
-  }
-  .project-status > span {
-    font-size: 16px;
-    color: var(--project-status-text-2);
-  }
-  .enter .chapter-rule {
-    margin-bottom: 0;
-  }
   footer .labs-word {
     font-size: 13px;
   }
-  .world-copy > p:not(.eyebrow) {
-    max-width: 400px;
-  }
   @media (max-width: 1000px) {
-    .hero-copy {
-      padding-top: 220px;
-    }
-    .arrival h1 {
-      font-size: 76px;
-      letter-spacing: -3.5px;
-    }
-    .arrival-intro {
-      font-size: 15px;
-    }
     .philosophy-intro {
       gap: 40px;
       padding-top: 80px;
@@ -1858,14 +1191,8 @@
     .pillars-heading h2 {
       font-size: 49px;
     }
-    .relic-grid {
-      gap: 20px;
-    }
     .relic + .relic:before {
       left: -15px;
-    }
-    .relic-art {
-      height: 270px;
     }
     .relic h3 {
       font-size: 23px;
@@ -1875,31 +1202,6 @@
     }
     .relic p br {
       display: none;
-    }
-    .relic-index {
-      font-size: 5px;
-      letter-spacing: 1.2px;
-    }
-    .project-grid {
-      gap: 13px;
-    }
-    .project-copy {
-      padding: 22px 17px;
-    }
-    .project-copy h3 {
-      font-size: 22px;
-    }
-    .project-type {
-      font-size: 5px;
-      letter-spacing: 0.7px;
-    }
-    .project-copy > p:not(.project-type) {
-      font-size: 11px;
-      min-height: 105px;
-    }
-    .project-status {
-      font-size: 4.5px;
-      letter-spacing: 0.5px;
     }
     .projects-heading > p {
       font-size: 11px;
@@ -1920,23 +1222,6 @@
     }
     .nav-enter span {
       margin-left: 9px;
-    }
-    .hero-copy {
-      padding-top: 207px;
-      padding-inline: 4%;
-    }
-    .arrival h1 {
-      font-size: clamp(40px, 8.9vw, 58px);
-      letter-spacing: -2.3px;
-      line-height: 1.08;
-    }
-    .arrival-intro {
-      font-size: 13px;
-      margin-top: 26px;
-    }
-    .arrival-eyebrow {
-      font-size: 5px;
-      letter-spacing: 1.6px;
     }
     .hero-glyph {
       top: 77%;
@@ -2072,20 +1357,8 @@
       max-width: 260px;
       margin-inline: auto;
     }
-    .relic-grid {
-      grid-template-columns: 1fr;
-      gap: 42px;
-    }
     .relic + .relic:before {
       display: none;
-    }
-    .relic-art {
-      height: 285px;
-      max-width: 270px;
-    }
-    .relic-index {
-      margin-top: 8px;
-      font-size: 6px;
     }
     .relic h3 {
       font-size: 27px;
@@ -2117,56 +1390,8 @@
       max-width: 100%;
       margin-top: 25px;
     }
-    .project-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    .project-copy {
-      padding: 25px;
-    }
-    .project-type {
-      font-size: 6px;
-      letter-spacing: 1.4px;
-    }
-    .project-copy h3 {
-      font-size: 28px;
-    }
-    .project-copy > p:not(.project-type) {
-      font-size: 13px;
-      line-height: 1.9;
-      min-height: 0;
-      margin-bottom: 25px;
-    }
-    .project-status {
-      font-size: 5px;
-      letter-spacing: 0.9px;
-    }
-    .project-number {
-      font-size: 9px;
-      left: 20px;
-      top: 18px;
-    }
-    .project-image {
-      aspect-ratio: 640 / 360;
-    }
-    .project-card {
-      border-radius: 14px;
-    }
-    .chapter-rule > span:last-child {
-      max-width: 160px;
-    }
-    .world-copy > p:not(.eyebrow) {
-      max-width: 100%;
-    }
     footer .labs-word {
       font-size: 12px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .relic-art img,
-    .project-card,
-    .project-image > img {
-      transition: none;
     }
   }
   .waitlist-button {
@@ -2202,117 +1427,7 @@
       letter-spacing: -2.5px;
     }
   }
-  @media (min-width: 641px) {
-    .arrival {
-      min-height: 950px;
-    }
-    .hero-copy {
-      padding-top: 165px;
-    }
-  }
   /* Keep the celestial chart in its own layout space, clear of all hero copy. */
-  .arrival {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    height: auto;
-    min-height: 100svh;
-    max-height: none;
-    overflow: hidden;
-  }
-  .hero-copy {
-    width: 100%;
-    padding: 170px 5% 0;
-    flex-shrink: 0;
-  }
-  .arrival-shade {
-    display: none;
-  }
-  .planet-stage {
-    position: relative;
-    isolation: isolate;
-    width: min(100%, 660px);
-    height: 470px;
-    margin: 32px auto 0;
-    flex-shrink: 0;
-  }
-  .arrival .planet-stage canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-  }
-  .arrival-foot {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    right: auto;
-    width: 90%;
-    margin: 10px auto 0;
-    padding-bottom: 35px;
-    flex-shrink: 0;
-  }
-  .world-copy h2 {
-    font-size: clamp(40px, 4.7vw, 66px);
-  }
-  @media (max-width: 1000px) {
-    .hero-copy {
-      padding-top: 165px;
-    }
-    .planet-stage {
-      height: 430px;
-      margin-top: 30px;
-    }
-    .world-copy h2 {
-      font-size: 44px;
-    }
-  }
-  @media (max-width: 640px) {
-    .arrival {
-      min-height: 100svh;
-    }
-    .hero-copy {
-      padding: 165px 5% 0;
-    }
-    .arrival h1 {
-      font-size: clamp(47px, 10.6vw, 66px);
-      letter-spacing: -2.7px;
-      line-height: 1.07;
-    }
-    .arrival-intro {
-      margin-top: 25px;
-    }
-    .planet-stage {
-      width: 100%;
-      height: 340px;
-      margin-top: 23px;
-    }
-    .arrival-foot {
-      width: 88%;
-      margin-top: 8px;
-      padding-bottom: 30px;
-    }
-    .world-copy h2 {
-      font-size: 44px;
-      letter-spacing: -2.2px;
-    }
-  }
-  .relic-awakening {
-    aspect-ratio: 420 / 440;
-    max-width: 470px;
-  }
-  .relic-awakening > svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .relic-half,
-  .relic-rift,
-  .relic-aura,
-  .relic-outlines,
-  .relic-ends,
   .incoming-signal,
   .outgoing-signals,
   .state-dormant,
@@ -2321,33 +1436,6 @@
     animation-duration: 16s;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
-  }
-  .relic-half-left {
-    animation-name: relic-open-left;
-  }
-  .relic-half-right {
-    animation-name: relic-open-right;
-  }
-  .relic-rift {
-    opacity: 0;
-    animation-name: relic-light;
-  }
-  .relic-aura {
-    opacity: 0;
-    animation-name: relic-aura;
-  }
-  .relic-outlines {
-    opacity: 0;
-    animation-name: relic-paths;
-  }
-  .relic-outlines path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: relic-draw 16s linear infinite;
-  }
-  .relic-ends {
-    opacity: 0;
-    animation-name: relic-ends;
   }
   .incoming-signal {
     opacity: 0;
@@ -2369,69 +1457,6 @@
   .state-action {
     opacity: 0;
     animation-name: relic-state-action;
-  }
-  @keyframes relic-open-left {
-    0%,
-    40%,
-    86%,
-    100% {
-      transform: translateX(0);
-    }
-    47%,
-    71% {
-      transform: translateX(-5px);
-    }
-    81% {
-      transform: translateX(-1px);
-    }
-  }
-  @keyframes relic-open-right {
-    0%,
-    40%,
-    86%,
-    100% {
-      transform: translateX(0);
-    }
-    47%,
-    71% {
-      transform: translateX(5px);
-    }
-    81% {
-      transform: translateX(1px);
-    }
-  }
-  @keyframes relic-light {
-    0%,
-    39%,
-    87%,
-    100% {
-      opacity: 0;
-    }
-    43% {
-      opacity: 0.3;
-    }
-    48%,
-    70% {
-      opacity: 1;
-    }
-    80% {
-      opacity: 0.15;
-    }
-  }
-  @keyframes relic-aura {
-    0%,
-    40%,
-    88%,
-    100% {
-      opacity: 0;
-    }
-    49%,
-    71% {
-      opacity: 1;
-    }
-    80% {
-      opacity: 0.2;
-    }
   }
   @keyframes relic-incoming {
     0%,
@@ -2455,45 +1480,6 @@
     51%,
     72% {
       opacity: 1;
-    }
-  }
-  @keyframes relic-paths {
-    0%,
-    49%,
-    87%,
-    100% {
-      opacity: 0;
-    }
-    52%,
-    72% {
-      opacity: 0.75;
-    }
-    80% {
-      opacity: 0.15;
-    }
-  }
-  @keyframes relic-draw {
-    0%,
-    49% {
-      stroke-dashoffset: 1;
-    }
-    73%,
-    100% {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes relic-ends {
-    0%,
-    63%,
-    86%,
-    100% {
-      opacity: 0;
-    }
-    74% {
-      opacity: 1;
-    }
-    81% {
-      opacity: 0.2;
     }
   }
   @keyframes relic-state-dormant {
@@ -2532,33 +1518,12 @@
       opacity: 1;
     }
   }
-  @media (max-width: 640px) {
-    .relic-awakening {
-      width: 100%;
-      max-width: 340px;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .relic-awakening * {
-      animation: none !important;
-    }
     .incoming-signal,
     .outgoing-signals,
     .state-signal,
     .state-action {
       display: none;
-    }
-    .relic-rift {
-      opacity: 0.25;
-    }
-    .relic-aura {
-      opacity: 0.1;
-    }
-    .relic-outlines {
-      opacity: 0.2;
-    }
-    .relic-outlines path {
-      stroke-dashoffset: 0;
     }
     .state-dormant {
       opacity: 1;
@@ -2632,150 +1597,9 @@
     }
   }
   /* Chapters connected by a passage through space, rather than a sidebar. */
-  .arrival-intro {
-    max-width: 510px;
-    margin: 28px auto 0;
-    font-size: 15px;
-    line-height: 1.8;
-    letter-spacing: 0;
-  }
-  .chapter h2 {
-    font-size: clamp(34px, 4vw, 56px);
-    line-height: 1.12;
-    letter-spacing: -2px;
-  }
-  .voyage {
-    padding-bottom: 100px;
-  }
-  .voyage-body {
-    position: relative;
-  }
-  .voyage-story {
-    position: relative;
-    z-index: 1;
-  }
-  .voyage-step {
-    position: relative;
-    max-width: 740px;
-    margin: 0 auto;
-    padding: 85px 0 25px;
-    scroll-margin-top: 60px;
-  }
-  .voyage-step h3 {
-    font-size: clamp(28px, 2.8vw, 38px);
-    line-height: 1.18;
-    font-weight: 500;
-    letter-spacing: -1.2px;
-    margin: 0 0 30px;
-    max-width: 740px;
-  }
-  .voyage-step .eyebrow {
-    font-size: 7px;
-    margin-bottom: 26px;
-  }
-  .voyage-step > p:not(.eyebrow) {
-    font-size: 14px;
-    color: var(--voyage-step-text);
-    line-height: 1.95;
-    margin: 0 0 23px;
-    max-width: 620px;
-  }
-  .voyage-step > .voyage-emphasis {
-    color: var(--voyage-step-text-2) !important;
-    font-size: 17px !important;
-    line-height: 1.8 !important;
-    margin: 30px 0 0 !important;
-  }
-  .voyage-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 30px;
-    font-size: 12px;
-    color: var(--voyage-link-text);
-    padding: 13px 0;
-    margin-top: 15px;
-    border-bottom: 1px solid var(--voyage-link-border-bottom);
-  }
-  .voyage-link span {
-    color: var(--green);
-    font-size: 19px;
-  }
-  .voyage-link:hover {
-    border-color: var(--green);
-  }
-  .voyage-crossing {
-    position: relative;
-    height: 250px;
-    pointer-events: none;
-  }
-  .voyage-crossing > span {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    font: 6px var(--mono);
-    letter-spacing: 1.5px;
-    color: var(--voyage-crossing-text);
-    text-align: center;
-    white-space: nowrap;
-    padding: 12px 18px;
-    background: radial-gradient(
-      ellipse,
-      var(--background) 50%,
-      color-mix(in srgb, var(--background) 0.0000%, transparent) 75%
-    );
-  }
-  .flight-chart {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    overflow: hidden;
-  }
-  .flight-route {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .flight-path {
-    fill: none;
-    stroke: var(--flight-path-stroke);
-    stroke-width: 0.8;
-    stroke-dasharray: 2 8;
-  }
-  .flight-progress {
-    fill: none;
-    stroke: var(--flight-progress-stroke);
-    stroke-width: 0.8;
-  }
-  .flight-ship {
-    filter: drop-shadow(
-      0 0 8px color-mix(in srgb, var(--primary) 33.3333%, transparent)
-    );
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
   .engine-plume {
     transform-origin: 0 12px;
     animation: flight-engine 1.7s ease-in-out infinite alternate;
-  }
-  .flight-stars {
-    fill: var(--flight-stars-fill);
-  }
-  .flight-stop-core {
-    fill: var(--flight-stop-core-fill);
-    stroke: var(--flight-stop-core-stroke);
-    stroke-width: 0.8;
-  }
-  .flight-stop-light {
-    fill: var(--primary);
-    opacity: 0.6;
-  }
-  .flight-stop text {
-    font: 6px var(--mono);
-    letter-spacing: 0.6px;
-    fill: var(--flight-stop-fill);
   }
   @keyframes flight-engine {
     to {
@@ -2783,227 +1607,13 @@
       opacity: 0.65;
     }
   }
-  @media (max-width: 1000px) {
-    .arrival-intro {
-      font-size: 14px;
-      max-width: 510px;
-    }
-    .voyage-step {
-      max-width: 650px;
-    }
-    .voyage-crossing {
-      height: 225px;
-    }
-  }
-  @media (max-width: 640px) {
-    .arrival-intro {
-      max-width: 320px;
-      font-size: 12px;
-      line-height: 1.85;
-      margin-top: 24px;
-    }
-    .chapter h2 {
-      font-size: 34px;
-      letter-spacing: -1.4px;
-    }
-    .voyage {
-      padding-bottom: 65px;
-    }
-    .voyage-step {
-      padding: 60px 0 10px;
-    }
-    .voyage-step h3 {
-      font-size: 27px;
-      letter-spacing: -0.8px;
-    }
-    .voyage-step h3 br {
-      display: none;
-    }
-    .voyage-step > p:not(.eyebrow) {
-      font-size: 13px;
-    }
-    .voyage-step > .voyage-emphasis {
-      font-size: 15px !important;
-    }
-    .voyage-step .eyebrow {
-      font-size: 6px;
-      letter-spacing: 1px;
-    }
-    .voyage-crossing {
-      height: 180px;
-    }
-    .voyage-crossing > span {
-      font-size: 5px;
-      letter-spacing: 0.8px;
-    }
-    .flight-ship {
-      filter: drop-shadow(
-        0 0 5px color-mix(in srgb, var(--primary) 33.3333%, transparent)
-      );
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     .engine-plume {
       animation: none;
       opacity: 0.5;
     }
-    .flight-ship {
-      transition: none;
-    }
   }
   /* Project zero: intelligence taking form. */
-  .encounter {
-    padding-bottom: 65px;
-  }
-  .birth-scene {
-    position: relative;
-    height: 420px;
-    max-width: 1000px;
-    margin: 20px auto 0;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .birth-scene canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .birth-mark {
-    position: absolute;
-    width: 54px;
-    height: 108px;
-    object-fit: contain;
-    left: 50%;
-    top: 47%;
-    transform: translate(-50%, -50%) scale(0.88);
-    opacity: 0;
-    filter: brightness(2) blur(14px);
-    transition:
-      opacity 2.5s,
-      filter 3s,
-      transform 4s;
-  }
-  .birth-light {
-    position: absolute;
-    left: 50%;
-    top: 47%;
-    width: 330px;
-    height: 240px;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(
-      ellipse,
-      color-mix(in srgb, var(--primary) 10.9804%, transparent),
-      transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 4s;
-  }
-  .birth-scene.born .birth-mark {
-    opacity: 1;
-    filter: brightness(1.35)
-      drop-shadow(
-        0 0 14px color-mix(in srgb, var(--primary) 40.0000%, transparent)
-      );
-    transform: translate(-50%, -50%) scale(1);
-  }
-  .birth-scene.born .birth-light {
-    opacity: 1;
-  }
-  .birth-caption {
-    position: absolute;
-    bottom: 32px;
-    left: 0;
-    right: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 13px;
-    font: 7px var(--mono);
-    letter-spacing: 2px;
-    color: var(--birth-caption-text);
-    opacity: 0;
-    transition: opacity 2s 2s;
-  }
-  .birth-caption > span:last-child {
-    color: var(--birth-caption-text-2);
-    font-size: 9px;
-    letter-spacing: 3px;
-  }
-  .born .birth-caption {
-    opacity: 1;
-  }
-  .encounter-intro {
-    max-width: 930px;
-    margin: 0 auto 65px;
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 65px;
-  }
-  .encounter-greeting .eyebrow {
-    font-size: 7px;
-    margin-bottom: 25px;
-  }
-  .encounter-greeting h2 {
-    margin-bottom: 22px;
-    white-space: normal;
-  }
-  .encounter-greeting h2 em {
-    color: var(--primary);
-  }
-  .encounter-name {
-    font-size: 21px;
-    color: var(--encounter-name-text);
-    letter-spacing: -0.5px;
-  }
-  .encounter-copy > p {
-    font-size: 13px;
-    line-height: 1.95;
-    color: var(--encounter-copy-text);
-    margin: 0 0 19px;
-  }
-  .encounter-copy > .encounter-lead {
-    color: var(--encounter-copy-text-2);
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 20px;
-  }
-  .encounter-traits {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-top: 29px;
-    font: 6px var(--mono);
-    letter-spacing: 1.1px;
-    color: var(--encounter-traits-text);
-  }
-  .encounter-traits > span:before {
-    content: "·";
-    margin-right: 9px;
-    color: var(--green);
-  }
-  .encounter .philosophy-reading {
-    max-width: 930px;
-  }
-  .encounter-invitation {
-    padding: 70px 0 45px;
-    text-align: center;
-  }
-  .encounter-invitation > p {
-    font-size: 14px;
-    color: var(--project-copy-text);
-    line-height: 1.6;
-    margin: 0 0 9px;
-  }
-  .encounter-invitation > .invitation-answer {
-    font-size: 25px;
-    color: var(--encounter-invitation-text);
-    letter-spacing: -0.6px;
-  }
-  .encounter-invitation .voyage-link {
-    margin-top: 20px;
-    font-size: 11px;
-  }
   .agent-archive {
     padding-top: 140px;
   }
@@ -3014,210 +1624,10 @@
     letter-spacing: 1px;
     color: var(--archive-back-text);
   }
-  @media (max-width: 1000px) {
-    .encounter-intro {
-      gap: 35px;
-    }
-    .encounter-greeting h2 {
-      font-size: 35px;
-      letter-spacing: -1.4px;
-    }
-    .birth-scene {
-      height: 380px;
-    }
-    .encounter-copy > p {
-      font-size: 12px;
-    }
-  }
-  @media (max-width: 640px) {
-    .birth-scene {
-      height: 340px;
-      margin-top: 5px;
-    }
-    .birth-mark {
-      width: 45px;
-      height: 90px;
-    }
-    .birth-caption {
-      font-size: 6px;
-      bottom: 30px;
-    }
-    .encounter-intro {
-      display: block;
-      margin-bottom: 45px;
-    }
-    .encounter-greeting {
-      margin-bottom: 30px;
-    }
-    .encounter-greeting h2 {
-      font-size: 36px;
-    }
-    .encounter-name {
-      font-size: 19px;
-      margin-bottom: 0;
-    }
-    .encounter-copy > p {
-      font-size: 13px;
-    }
-    .encounter-copy > .encounter-lead {
-      font-size: 16px;
-    }
-    .encounter-traits {
-      gap: 15px;
-      font-size: 5px;
-    }
-    .encounter-invitation {
-      padding-top: 50px;
-    }
-    .encounter-invitation > .invitation-answer {
-      font-size: 23px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .birth-mark,
-    .birth-light,
-    .birth-caption {
-      transition: none;
-    }
-  }
 
   /* Four axioms: small, engraved emblems. */
-  .encounter .axiom-emblem {
-    width: 52px;
-    height: 52px;
-    border: 2px solid var(--encounter-border);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    margin-bottom: 25px;
-    color: var(--encounter-text);
-    background:
-      radial-gradient(
-        ellipse at 28% 18%,
-        var(--encounter-background),
-        transparent 70%
-      ),
-      linear-gradient(
-        145deg,
-        var(--encounter-background-2),
-        var(--encounter-background-3) 58%,
-        var(--encounter-background-4)
-      );
-    box-shadow:
-      inset 0 1px 10px var(--encounter-box-shadow),
-      0 5px 20px var(--encounter-box-shadow-2);
-  }
-  .encounter .axiom-emblem svg {
-    width: 38px;
-    height: 38px;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    filter: drop-shadow(
-      0 0 5px color-mix(in srgb, var(--primary) 10.1961%, transparent)
-    );
-  }
-  .encounter .lore-disclosure summary > i {
-    display: grid;
-    place-items: center;
-    transition: transform 0.3s ease;
-  }
-  .encounter .lore-disclosure summary > i svg {
-    width: 18px;
-    height: 18px;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .encounter .lore-disclosure[open] summary > i {
-    transform: rotate(180deg);
-  }
-  @media (max-width: 600px) {
-    .encounter .axiom-emblem {
-      width: 46px;
-      height: 46px;
-      margin-bottom: 18px;
-    }
-    .encounter .axiom-emblem svg {
-      width: 34px;
-      height: 34px;
-    }
-  }
 
   /* Axioms as collected lore, each with its own seal. */
-  .encounter .greek-grid {
-    gap: 20px;
-    padding: 20px 0 28px;
-  }
-  .encounter .greek-grid > .axiom-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 28px 30px 25px;
-    border: 1px solid var(--encounter-border-2);
-    border-radius: 18px;
-    background:
-      radial-gradient(
-        ellipse at 50% 0%,
-        var(--encounter-background-5),
-        transparent 65%
-      ),
-      linear-gradient(
-        155deg,
-        var(--encounter-background-6),
-        var(--encounter-background-7) 75%
-      );
-    box-shadow: inset 0 1px 0 var(--encounter-box-shadow-3);
-    overflow: hidden;
-  }
-  .encounter .axiom-index {
-    font: 7px var(--mono);
-    letter-spacing: 2px;
-    color: var(--encounter-text-2);
-    margin-bottom: 23px;
-  }
-  .encounter .axiom-card .axiom-emblem {
-    flex-shrink: 0;
-    margin-bottom: 22px;
-  }
-  .encounter .axiom-card .greek-word {
-    justify-content: center;
-    gap: 10px;
-  }
-  .encounter .axiom-card h3 {
-    margin: 17px 0 12px;
-    color: var(--encounter-text-3);
-  }
-  .encounter .axiom-card p {
-    max-width: 340px;
-    margin: 0 auto 22px;
-  }
-  .encounter .axiom-card a {
-    margin-top: auto;
-    padding-top: 4px;
-  }
-  .encounter .axiom-card:hover {
-    border-color: var(--encounter-border-color);
-  }
-  @media (max-width: 600px) {
-    .encounter .greek-grid {
-      gap: 16px;
-    }
-    .encounter .greek-grid > .axiom-card {
-      padding: 25px 24px;
-      border-bottom: 1px solid var(--encounter-border-2);
-    }
-    .encounter .axiom-index {
-      margin-bottom: 20px;
-    }
-    .encounter .axiom-card .axiom-emblem {
-      margin-bottom: 20px;
-    }
-  }
   /* Sectors: a horizontal expedition through distinct environments. */
   .sectors {
     padding-bottom: 100px;
@@ -3369,71 +1779,15 @@
     }
   }
   /* Give chapter transitions room and keep editorial labels readable. */
-  .arrival {
-    padding-bottom: 48px;
-  }
-  .chapter + .chapter {
-    margin-top: 48px;
-  }
-  .chapter-rule {
-    padding-top: 32px;
-    font-size: 6px;
-  }
 
   @media (max-width: 640px) {
-    .arrival {
-      padding-bottom: 64px;
-    }
-    .chapter + .chapter {
-      margin-top: 64px;
-    }
-    .chapter-rule {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 12px;
-      padding-top: 32px;
-      font-size: 10px;
-      line-height: 1.7;
-      letter-spacing: 1px;
-      color: var(--chapter-rule-text-3);
-    }
-    .chapter-rule > span:first-child {
-      color: var(--label);
-    }
-    .chapter-rule > span:last-child {
-      max-width: 100%;
-      font-size: 10px;
-      line-height: 1.7;
-      text-align: left;
-    }
     .eyebrow,
-    .arrival-eyebrow,
-    .voyage-step .eyebrow,
-    .encounter-greeting .eyebrow,
-    .projects-heading .eyebrow {
+  .projects-heading .eyebrow {
       font-size: 11px;
       line-height: 1.7;
       letter-spacing: 1.2px;
       color: var(--eyebrow-text-2);
     }
-    .arrival-foot {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px 20px;
-      margin-top: 24px;
-      padding-bottom: 16px;
-      font-size: 10px;
-      line-height: 1.7;
-      color: var(--chapter-rule-text-3);
-    }
-    .begin-story {
-      grid-column: 1 / -1;
-      grid-row: 1;
-      font-size: 10px;
-      letter-spacing: 1px;
-      gap: 14px;
-    }
-    .chapter-index,
     .field-coordinate {
       max-width: none;
       font-size: 10px;
@@ -3441,48 +1795,24 @@
     .field-coordinate {
       text-align: right;
     }
-    .voyage-step {
-      padding-top: 80px;
-    }
-    .voyage-crossing {
-      height: 220px;
-    }
-    .voyage-crossing > span {
-      width: 75%;
-      white-space: normal;
-      font-size: 10px;
-      line-height: 1.8;
-      letter-spacing: 1px;
-      color: var(--voyage-crossing-text-2);
-    }
-    .birth-caption,
-    .birth-caption > span:last-child,
-    .encounter-traits,
     .lore-disclosure summary > span,
-    .encounter .axiom-index,
-    .sector-tag,
-    .sector-status,
-    .sector-coordinate,
-    .swipe-footer,
-    .swipe-footer > span:last-child,
-    .project-type,
-    .project-status,
-    .project-number,
-    footer > span,
-    footer > a:last-child {
+  .sector-tag,
+  .sector-status,
+  .sector-coordinate,
+  .swipe-footer,
+  .swipe-footer > span:last-child,
+  footer > span,
+  footer > a:last-child {
       font-size: 10px;
       line-height: 1.8;
       letter-spacing: 1px;
     }
-    .encounter-traits,
     .lore-disclosure summary > span,
-    .sector-tag,
-    .sector-status,
-    .swipe-footer,
-    .project-type,
-    .project-status,
-    footer > span,
-    footer > a:last-child {
+  .sector-tag,
+  .sector-status,
+  .swipe-footer,
+  footer > span,
+  footer > a:last-child {
       color: var(--chapter-rule-text-3);
     }
     .swipe-footer {
@@ -3498,96 +1828,16 @@
   }
 
   /* The hero footer now contains only the centered exploration link. */
-  .arrival-foot {
-    justify-content: center;
-  }
 
   /* Hero supporting copy. */
-  .arrival-intro {
-    font-size: 17px;
-  }
-  @media (max-width: 1000px) {
-    .arrival-intro {
-      font-size: 16px;
-    }
-  }
-  @media (max-width: 640px) {
-    .arrival-intro {
-      font-size: 14px;
-      max-width: 340px;
-    }
-  }
 
   /* Keep the exploration cue at the end of the hero, within normal flow. */
-  .arrival {
-    min-height: 100svh;
-    padding-bottom: 32px;
-  }
-  .arrival-foot {
-    margin-top: auto;
-    padding-top: 24px;
-    padding-bottom: 0;
-  }
-  @media (max-width: 640px) {
-    .arrival {
-      padding-bottom: 32px;
-    }
-    .arrival-foot {
-      margin-top: auto;
-      padding-top: 24px;
-      padding-bottom: 0;
-    }
-  }
 
   /* Fit the initial mobile viewport, including expanded browser chrome. */
-  @media (max-width: 640px) {
-    .arrival {
-      min-height: 100vh;
-      /* biome-ignore lint/suspicious/noDuplicateProperties: Preserve the vh fallback for browsers without small viewport units. */
-      min-height: 100svh;
-      padding-bottom: max(24px, env(safe-area-inset-bottom));
-    }
-    .hero-copy {
-      padding-top: clamp(96px, 15svh, 132px);
-    }
-    .planet-stage {
-      height: clamp(180px, calc(100svh - 440px), 340px);
-      margin-top: 16px;
-    }
-    .arrival-foot {
-      padding-top: 16px;
-    }
-  }
-  .arrival-foot {
-    position: relative;
-    z-index: 100;
-  }
 
   /* Keep project artwork compact without cropping the illustrations. */
-  .project-image {
-    aspect-ratio: 2 / 1;
-    background: var(--encounter-background-7);
-  }
-  .project-image > img {
-    object-fit: contain;
-  }
-  @media (max-width: 640px) {
-    .project-image {
-      aspect-ratio: 2 / 1;
-    }
-  }
 
   /* The Harness is the terminal itself, rather than an image of one. */
-  .harness-terminal {
-    display: flex;
-    flex-direction: column;
-    background: var(--encounter-background-4);
-    border-color: var(--harness-terminal-border-color);
-    font-family: var(--mono);
-  }
-  .harness-terminal:hover {
-    transform: none;
-  }
   .tui-header {
     display: flex;
     align-items: center;
@@ -3750,100 +2000,8 @@
   }
 
   /* Match all project illustration headers; cycle through compact terminal states. */
-  .project-image.harness-terminal {
-    aspect-ratio: 2 / 1;
-    border-radius: 0;
-  }
-  .harness-terminal .tui-header {
-    padding: 10px 15px;
-    flex-shrink: 0;
-  }
-  .harness-terminal .tui-brand {
-    font-size: 13px;
-    gap: 7px;
-  }
-  .harness-terminal .tui-brand img {
-    width: 10px;
-    height: 19px;
-    object-fit: contain;
-  }
-  .harness-terminal .tui-version,
-  .harness-terminal .tui-demo {
-    font-size: 8px;
-  }
-  .harness-terminal .tui-session {
-    padding: 12px 15px;
-    display: flex;
-    align-items: center;
-    min-height: 0;
-    font-size: 11px;
-    line-height: 1.65;
-  }
-  .harness-terminal .tui-session > div {
-    width: 100%;
-  }
-  .harness-terminal .tui-event {
-    margin: 0;
-    padding: 8px 10px;
-  }
-  .harness-terminal .tui-event p {
-    margin: 5px 0 1px;
-  }
-  .harness-terminal .tui-line {
-    margin: 0;
-  }
-  .harness-terminal .tui-reply {
-    border: 0;
-    margin: 0;
-    padding: 0;
-  }
-  .harness-terminal .tui-reply p {
-    margin: 5px 0 0;
-  }
-  .harness-terminal .tui-prompt {
-    margin: 7px 0 0;
-  }
-
-  .harness-terminal .tui-session {
-    display: block;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--harness-terminal-scrollbar-color) transparent;
-    overflow-anchor: none;
-  }
-  .harness-terminal .tui-prompt {
-    margin: 0 0 12px;
-  }
-  .harness-terminal .tui-event {
-    margin-bottom: 12px;
-  }
-  .harness-terminal .tui-line {
-    margin: 10px 0;
-  }
-  .harness-terminal .tui-reply {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--tui-reply-border-top);
-  }
-  .harness-terminal .tui-header {
-    height: 44px;
-  }
-  .harness-terminal .tui-session {
-    position: absolute;
-    inset: 44px 0 0;
-  }
 
   /* An oversized terminal enters from the lower-right of the artwork stage. */
-  .project-image.harness-terminal {
-    display: block;
-    background: radial-gradient(
-      ellipse at 75% 85%,
-      var(--project-image-background) 0,
-      var(--project-image-background-2) 48%,
-      var(--encounter-background-7) 80%
-    );
-  }
   .tui-window {
     position: absolute;
     top: 22px;
@@ -3858,26 +2016,6 @@
       -8px -5px 28px var(--tui-window-box-shadow),
       0 0 24px var(--tui-window-box-shadow-2);
   }
-  .harness-terminal .tui-header {
-    height: 34px;
-    padding: 7px 12px;
-    background: var(--harness-terminal-background);
-  }
-  .harness-terminal .tui-brand {
-    font-size: 12px;
-  }
-  .harness-terminal .tui-brand img {
-    height: 17px;
-    width: 9px;
-  }
-  .harness-terminal .tui-session {
-    inset: 34px 0 0;
-    padding: 10px 16px 14px 12px;
-    font-size: 10px;
-  }
-  .harness-terminal .tui-event {
-    padding: 7px 9px;
-  }
 
   /* A neutral, squared window frame separates the terminal from its green card. */
   .tui-window {
@@ -3886,16 +2024,6 @@
     box-shadow:
       -5px -4px 0 var(--tui-window-box-shadow-3),
       -9px -8px 24px var(--tui-window-box-shadow-4);
-  }
-  .harness-terminal .tui-header {
-    background: var(--harness-terminal-background-2);
-    border-bottom: 1px solid var(--harness-terminal-border-bottom);
-    box-shadow: inset 0 1px 0 var(--harness-terminal-box-shadow);
-  }
-
-  .harness-terminal .tui-header {
-    justify-content: flex-start;
-    gap: 13px;
   }
   .tui-traffic-lights {
     display: flex;
@@ -3917,127 +2045,14 @@
   .tui-traffic-lights span:nth-child(3) {
     background: var(--tui-traffic-lights-background-3);
   }
-
-  .harness-terminal .tui-session .tui-brand {
-    width: auto;
-    margin-bottom: 14px;
-  }
   .tui-window {
     border-top-left-radius: 18px;
   }
   .tui-window {
     border-color: var(--tui-window-border-color);
   }
-  .harness-terminal .tui-header {
-    background: var(--harness-terminal-background-3);
-    border-bottom-color: var(--harness-terminal-border-bottom-color);
-    box-shadow: inset 0 1px 0 var(--harness-terminal-box-shadow-2);
-  }
 
   /* A little more breathing room around each flight-story text block. */
-  .voyage-step {
-    padding-top: 97px;
-    padding-bottom: 37px;
-  }
-  @media (max-width: 640px) {
-    .voyage-step {
-      padding-top: 92px;
-      padding-bottom: 22px;
-    }
-  }
-
-  .departure-intro {
-    padding-bottom: 110px;
-  }
-  .departure-copy {
-    max-width: 740px;
-    margin: 85px auto 0;
-  }
-  .departure-copy h2 {
-    margin: 0 0 30px;
-    font-weight: 500;
-  }
-  .departure-subtitle {
-    font-size: 21px;
-    line-height: 1.6;
-    color: var(--departure-subtitle-text);
-    margin: 0 0 20px;
-  }
-  .departure-summary {
-    max-width: 620px;
-    font-size: 17px;
-    line-height: 1.9;
-    color: var(--muted-foreground);
-  }
-  .story-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 34px;
-    margin-top: 20px;
-    padding: 15px 22px;
-    border: 1px solid var(--story-cta-border);
-    border-radius: 8px;
-    color: var(--story-cta-text);
-    font-size: 14px;
-    transition:
-      background 0.2s,
-      border-color 0.2s;
-  }
-  .story-cta:hover {
-    background: var(--story-cta-background);
-    border-color: var(--green);
-  }
-  .story-cta span {
-    color: var(--green);
-  }
-  .story-page {
-    padding-top: 130px;
-  }
-  .story-heading {
-    max-width: 740px;
-    margin: 75px auto 0;
-  }
-  .story-heading h1 {
-    font-size: clamp(42px, 6vw, 76px);
-    line-height: 1.1;
-    font-weight: 500;
-    letter-spacing: -2px;
-    margin: 20px 0 28px;
-  }
-  .story-heading > p:last-child {
-    color: var(--muted-foreground);
-    font-size: 18px;
-    line-height: 1.8;
-    max-width: 580px;
-  }
-  .story-back {
-    font: 11px var(--mono);
-    color: var(--label);
-  }
-  @media (max-width: 640px) {
-    .departure-intro {
-      padding-bottom: 80px;
-    }
-    .departure-copy {
-      margin-top: 64px;
-    }
-    .departure-subtitle {
-      font-size: 19px;
-    }
-    .departure-summary {
-      font-size: 16px;
-      line-height: 1.85;
-    }
-    .story-heading {
-      margin-top: 60px;
-    }
-    .story-heading > p:last-child {
-      font-size: 16px;
-    }
-    .story-back {
-      font-size: 10px;
-    }
-  }
 
 
   /* Emerald-mint palette trial. */
@@ -4045,729 +2060,30 @@
   h1 em,
   h2 em,
   h3 em,
-  .encounter-greeting h2 em,
   .projects-heading h2 em {
     color: var(--green);
   }
 
   /* A full-hero grid, concentrated around the cartographic globe. */
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(
-        to right,
-        color-mix(in srgb, var(--brand) 17%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--brand) 17%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 90px 90px;
-    background-position: center center;
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 10%,
-      var(--site-nav-box-shadow-2) 25%,
-      var(--tui-window-box-shadow) 42%,
-      var(--hero-grid-mask-image) 62%,
-      var(--relic-art-filter) 76%,
-      transparent 98%
-    );
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 10%,
-      var(--site-nav-box-shadow-2) 25%,
-      var(--tui-window-box-shadow) 42%,
-      var(--hero-grid-mask-image) 62%,
-      var(--relic-art-filter) 76%,
-      transparent 98%
-    );
-  }
-  @media (max-width: 640px) {
-    .hero-grid {
-      background-size: 64px 64px;
-    }
-  }
 
   /* The Awakening: a living mark emerges from ancient stone. */
-  .rune-awakening {
-    height: 430px;
-    color: var(--primary);
-    overflow: hidden;
-    perspective: 800px;
-  }
-  .rune-awakening .rune-stone {
-    position: absolute;
-    width: 210px;
-    height: 245px;
-    left: 50%;
-    top: 48%;
-    transform: translate(-50%, -50%);
-    opacity: 0.75;
-  }
-  .rune-carving,
-  .rune-awakening .rune-mark {
-    position: absolute;
-    display: block;
-    width: 33px;
-    height: 66px;
-    top: 46%;
-    left: 50%;
-    mask: url("/zonos-mark.svg") center / contain no-repeat;
-    -webkit-mask: url("/zonos-mark.svg") center / contain no-repeat;
-    transform: translate(-50%, -50%);
-  }
-  .rune-carving {
-    background: var(--rune-carving-background);
-    opacity: 0.9;
-    filter: drop-shadow(1px 1px 0 var(--rune-carving-filter));
-  }
-  .rune-awakening .rune-mark {
-    background: var(--primary);
-    opacity: 0;
-    filter: none;
-    transition: none;
-  }
-  .rune-aura {
-    position: absolute;
-    width: 340px;
-    height: 310px;
-    left: 50%;
-    top: 46%;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(
-      ellipse,
-      color-mix(in srgb, var(--primary) 10%, transparent),
-      transparent 65%
-    );
-    opacity: 0;
-  }
-  .rune-beam {
-    display: none;
-  }
-  .rune-burst {
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    top: 46%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.3);
-    background: radial-gradient(
-      ellipse,
-      color-mix(in srgb, var(--primary) 65%, white) 0%,
-      color-mix(in srgb, var(--primary) 30%, transparent) 12%,
-      color-mix(in srgb, var(--primary) 8%, transparent) 35%,
-      transparent 65%
-    );
-    opacity: 0;
-    pointer-events: none;
-  }
-  .awakened .rune-stone {
-    animation: ancient-stone-fade 8s ease forwards;
-  }
-  .awakened .rune-carving {
-    animation: ancient-carving-fade 5.6s ease forwards;
-  }
-  .awakened .rune-mark {
-    animation:
-      ancient-mark-birth 7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-      ancient-mark-hover 6s ease-in-out 7s infinite;
-  }
-  .awakened .rune-burst {
-    animation: ancient-burst 1.5s ease-out 3.6s forwards;
-  }
-  .awakened .rune-aura {
-    animation: ancient-aura 7s ease forwards;
-  }
-  .awakening-chat {
-    position: absolute;
-    top: 16%;
-    left: 50%;
-    transform: translate(-50%, 10px);
-    padding: 13px 19px;
-    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
-    border-radius: 16px 16px 16px 4px;
-    background: color-mix(in srgb, var(--card) 95%, transparent);
-    color: var(--foreground);
-    font: 13px var(--mono);
-    white-space: nowrap;
-    opacity: 0;
-    box-shadow: 0 8px 28px var(--encounter-box-shadow-2);
-  }
-  .awakening-chat::after {
-    content: "";
-    position: absolute;
-    bottom: -6px;
-    left: 25px;
-    width: 10px;
-    height: 10px;
-    background: var(--card);
-    border-right: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
-    transform: rotate(45deg);
-  }
-  .awakened .awakening-chat {
-    animation: rune-greeting 0.9s ease-out 6.6s forwards;
-  }
   .chat-dot {
     color: var(--primary);
   }
-  @keyframes ancient-stone-fade {
-    0%,
-    48% {
-      opacity: 0.75;
-      transform: translate(-50%, -50%);
-    }
-    70% {
-      opacity: 0.35;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.92);
-    }
-  }
-  @keyframes ancient-carving-fade {
-    0%,
-    50% {
-      opacity: 0.9;
-    }
-    80%,
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes ancient-mark-birth {
-    0%,
-    8% {
-      opacity: 0.48;
-      transform: translate(-50%, -50%) scale(1);
-      filter: none;
-    }
-    36% {
-      opacity: 0.65;
-      filter: drop-shadow(0 0 3px var(--primary));
-    }
-    52% {
-      opacity: 1;
-      filter: brightness(1.4) drop-shadow(0 0 10px var(--primary));
-      transform: translate(-50%, -50%) scale(1);
-    }
-    60% {
-      opacity: 1;
-      filter: brightness(2.4) drop-shadow(0 0 25px var(--primary));
-      transform: translate(-50%, -50%) scale(1.18);
-    }
-    80%,
-    100% {
-      opacity: 1;
-      filter: drop-shadow(
-        0 0 9px color-mix(in srgb, var(--primary) 25%, transparent)
-      );
-      transform: translate(-50%, -50%) scale(1.4);
-    }
-  }
-  @keyframes ancient-burst {
-    0% {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.3);
-    }
-    25% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(1.8);
-    }
-  }
-  @keyframes ancient-aura {
-    0%,
-    20% {
-      opacity: 0;
-    }
-    60% {
-      opacity: 0.8;
-    }
-    100% {
-      opacity: 0.4;
-    }
-  }
-  @keyframes ancient-mark-hover {
-    0%,
-    100% {
-      transform: translate(-50%, -50%) scale(1.4);
-    }
-    50% {
-      transform: translate(-50%, calc(-50% - 7px)) scale(1.4);
-    }
-  }
-  @keyframes rune-greeting {
-    to {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-  }
-  @media (max-width: 640px) {
-    .rune-awakening {
-      height: 380px;
-    }
-    .awakening-chat {
-      top: 12%;
-      font-size: 12px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .rune-awakening *,
-    .awakened .rune-mark {
-      animation: none;
-      transition: none;
-    }
-    .awakened .rune-stone,
-    .awakened .rune-carving {
-      opacity: 0;
-    }
-    .awakened .rune-mark {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1.4);
-    }
-    .awakened .awakening-chat {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-    .awakened .rune-aura {
-      opacity: 0.4;
-    }
-  }
 
   /* Flat facets and a visible dormant seal; the awakening releases stored light. */
-  .rune-awakening .rune-mark {
-    opacity: 0.48;
-  }
-  .rune-burst {
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(
-      circle,
-      var(--rune-burst-background) 0%,
-      color-mix(in srgb, var(--primary) 75%, white) 5%,
-      color-mix(in srgb, var(--primary) 45%, transparent) 17%,
-      color-mix(in srgb, var(--primary) 12%, transparent) 42%,
-      transparent 68%
-    );
-  }
-  .rune-shockwave {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    top: 46%;
-    left: 50%;
-    border: 2px solid var(--primary);
-    border-radius: 50%;
-    transform: translate(-50%, -50%) scale(0.3);
-    box-shadow:
-      0 0 18px color-mix(in srgb, var(--primary) 45%, transparent),
-      inset 0 0 12px color-mix(in srgb, var(--primary) 25%, transparent);
-    opacity: 0;
-  }
-  .awakened .rune-shockwave {
-    animation: rune-shockwave 1.7s ease-out 3.8s forwards;
-  }
-  .rune-sparks {
-    position: absolute;
-    top: 46%;
-    left: 50%;
-    width: 0;
-    height: 0;
-  }
-  .rune-sparks span {
-    position: absolute;
-    width: 2px;
-    height: 18px;
-    top: -9px;
-    left: -1px;
-    transform-origin: 1px 9px;
-    background: linear-gradient(
-      transparent,
-      var(--primary),
-      var(--rune-burst-background)
-    );
-    border-radius: 50%;
-    opacity: 0;
-  }
-  .awakened .rune-sparks span {
-    animation: rune-spark-release 1.5s cubic-bezier(0.1, 0.6, 0.2, 1) 3.8s
-      forwards;
-  }
-  @keyframes rune-shockwave {
-    0% {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.3);
-    }
-    15% {
-      opacity: 0.9;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(3.8);
-      border-width: 0.3px;
-    }
-  }
-  @keyframes rune-spark-release {
-    0% {
-      opacity: 0;
-      transform: translateY(-12px) scaleY(0.3);
-    }
-    15% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(-145px) scaleY(0.15);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .awakened .rune-sparks span,
-    .awakened .rune-shockwave {
-      animation: none;
-      opacity: 0;
-    }
-  }
 
   /* A geometric seal fractures as its living symbol is released. */
-  .rune-awakening .rune-stone {
-    width: 210px;
-    height: 245px;
-    top: 46%;
-    opacity: 1;
-    overflow: visible;
-  }
-  .awakened .rune-stone {
-    animation: none;
-  }
-  .rune-fragment {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .rune-fragment path {
-    stroke: color-mix(in srgb, var(--brand) 28%, var(--background));
-    stroke-width: 1.2;
-    stroke-linejoin: round;
-  }
-  .rune-fragment:nth-of-type(1) {
-    fill: color-mix(in srgb, var(--brand) 23%, var(--background));
-    --fragment-x: 40px;
-    --fragment-y: -60px;
-    --fragment-angle: 12deg;
-  }
-  .rune-fragment:nth-of-type(2) {
-    fill: color-mix(in srgb, var(--brand) 32%, var(--background));
-    --fragment-x: -60px;
-    --fragment-y: -20px;
-    --fragment-angle: -16deg;
-  }
-  .rune-fragment:nth-of-type(3) {
-    fill: color-mix(in srgb, var(--brand) 19%, var(--background));
-    --fragment-x: 65px;
-    --fragment-y: 25px;
-    --fragment-angle: 15deg;
-  }
-  .rune-fragment:nth-of-type(4) {
-    fill: color-mix(in srgb, var(--brand) 26%, var(--background));
-    --fragment-x: -30px;
-    --fragment-y: 65px;
-    --fragment-angle: -12deg;
-  }
-  .awakened .rune-fragment {
-    animation: seal-fragment 2.8s cubic-bezier(0.16, 1, 0.3, 1) 3.8s forwards;
-  }
-  @keyframes seal-fragment {
-    0% {
-      opacity: 1;
-      transform: translate(0, 0) rotate(0);
-    }
-    15% {
-      opacity: 1;
-    }
-    45% {
-      opacity: 0.55;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(var(--fragment-x), var(--fragment-y))
-        rotate(var(--fragment-angle)) scale(0.92);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .awakened .rune-stone {
-      opacity: 0;
-    }
-    .awakened .rune-fragment {
-      animation: none;
-    }
-  }
 
   /* A compact, flat seal with open cuts rather than shaded facets. */
-  .rune-awakening .rune-stone {
-    width: 132px;
-    height: 154px;
-  }
-  .rune-fragment:nth-of-type(n) {
-    fill: color-mix(in srgb, var(--brand) 32%, var(--background));
-  }
-  .rune-fragment path {
-    stroke: var(--background);
-    stroke-width: 5;
-    stroke-linejoin: round;
-  }
 
   /* Equal dimensions and parallel, even cuts; the seal is whole at rest. */
-  .rune-awakening .rune-stone {
-    width: 126px;
-    height: 126px;
-  }
-  .rune-fragment:nth-of-type(n) {
-    fill: color-mix(in srgb, var(--brand) 32%, var(--background));
-  }
-  .rune-fragment path {
-    stroke: none;
-  }
-  .rune-fragment:nth-of-type(1) {
-    --fragment-x: 7px;
-    --fragment-y: -11px;
-    --fragment-angle: 0deg;
-  }
-  .rune-fragment:nth-of-type(2) {
-    --fragment-x: -7px;
-    --fragment-y: -3px;
-    --fragment-angle: 0deg;
-  }
-  .rune-fragment:nth-of-type(3) {
-    --fragment-x: 7px;
-    --fragment-y: 3px;
-    --fragment-angle: 0deg;
-  }
-  .rune-fragment:nth-of-type(4) {
-    --fragment-x: -7px;
-    --fragment-y: 11px;
-    --fragment-angle: 0deg;
-  }
-  @keyframes seal-fragment {
-    0% {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-    24% {
-      opacity: 1;
-      transform: translate(var(--fragment-x), var(--fragment-y));
-    }
-    50% {
-      opacity: 0.65;
-      transform: translate(var(--fragment-x), var(--fragment-y));
-    }
-    100% {
-      opacity: 0;
-      transform: translate(
-        calc(var(--fragment-x) * 2),
-        calc(var(--fragment-y) * 2)
-      );
-    }
-  }
-
-  .rune-awakening {
-    height: 310px;
-  }
-  .rune-awakening .rune-stone {
-    width: 104px;
-    height: 96px;
-  }
-  @media (max-width: 640px) {
-    .rune-awakening {
-      height: 280px;
-    }
-  }
 
   /* Rounded seal with a defined mint rim. */
-  .rune-awakening .rune-stone {
-    width: 108px;
-    height: 108px;
-  }
-  .rune-fragment use {
-    fill: color-mix(in srgb, var(--brand) 20%, var(--background));
-  }
-  .seal-ring {
-    fill: none;
-    stroke: var(--ring);
-    stroke-width: 5;
-    stroke-linejoin: round;
-  }
-  .awakened .seal-ring {
-    animation: seal-ring-release 0.8s ease-out 3.8s forwards;
-  }
-  @keyframes seal-ring-release {
-    to {
-      opacity: 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .awakened .seal-ring {
-      animation: none;
-      opacity: 0;
-    }
-  }
 
   /* Tension builds before the seal breaks apart. */
-  .awakened .rune-stone {
-    animation: seal-tremble 1.1s linear 2.7s;
-  }
-  @keyframes seal-tremble {
-    0%,
-    100% {
-      transform: translate(-50%, -50%);
-    }
-    12% {
-      transform: translate(calc(-50% - 1px), -50%) rotate(-0.5deg);
-    }
-    24% {
-      transform: translate(calc(-50% + 1px), -50%) rotate(0.5deg);
-    }
-    36% {
-      transform: translate(calc(-50% - 2px), -50%) rotate(-1deg);
-    }
-    48% {
-      transform: translate(calc(-50% + 2px), -50%) rotate(1deg);
-    }
-    60%,
-    80% {
-      transform: translate(calc(-50% - 3px), -50%) rotate(-1.5deg);
-    }
-    70%,
-    90% {
-      transform: translate(calc(-50% + 3px), -50%) rotate(1.5deg);
-    }
-  }
-  .rune-fragment:nth-of-type(1) {
-    --fragment-x: 30px;
-    --fragment-y: -48px;
-    --fragment-angle: 16deg;
-  }
-  .rune-fragment:nth-of-type(2) {
-    --fragment-x: -48px;
-    --fragment-y: -17px;
-    --fragment-angle: -21deg;
-  }
-  .rune-fragment:nth-of-type(3) {
-    --fragment-x: 48px;
-    --fragment-y: 17px;
-    --fragment-angle: 19deg;
-  }
-  .rune-fragment:nth-of-type(4) {
-    --fragment-x: -30px;
-    --fragment-y: 48px;
-    --fragment-angle: -15deg;
-  }
-  @keyframes seal-fragment {
-    0% {
-      opacity: 1;
-      transform: translate(0, 0) rotate(0);
-    }
-    18% {
-      opacity: 1;
-      transform: translate(var(--fragment-x), var(--fragment-y))
-        rotate(var(--fragment-angle));
-    }
-    55% {
-      opacity: 0.5;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(
-          calc(var(--fragment-x) * 2.4),
-          calc(var(--fragment-y) * 2.4)
-        )
-        rotate(calc(var(--fragment-angle) * 2)) scale(0.8);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .awakened .rune-stone,
-    .awakened .rune-fragment {
-      animation: none;
-    }
-  }
 
   /* Faster awakening, with a brief overshoot before the mark settles. */
-  .awakened .rune-mark {
-    animation:
-      ancient-mark-birth 4s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-      ancient-mark-hover 6s ease-in-out 4s infinite;
-  }
-  .awakened .rune-stone {
-    animation: seal-tremble 0.7s linear 0.9s;
-  }
-  .awakened .rune-fragment {
-    animation-delay: 1.6s;
-  }
-  .awakened .seal-ring {
-    animation-delay: 1.6s;
-  }
-  .awakened .rune-burst {
-    animation-delay: 1.45s;
-  }
-  .awakened .rune-shockwave,
-  .awakened .rune-sparks span {
-    animation-delay: 1.6s;
-  }
-  .awakened .awakening-chat {
-    animation-delay: 3.2s;
-  }
-  .awakened .rune-aura {
-    animation-duration: 4s;
-  }
-  @keyframes ancient-mark-birth {
-    0%,
-    8% {
-      opacity: 0.48;
-      transform: translate(-50%, -50%) scale(1);
-      filter: none;
-    }
-    30% {
-      opacity: 0.7;
-      filter: drop-shadow(0 0 4px var(--primary));
-    }
-    40% {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-      filter: brightness(1.4) drop-shadow(0 0 10px var(--primary));
-    }
-    52% {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(2);
-      filter: brightness(1.8) drop-shadow(0 0 22px var(--primary));
-    }
-    75% {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1.3);
-      filter: drop-shadow(
-        0 0 10px color-mix(in srgb, var(--primary) 30%, transparent)
-      );
-    }
-    100% {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1.4);
-      filter: drop-shadow(
-        0 0 9px color-mix(in srgb, var(--primary) 25%, transparent)
-      );
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .awakened .rune-mark,
-    .awakened .rune-stone {
-      animation: none;
-    }
-  }
 
   /* Reading-order reveals are managed centrally for every content page. */
   .text-reveal-pending {
@@ -4792,158 +2108,18 @@
   }
 
   /* One extra viewport of native scroll gives the awakening room to unfold. */
-  .scroll-awakening {
-    height: 210svh;
-    position: relative;
-  }
-  .scroll-awakening .awakening-pin {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 90px;
-    padding-bottom: 24px;
-  }
-  .scroll-awakening .chapter-rule {
-    flex-shrink: 0;
-    padding-top: 0;
-  }
-  .scroll-awakening .rune-awakening {
-    flex: 0 0 auto;
-    height: clamp(180px, 30svh, 280px);
-    width: 100%;
-    margin: 0 auto;
-  }
-  .scroll-awakening .encounter-intro {
-    width: 100%;
-    margin: 0 auto;
-    gap: 40px;
-  }
-  .scroll-awakening .encounter-greeting .eyebrow {
-    margin-bottom: 16px;
-  }
-  .scroll-awakening .encounter-greeting h2 {
-    margin: 0 0 12px;
-  }
-  .scroll-awakening .encounter-traits {
-    margin-top: 20px;
-  }
-  @media (max-width: 640px) {
-    .scroll-awakening .awakening-pin {
-      padding-top: 95px;
-      padding-bottom: 20px;
-      justify-content: flex-start;
-    }
-    .scroll-awakening .rune-awakening {
-      height: clamp(170px, 29svh, 245px);
-    }
-    .scroll-awakening .encounter-intro {
-      display: block;
-    }
-    .scroll-awakening .encounter-copy > .encounter-lead {
-      font-size: 16px;
-      line-height: 1.65;
-      margin-top: 15px;
-    }
-    .scroll-awakening .chapter-rule {
-      padding-bottom: 16px;
-    }
-  }
 
   /* Keep the pinned chapter clear of the navbar and let the burst breathe. */
-  .scroll-awakening .awakening-pin {
-    padding-top: 108px;
-    justify-content: flex-start;
-  }
-  .scroll-awakening .chapter-rule {
-    padding-top: 24px;
-    padding-bottom: 24px;
-    margin-bottom: 0;
-  }
-  .scroll-awakening .rune-awakening {
-    overflow: visible;
-    height: clamp(230px, 32svh, 300px);
-    isolation: isolate;
-  }
-  .scroll-awakening .rune-burst,
-  .scroll-awakening .rune-aura {
-    pointer-events: none;
-  }
-  @media (max-width: 640px) {
-    .scroll-awakening .awakening-pin {
-      padding-top: 100px;
-    }
-    .scroll-awakening .chapter-rule {
-      padding-top: 24px;
-      padding-bottom: 24px;
-    }
-    .scroll-awakening .rune-awakening {
-      height: clamp(220px, 31svh, 280px);
-    }
-  }
-  @media (max-height: 700px) {
-    .scroll-awakening .awakening-pin {
-      padding-top: 94px;
-    }
-    .scroll-awakening .chapter-rule {
-      padding-top: 18px;
-      padding-bottom: 18px;
-    }
-    .scroll-awakening .rune-awakening {
-      height: 195px;
-    }
-  }
 
   /* End the mobile pin at its content so the reading copy follows naturally. */
-  @media (max-width: 640px) {
-    .scroll-awakening .awakening-pin {
-      height: auto;
-      padding-bottom: 40px;
-    }
-  }
 
   /* Clip horizontal effects without creating a scroll container above sticky. */
   html,
   body {
     overflow-x: clip;
   }
-  .scroll-awakening .rune-fragment,
-  .scroll-awakening .rune-mark,
-  .scroll-awakening .rune-shockwave,
-  .scroll-awakening .rune-burst {
-    will-change: transform, opacity;
-  }
 
   /* Departure passages use a brief hold between the freely readable discoveries. */
-  .voyage-body .flight-chart {
-    display: none;
-  }
-  .passage-pin {
-    height: 280px;
-    display: grid;
-    place-items: center;
-  }
-  .passage-chart {
-    width: min(100%, 600px);
-    height: 100%;
-    overflow: visible;
-  }
-  .scroll-passages .voyage-crossing {
-    height: calc(var(--passage-viewport, 100svh) * 1.25);
-  }
-  .scroll-passages .passage-pin {
-    position: sticky;
-    top: var(--passage-pin-top, 105px);
-    height: calc(var(--passage-viewport, 100svh) * 0.55);
-  }
-  .passage-chart .flight-path {
-    stroke: var(--border);
-  }
-  .passage-chart .flight-progress {
-    stroke: var(--brand);
-  }
   /* A lighter, half-viewport pause introduces the map before the sector cards. */
   .sector-map {
     display: block;
@@ -4981,9 +2157,6 @@
     flex-direction: column;
     justify-content: center;
   }
-  .scroll-sector-intro .chapter-rule {
-    padding-top: 24px;
-  }
   .scroll-sector-intro .sectors-heading {
     margin: 40px 0;
   }
@@ -5011,19 +2184,6 @@
 
 
   /* Hero supporting copy follows the section-introduction type scale. */
-  .arrival-intro {
-    font-size: 19px;
-    line-height: 1.75;
-    max-width: 550px;
-  }
-  @media (max-width: 640px) {
-    .arrival-intro {
-      font-size: 16px;
-      line-height: 1.75;
-      max-width: 350px;
-      padding-inline: 6px;
-    }
-  }
 
   .projects-heading > p {
     font-size: 19px;
@@ -5039,7 +2199,6 @@
   }
 
   /* Shared supporting-copy scale for section introductions. */
-  .arrival-intro,
   .projects-heading > p,
   .sectors-heading > div > p:not(.eyebrow) {
     font-size: 19px;
@@ -5051,9 +2210,8 @@
     max-width: 620px;
   }
   @media (max-width: 640px) {
-    .arrival-intro,
     .projects-heading > p,
-    .sectors-heading > div > p:not(.eyebrow) {
+  .sectors-heading > div > p:not(.eyebrow) {
       font-size: 16px;
       line-height: 1.75;
     }
@@ -5061,27 +2219,12 @@
 
   /* Mobile reading labels and non-pinned section introductions share a rhythm. */
   @media (max-width: 640px) {
-    .encounter-traits,
     .lore-disclosure summary > span {
       font-size: 11px;
     }
-    .chapter-rule,
-    .chapter-rule > span,
-    .chapter-rule > span:last-child {
-      font-size: 9px;
-    }
-    #discovery .departure-copy,
     #projects > .projects-heading,
-    #world .sector-intro-track:not(.scroll-sector-intro) .sectors-heading {
+  #world .sector-intro-track:not(.scroll-sector-intro) .sectors-heading {
       margin-top: 40px;
-    }
-  }
-}
-
-@layer components {
-  @media (prefers-reduced-motion: no-preference) {
-    .story-page section :is(h1, h2, h3, p, .voyage-link) {
-      opacity: 0;
     }
   }
 }
@@ -5146,31 +2289,6 @@
   background: var(--background);
   color: var(--foreground);
   color-scheme: light;
-}
-
-@keyframes word-out {
-  from {
-    opacity: 1;
-    transform: translateY(0) rotateX(0);
-    filter: blur(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-0.3em) rotateX(65deg);
-    filter: blur(3px);
-  }
-}
-@keyframes word-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.3em) rotateX(-65deg);
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotateX(0);
-    filter: blur(0);
-  }
 }
 
 @keyframes panel-current {
