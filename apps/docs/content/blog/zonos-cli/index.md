@@ -19,16 +19,29 @@ zonos init my-agent --install
 cd my-agent
 ```
 
-With a Zonos Cloud account, sign in, link your project to a workspace, and deploy.
+Sign in to your Zonos Cloud account.
 
 ```sh
 zonos login
-zonos workspace create my-agent
-zonos workspace link my-agent
-zonos deploy
-zonos agents assistant info
 ```
 
-The starter registers an agent named `assistant`. The last command shows its status and active sessions.
+Create a workspace and link the project to it.
+
+```sh
+zonos workspace create my-agent
+zonos workspace link my-agent
+```
+
+Deploy the project to the linked workspace.
+
+```sh
+zonos deploy
+```
+
+The starter registers an agent named `assistant`. Check its status and active sessions after deployment.
+
+```sh
+zonos agents assistant info
+```
 
 [Read the CLI quickstart](/docs/cli) for setup and deployment details.

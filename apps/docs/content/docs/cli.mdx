@@ -23,27 +23,49 @@ Install the CLI with your package manager.
   }}
 />
 
-For the cloud steps, you’ll also need a Zonos Cloud account.
-
 ## Start a project
 
-Run this from the directory where you want to create your project.
+Create the project and install its dependencies. Then move into the new directory.
 
 ```sh
 zonos init my-agent --install
 cd my-agent
 ```
 
-The CLI creates an `agents.ts` starter and records the registry entry in `.zonos.json`. Use `--install` to install the project's dependencies during setup.
+The starter defines an agent named `assistant` in `agents.ts`. The `.zonos.json` file tells the CLI where to find the agent registry.
 
-## Link a workspace and deploy
+## Connect to Zonos Cloud
+
+Sign in to your Zonos Cloud account from the terminal.
 
 ```sh
 zonos login
+```
+
+Create a workspace for this project. To use an existing workspace, skip this command and substitute its name in the next step.
+
+```sh
 zonos workspace create my-agent
+```
+
+Link the workspace from your project directory. The CLI saves this link in `.zonos/workspace.json`.
+
+```sh
 zonos workspace link my-agent
+```
+
+## Deploy and inspect the agent
+
+Deploy the agent registry to the linked workspace.
+
+```sh
 zonos deploy
+```
+
+After deployment, check the starter agent’s status and active sessions.
+
+```sh
 zonos agents assistant info
 ```
 
-For an existing workspace, use its name and skip `workspace create`. The CLI saves the link in `.zonos/workspace.json` and uses the registry entry in `.zonos.json` when you deploy. The starter registers an agent named `assistant`. Use `agents assistant info` to inspect it after deployment. Run `zonos deploy --help` to see the available deployment options.
+Run `zonos deploy --help` to see the available deployment options.
