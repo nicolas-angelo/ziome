@@ -1,6 +1,9 @@
 import { defineConfig } from "blume";
 
+import { z } from "zod";
+
 export default defineConfig({
+  frontmatter: { extend: { featuredImage: z.string().optional(), category: z.string().optional() } },
   title: "Zonos Docs",
   logo: { image: "/zonos-mark.svg", text: "Docs", href: "/" },
   content: { root: "content" },

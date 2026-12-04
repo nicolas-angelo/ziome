@@ -2,6 +2,8 @@
 title: First Entry
 description: An earlier sample post in the Zonos blog.
 type: blog
+featuredImage: ./image.webp
+category: Engineering
 date: 2026-12-03
 ---
 

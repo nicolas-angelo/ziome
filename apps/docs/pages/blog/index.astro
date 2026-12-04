@@ -1,29 +1,51 @@
 ---
 import BlogLayout from "../../components/blog-layout.astro";
-import { displayDate, publishedPosts } from "../../lib/blog";
+import { publishedPosts } from "../../lib/blog";
 
 const posts = await publishedPosts();
+const categories = ["All", ...new Set(posts.map(post => post.category))];
 ---
-<BlogLayout title="Blog" href="/blog">
-  <h1>Blog</h1>
-  <ul>
-    {posts.map((post) => (
-      <li>
-        <a href={post.href}>
-          {post.date && <time datetime={post.date}>{displayDate(post.date)}</time>}
-          <h2>{post.title}</h2>
-          {post.description && <p>{post.description}</p>}
-        </a>
-      </li>
-    ))}
-  </ul>
+<BlogLayout title="Blog" href="/blog" description="Research, engineering, and updates from Zonos.">
+  <header><h1>Blog</h1><p>Research, engineering, and updates from Zonos.</p></header>
+  <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input type="search" aria-label="Search posts" placeholder="Search…" /></label>
+  <nav aria-label="Filter by category">{categories.map(category => <button type="button" aria-pressed={category === "All"}>{category}</button>)}</nav>
+  <ul>{posts.map(post => <li data-category={post.category}><a href={post.href}>
+    {post.cover && <img src={post.cover} alt="" width="960" height="500" />}
+    <div><h2>{post.title}</h2><p>{post.description}</p></div>
+  </a></li>)}</ul>
+  <p id="empty" hidden role="status">No posts found.</p>
 </BlogLayout>
-
+<script>
+  const input = document.querySelector<HTMLInputElement>('.search input')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('nav[aria-label="Filter by category"] button');
+  const cards = document.querySelectorAll<HTMLElement>('li[data-category]');
+  function filter() {
+    const query = input.value.trim().toLowerCase();
+    const selected = Array.from(buttons).find(button => button.getAttribute('aria-pressed') === 'true')?.textContent;
+    for (const card of cards) card.hidden = (selected !== 'All' && selected !== card.dataset.category) || !card.textContent?.toLowerCase().includes(query);
+    document.getElementById('empty')!.hidden = Array.from(cards).some(card => !card.hidden);
+  }
+  input.addEventListener('input', filter);
+  for (const button of buttons) button.addEventListener('click', () => {
+    for (const option of buttons) option.setAttribute('aria-pressed', String(button === option));
+    filter();
+  });
+</script>
 <style>
-  ul { list-style: none; padding: 0; margin-top: 3rem; }
-  li { border-top: 1px solid #323232; }
-  a { display: block; padding-block: 1.75rem; text-decoration: none; color: inherit; }
-  h2 { margin: .5rem 0; font-size: 1.65rem; font-weight: 550; letter-spacing: -.035em; }
-  a:hover h2 { text-decoration: underline; text-underline-offset: .15em; }
-  p { margin: 0; color: #bbb; line-height: 1.6; }
+  header p { color:#acacae; font-size:clamp(1rem,2vw,1.25rem); margin:1.25rem 0 2.5rem; }
+  .search {display:flex;align-items:center;gap:.7rem;background:#171719;border-radius:2rem;padding:.55rem 1rem;max-width:32rem;color:#888}
+  .search svg {width:1rem;fill:none;stroke:currentColor;stroke-width:1.6}
+  input {font:inherit;color:white;background:none;border:0;width:100%;outline:none}
+  .search:focus-within {outline:1px solid #999}
+  nav {display:flex;gap:1.6rem;overflow:auto;scrollbar-width:none;border-bottom:1px solid #292929;margin:1rem 0 1.8rem}
+  button {cursor:pointer;white-space:nowrap;font:inherit;color:#aaa;background:none;border:0;border-bottom:1px solid transparent;padding:.8rem 0 1rem}
+  button[aria-pressed=true]{color:white;border-color:white}
+  ul {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.4rem}
+  li {min-width:0} li[hidden]{display:none}
+  a {display:block;border-radius:1.2rem;padding:.65rem;color:inherit;text-decoration:none;transition:background .18s}
+  a:hover,a:focus-visible {background:#181819}
+  img {display:block;width:100%;height:auto;aspect-ratio:1.92;object-fit:cover;border-radius:.9rem}
+  a div {padding:1rem .2rem .55rem} h2 {font-size:1.13rem;line-height:1.4;letter-spacing:-.028em;font-weight:550;margin:0}
+  a p {color:#aaa;margin:.45rem 0 0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  @media(max-width:640px){ul{margin-inline:-.65rem} a{background:#151517} }
 </style>

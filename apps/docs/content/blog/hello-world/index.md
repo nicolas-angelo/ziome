@@ -2,6 +2,8 @@
 title: Hello World
 description: A first post from the Zonos blog.
 type: blog
+featuredImage: ./image.webp
+category: Announcements
 date: 2026-12-04
 ---
 

@@ -2,6 +2,8 @@
 title: Second Look
 description: A follow-up sample post in the Zonos blog.
 type: blog
+featuredImage: ./image.webp
+category: Research
 date: 2026-12-04T12:00:00Z
 ---
 

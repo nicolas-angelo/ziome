@@ -10,12 +10,13 @@ interface Props {
   description?: string;
   href: string;
   article?: boolean;
+  shareImage?: string;
   date?: string | null;
 }
 const { title, description, href, article, date } = Astro.props;
 const origin = data.config.site || Astro.url.origin;
 const canonical = new URL(href, origin).href;
-const image = new URL(`/og${href}.png`, origin).href;
+const image = new URL(Astro.props.shareImage ?? `/og${href}.png`, origin).href;
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
@@ -46,7 +47,7 @@ const image = new URL(`/og${href}.png`, origin).href;
   </head>
   <body class="blog-surface">
     <BlogNav />
-    <main><slot /></main>
+    <main class:list={{listing: href === "/blog"}}><slot /></main>
   </body>
 </html>
 
@@ -63,6 +64,8 @@ const image = new URL(`/og${href}.png`, origin).href;
     margin-inline: auto;
     padding-block: clamp(8rem, 16vw, 12rem) 6rem;
   }
+  main.listing { width: min(calc(100% - 2rem), 76rem); padding-top: clamp(7.5rem, 13vw, 11rem); }
+  .blog-surface:has(.listing) { background: radial-gradient(ellipse 62% 24rem at 95% 0, #313c42, #131a20 48%, transparent 100%) #0b0b0b; }
   main :global(h1) {
     margin: 0;
     font-size: clamp(2.75rem, 7vw, 4.5rem);
