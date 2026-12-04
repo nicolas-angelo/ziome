@@ -61,8 +61,4 @@ body:has([data-blume-header]) {
     -webkit-backdrop-filter: none;
     box-shadow: none;
   }
-
-  [data-menu-open="false"] .docs-navbar-controls [data-blume-search-open] {
-    display: none;
-  }
 }
