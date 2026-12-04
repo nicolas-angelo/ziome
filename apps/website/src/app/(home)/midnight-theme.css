@@ -63,10 +63,6 @@ html[data-site-theme="home"] {
   --hero-ui-purple: #b69adc;
   --hero-ui-pr: var(--color-indigo-400);
   --hero-ui-avatar: #242424;
-  --satin-card-border: 1px solid #ffffff12;
-  --satin-card-sheen: radial-gradient(ellipse at 16% 0%, #ffffff09, transparent 62%);
-  --satin-card-base: linear-gradient(155deg, #202122 0%, #18191a 40%, #121314 100%);
-  --satin-card-shadow: inset 0 1px #ffffff10, inset 0 -1px #0005, 0 8px 18px -12px #000c;
   --label: #a1a1aa;
   /* Light mint surfaces for sections that contrast with the dark hero. */
   --light-background: #ffffff;

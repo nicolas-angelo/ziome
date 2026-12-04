@@ -115,6 +115,22 @@ body {
   background-repeat: no-repeat;
 }
 
+#blume-content :is([data-blume-card], nav[aria-label="Pagination"] > a) {
+  border: var(--satin-card-border);
+  border-radius: 20px;
+  background: var(--satin-card-sheen), var(--satin-card-base);
+  box-shadow: var(--satin-card-shadow);
+}
+
+#blume-content :is(a[data-blume-card], nav[aria-label="Pagination"] > a):hover {
+  border-color: color-mix(in oklab, var(--brand) 55%, transparent);
+}
+
+#blume-content :is(a[data-blume-card], nav[aria-label="Pagination"] > a):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
 @media (width < 64rem) {
   [data-blume-nav-drawer] {
     background-color: #090909;
