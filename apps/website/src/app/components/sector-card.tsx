@@ -42,7 +42,7 @@ export function SectorCard({
           alt=""
         />
         <span className="min-w-0">
-          <small className="block font-mono text-[9px] tracking-[1px] text-accent">
+          <small className="block font-mono text-[9px] tracking-[1px] text-brand">
             SECTOR / {String(sector.sectorNumber).padStart(2, "0")}
           </small>
           <strong className="my-2.5 block text-[19px] font-medium sm:text-[22px]">
@@ -91,7 +91,7 @@ export function SectorCard({
           {sector.summary}
         </p>
         <CardFooter className="sector-status font-mono text-[10px]/[1.8] tracking-[1px] text-label">
-          <span className="size-1 rounded-full bg-accent" />
+          <span className="size-1 rounded-full bg-brand" />
           {linked ? "EXPLORE SECTOR" : "COMING SOON"}
           {linked && <span aria-hidden="true">↗</span>}
         </CardFooter>

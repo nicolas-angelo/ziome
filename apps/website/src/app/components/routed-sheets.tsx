@@ -113,7 +113,7 @@ export function RoutedSheets({
                       "flex h-full min-h-0 flex-col overflow-clip rounded-t-[26px] border border-solid border-b-0 text-foreground sm:rounded-[28px] sm:border-b",
                       entry.href === "/story"
                         ? "border-foreground/15 bg-popover shadow-[0_-2px_0_#ffffff08,0_-10px_40px_#0005]"
-                        : "border-[color-mix(in_srgb,var(--accent)_40%,var(--border))] bg-card shadow-[0_-2px_0_color-mix(in_srgb,var(--accent)_20%,transparent),0_-10px_40px_#0005]",
+                        : "border-[color-mix(in_srgb,var(--brand)_40%,var(--border))] bg-card shadow-[0_-2px_0_color-mix(in_srgb,var(--brand)_20%,transparent),0_-10px_40px_#0005]",
                     )}
                   >
                     <div
@@ -126,7 +126,7 @@ export function RoutedSheets({
                     >
                       <Sheet.Trigger
                         action="dismiss"
-                        className="absolute left-[14px] grid size-[42px] cursor-pointer place-items-center rounded-full border-0 bg-transparent text-accent hover:bg-secondary"
+                        className="absolute left-[14px] grid size-[42px] cursor-pointer place-items-center rounded-full border-0 bg-transparent text-brand hover:bg-secondary"
                         aria-label={`Close ${entry.title}`}
                       >
                         <svg

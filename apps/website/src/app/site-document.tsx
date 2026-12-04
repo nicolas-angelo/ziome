@@ -76,7 +76,7 @@ export function SiteDocument({
       lang="en"
       data-site-theme={theme}
       data-colorway={theme === "home" ? "midnight" : "mint"}
-      className={`${geist.variable} ${jetbrainsMono.variable} ${theme === "home" ? ioskeleyMono.variable : ""}`}
+      className={`dark ${geist.variable} ${jetbrainsMono.variable} ${theme === "home" ? ioskeleyMono.variable : ""}`}
     >
       <body>
         <Suspense fallback={null}>

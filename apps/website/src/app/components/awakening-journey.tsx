@@ -16,7 +16,7 @@ export function AwakeningJourney() {
           <defs>
             <linearGradient id="awakening-ship-hull" x2="1" y2="1">
               <stop stopColor="var(--foreground)" />
-              <stop offset=".5" stopColor="var(--accent)" />
+              <stop offset=".5" stopColor="var(--brand)" />
               <stop offset="1" stopColor="var(--ring)" />
             </linearGradient>
             <linearGradient id="awakening-engine" x2="0" y2="1">
@@ -87,7 +87,7 @@ export function AwakeningJourney() {
             <path
               d="M0-21C-3-16-5-7-7-2L-14 8Q-15 12-11 10L-4 7L-3 13L3 13L4 7L11 10Q15 12 14 8L7-2C5-7 3-16 0-21Z"
               fill="url(#awakening-ship-hull)"
-              stroke="var(--accent)"
+              stroke="var(--brand)"
               strokeWidth=".65"
             />
             <path

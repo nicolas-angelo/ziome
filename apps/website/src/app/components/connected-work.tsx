@@ -149,7 +149,7 @@ function SceneIcon({ kind }: { kind: "signal" | "browser" | "review" }) {
     return (
       <IconBrandSentry
         aria-hidden="true"
-        className="h-7 w-7 text-accent"
+        className="h-7 w-7 text-brand"
         stroke={1.5}
       />
     );
@@ -157,7 +157,7 @@ function SceneIcon({ kind }: { kind: "signal" | "browser" | "review" }) {
     return (
       <IconBrandSlack
         aria-hidden="true"
-        className="h-7 w-7 text-accent"
+        className="h-7 w-7 text-brand"
         stroke={1.5}
       />
     );
@@ -166,7 +166,7 @@ function SceneIcon({ kind }: { kind: "signal" | "browser" | "review" }) {
       viewBox="0 0 80 60"
       fill="none"
       aria-hidden="true"
-      className="h-12 w-16 text-accent"
+      className="h-12 w-16 text-brand"
       stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
@@ -396,7 +396,7 @@ function JourneyScene({
             <span className="absolute inset-0 rounded-[inherit] border border-solid border-primary/50 motion-safe:animate-ping" />
           )}
         </div>
-        <span className="relative mt-4 font-mono text-[11px] tracking-[1.5px] text-accent sm:text-[13px]">
+        <span className="relative mt-4 font-mono text-[11px] tracking-[1.5px] text-brand sm:text-[13px]">
           ZONOS
         </span>
         <span className="mt-1 font-mono text-[10px] text-muted-foreground sm:text-[11px]">
@@ -425,19 +425,19 @@ function JourneyScene({
             step.phase === "code" ? (
               <IconCloud
                 aria-hidden="true"
-                className="h-7 w-7 text-accent"
+                className="h-7 w-7 text-brand"
                 stroke={1.5}
               />
             ) : tool ? (
               <IconMcp
                 aria-hidden="true"
-                className="h-7 w-7 text-accent"
+                className="h-7 w-7 text-brand"
                 stroke={1.5}
               />
             ) : fixing ? (
               <IconBrandGithub
                 aria-hidden="true"
-                className="h-7 w-7 text-accent"
+                className="h-7 w-7 text-brand"
                 stroke={1.5}
               />
             ) : (
@@ -581,7 +581,7 @@ export function ConnectedWork() {
       <div
         ref={scene}
         data-connected-demo
-        className="relative isolate overflow-hidden rounded-2xl border border-solid border-border bg-[radial-gradient(ellipse_at_50%_45%,color-mix(in_srgb,var(--primary)_4%,var(--background)),var(--background))] px-3 pt-5 pb-7 sm:rounded-3xl sm:px-6 sm:pt-6 sm:pb-8"
+        className="relative isolate overflow-hidden rounded-[1rem] border border-solid border-border bg-[radial-gradient(ellipse_at_50%_45%,color-mix(in_srgb,var(--primary)_4%,var(--background)),var(--background))] px-3 pt-5 pb-7 sm:rounded-[1.5rem] sm:px-6 sm:pt-6 sm:pb-8"
       >
         <div
           role="tabpanel"
@@ -633,14 +633,14 @@ export function ConnectedWork() {
                             index === current
                               ? "bg-primary motion-safe:animate-pulse"
                               : index < current
-                                ? "bg-accent/60"
+                                ? "bg-brand/60"
                                 : "bg-muted-foreground",
                           )}
                         />
                         <span
                           className={
                             index === current
-                              ? "text-accent"
+                              ? "text-brand"
                               : "text-muted-foreground"
                           }
                         >

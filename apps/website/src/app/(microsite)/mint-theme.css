@@ -67,8 +67,9 @@ html[data-site-theme="microsite"] {
   --secondary-foreground: hsla(160.8, 34.2466%, 71.3725%, 1);
   --muted: hsla(155.2941, 33.3333%, 10.0000%, 1);
   --muted-foreground: hsla(152, 9.0909%, 67.6471%, 1);
-  --accent: hsla(160.8, 34.2466%, 71.3725%, 1);
-  --accent-foreground: hsla(156, 33.3333%, 2.9412%, 1);
+  --brand: hsla(160.8, 34.2466%, 71.3725%, 1);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
   --border: hsla(158.4, 24.7525%, 19.8039%, 1);
   --input: hsla(158.4, 24.7525%, 19.8039%, 1);
   --ring: hsla(159.5122, 20.0000%, 40.1961%, 1);

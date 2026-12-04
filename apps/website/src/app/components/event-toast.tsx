@@ -32,7 +32,7 @@ export function EventToast({
       <div className="min-w-0">
         <span
           className={cn(
-            "block font-mono text-[7px] tracking-[.4px] text-accent sm:text-[8px]",
+            "block font-mono text-[7px] tracking-[.4px] text-brand sm:text-[8px]",
             compact && "sr-only",
           )}
         >

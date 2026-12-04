@@ -3,9 +3,38 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "site-navigation/styles.css" layer(components);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @source "../";
+@custom-variant dark (&:where(.dark, .dark *):not(:where([data-nav-theme="light"], [data-nav-theme="light"] *)));
 
-:root {
+:root,
+.dark {
+  --background: #090909;
+  --foreground: #f4f4f5;
+  --card: #181818;
+  --card-foreground: #f4f4f5;
+  --popover: #161616;
+  --popover-foreground: #f4f4f5;
+  --primary: #79debb;
+  --primary-foreground: #090909;
+  --secondary: #232323;
+  --secondary-foreground: #e4e4e7;
+  --muted: #1b1b1b;
+  --muted-foreground: #a1a1aa;
+  --accent: #292929;
+  --accent-foreground: var(--foreground);
+  --destructive: hsla(0, 68.6747%, 67.4510%, 1);
+  --destructive-foreground: hsla(156, 33.3333%, 2.9412%, 1);
+  --border: #2b2b2b;
+  --input: #303030;
+  --ring: #525252;
+  --brand: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: #6ec4dc;
+  --chart-3: #91a9e6;
+  --chart-4: #b69adc;
+  --chart-5: #dfc28a;
   --radius: 0.75rem;
   --font-body: var(--font-geist-sans), sans-serif;
   --font-code: var(--font-jetbrains-mono), monospace;
@@ -16,7 +45,7 @@
   --mono: var(--font-code);
   --font-label: var(--font-code);
   --font-footer: var(--font-code);
-  --accent-soft: var(--accent);
+  --accent-soft: var(--brand);
   --accent-ring: var(--ring);
   --surface: var(--card);
 }
@@ -34,11 +63,17 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-brand: var(--brand);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
   --color-label: var(--label);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -48,6 +83,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 @theme {
@@ -69,6 +107,12 @@
       transform: translateY(6px);
     }
   }
+}
+
+/* The homepage includes light islands within the explicitly dark document. */
+[data-nav-theme="light"] {
+  --accent: var(--light-secondary);
+  --accent-foreground: var(--light-foreground);
 }
 
 @layer components {
@@ -4079,12 +4123,12 @@
     background-image:
       linear-gradient(
         to right,
-        color-mix(in srgb, var(--accent) 17%, transparent) 1px,
+        color-mix(in srgb, var(--brand) 17%, transparent) 1px,
         transparent 1px
       ),
       linear-gradient(
         to bottom,
-        color-mix(in srgb, var(--accent) 17%, transparent) 1px,
+        color-mix(in srgb, var(--brand) 17%, transparent) 1px,
         transparent 1px
       );
     background-size: 90px 90px;
@@ -4473,30 +4517,30 @@
     transform-origin: center;
   }
   .rune-fragment path {
-    stroke: color-mix(in srgb, var(--accent) 28%, var(--background));
+    stroke: color-mix(in srgb, var(--brand) 28%, var(--background));
     stroke-width: 1.2;
     stroke-linejoin: round;
   }
   .rune-fragment:nth-of-type(1) {
-    fill: color-mix(in srgb, var(--accent) 23%, var(--background));
+    fill: color-mix(in srgb, var(--brand) 23%, var(--background));
     --fragment-x: 40px;
     --fragment-y: -60px;
     --fragment-angle: 12deg;
   }
   .rune-fragment:nth-of-type(2) {
-    fill: color-mix(in srgb, var(--accent) 32%, var(--background));
+    fill: color-mix(in srgb, var(--brand) 32%, var(--background));
     --fragment-x: -60px;
     --fragment-y: -20px;
     --fragment-angle: -16deg;
   }
   .rune-fragment:nth-of-type(3) {
-    fill: color-mix(in srgb, var(--accent) 19%, var(--background));
+    fill: color-mix(in srgb, var(--brand) 19%, var(--background));
     --fragment-x: 65px;
     --fragment-y: 25px;
     --fragment-angle: 15deg;
   }
   .rune-fragment:nth-of-type(4) {
-    fill: color-mix(in srgb, var(--accent) 26%, var(--background));
+    fill: color-mix(in srgb, var(--brand) 26%, var(--background));
     --fragment-x: -30px;
     --fragment-y: 65px;
     --fragment-angle: -12deg;
@@ -4536,7 +4580,7 @@
     height: 154px;
   }
   .rune-fragment:nth-of-type(n) {
-    fill: color-mix(in srgb, var(--accent) 32%, var(--background));
+    fill: color-mix(in srgb, var(--brand) 32%, var(--background));
   }
   .rune-fragment path {
     stroke: var(--background);
@@ -4550,7 +4594,7 @@
     height: 126px;
   }
   .rune-fragment:nth-of-type(n) {
-    fill: color-mix(in srgb, var(--accent) 32%, var(--background));
+    fill: color-mix(in srgb, var(--brand) 32%, var(--background));
   }
   .rune-fragment path {
     stroke: none;
@@ -4616,7 +4660,7 @@
     height: 108px;
   }
   .rune-fragment use {
-    fill: color-mix(in srgb, var(--accent) 20%, var(--background));
+    fill: color-mix(in srgb, var(--brand) 20%, var(--background));
   }
   .seal-ring {
     fill: none;
@@ -4962,7 +5006,7 @@
     stroke: var(--border);
   }
   .passage-chart .flight-progress {
-    stroke: var(--accent);
+    stroke: var(--brand);
   }
   /* A lighter, half-viewport pause introduces the map before the sector cards. */
   .sector-map {
@@ -4984,7 +5028,7 @@
     stroke-width: 1.5;
   }
   .map-point text {
-    fill: var(--accent);
+    fill: var(--brand);
     font: 11px var(--mono);
     text-anchor: middle;
   }

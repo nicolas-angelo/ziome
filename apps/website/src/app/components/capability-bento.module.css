@@ -4,7 +4,7 @@
   margin-top: 54px;
 }
 .grid .card {
-  --accent: #218c70;
+  --brand: #218c70;
   --card-padding: 27px;
   --art-overlap: 52px;
   display: flex;
@@ -1229,7 +1229,7 @@
   color: #717b89;
 }
 .deployPanel :where(code) > span {
-  color: var(--accent);
+  color: var(--brand);
 }
 .deployWire {
   position: relative;
@@ -1265,7 +1265,7 @@
   height: 28px;
   border-radius: 8px;
   background: #eef5f1;
-  color: var(--accent);
+  color: var(--brand);
 }
 .cloudIcon svg {
   width: 15px;

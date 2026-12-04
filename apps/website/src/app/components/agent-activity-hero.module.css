@@ -1270,7 +1270,7 @@
   margin-left: auto;
   align-self: center;
   flex-shrink: 0;
-  color: var(--accent, #79debb);
+  color: var(--brand, #79debb);
   stroke-width: 1.7;
 }
 
@@ -1523,7 +1523,7 @@
 .fileTab .fileTabLogo {
   width: 11px;
   height: 17px;
-  color: var(--accent, #79debb);
+  color: var(--brand, #79debb);
 }
 
 .channelName {
