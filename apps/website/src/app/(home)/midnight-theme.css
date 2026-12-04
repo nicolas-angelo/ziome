@@ -290,25 +290,11 @@ html[data-colorway="midnight"] .home-hero {
 
 /* The cutout reveals the section above the tab. A fine edge keeps it
    legible where neighboring sections share a surface color. */
-.home-page [data-home-divider],
-body:has(main.home-page) > footer {
+.home-page [data-home-divider] {
   --divider-rise: clamp(24px, 2.4vw, 30px);
   --divider-half: clamp(76px, 22vw, 152px);
 }
-body:has(main.home-page) > footer {
-  --divider-surface: #252525;
-  position: relative;
-  border-top: 0;
-  background:
-    radial-gradient(
-      ellipse 80% 85% at 50% 0,
-      var(--divider-surface) 16%,
-      transparent 96%
-    ),
-    linear-gradient(180deg, #171717, #090909 80%, #070707);
-}
-.home-page [data-home-divider]::before,
-body:has(main.home-page) > footer::before {
+.home-page [data-home-divider]::before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -332,8 +318,7 @@ body:has(main.home-page) > footer::before {
   mask-composite: exclude;
 }
 @media (max-width: 760px) {
-  .home-page [data-home-divider],
-  body:has(main.home-page) > footer {
+  .home-page [data-home-divider] {
     --divider-rise: 24px;
   }
 }

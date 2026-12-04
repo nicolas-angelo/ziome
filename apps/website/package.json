@@ -17,6 +17,7 @@
     "@ridemountainpig/svgl-react": "^1.0.19",
     "@silk-hq/components": "^0.10.3",
     "@tabler/icons-react": "^3.52.0",
+    "@zonos/site-content": "workspace:*",
     "@zonos/ui": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

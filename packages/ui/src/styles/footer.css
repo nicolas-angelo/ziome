@@ -1,0 +1,76 @@
+/* The same brand lockup and footer notch are used by both site runtimes. */
+.site-footer-brand :is(astro-slot, .site-footer-emblem) {
+  display: contents;
+}
+
+.site-footer .site-footer-brand .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+  color: var(--foreground);
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.site-footer-brand svg {
+  height: 1.16cap;
+  width: auto;
+  flex: none;
+  color: var(--primary);
+}
+
+.site-footer-copyright {
+  font-family: var(--font-footer, var(--blume-ff-geist, sans-serif));
+}
+
+:is(body:has(main.home-page) > .site-footer, .site-footer[data-divider]) {
+  --divider-rise: clamp(24px, 2.4vw, 30px);
+  --divider-half: clamp(76px, 22vw, 152px);
+  --divider-surface: #252525;
+  position: relative;
+  border-top: 0;
+  background:
+    radial-gradient(
+      ellipse 80% 85% at 50% 0,
+      var(--divider-surface) 16%,
+      transparent 96%
+    ),
+    linear-gradient(180deg, #171717, #090909 80%, #070707);
+}
+:is(body:has(main.home-page) > .site-footer, .site-footer[data-divider])::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(100% - 1px);
+  translate: -50% 0;
+  width: calc(2 * (var(--divider-half) + var(--divider-rise)));
+  height: calc(var(--divider-rise) + 1px);
+  background: var(--divider-surface, var(--background));
+  clip-path: polygon(
+    0 100%,
+    var(--divider-rise) 0,
+    calc(100% - var(--divider-rise)) 0,
+    100% 100%
+  );
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 2'%3E%3Crect width='22' height='2' rx='1'/%3E%3C/svg%3E")
+    center / 22px 2px no-repeat,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (max-width: 760px) {
+  :is(body:has(main.home-page) > .site-footer, .site-footer[data-divider]) {
+    --divider-rise: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer .site-footer-brand .brand {
+    font-size: 25px;
+  }
+}

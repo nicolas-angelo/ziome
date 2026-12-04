@@ -11,6 +11,7 @@
     "apps/docs": {
       "name": "docs",
       "dependencies": {
+        "@zonos/site-content": "workspace:*",
         "@zonos/ui": "workspace:*",
         "blume": "^2.0.0",
         "clsx": "^2.1.1",
@@ -33,6 +34,7 @@
         "@ridemountainpig/svgl-react": "^1.0.19",
         "@silk-hq/components": "^0.10.3",
         "@tabler/icons-react": "^3.52.0",
+        "@zonos/site-content": "workspace:*",
         "@zonos/ui": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
@@ -60,6 +62,9 @@
         "tailwindcss": "^4.3.5",
         "typescript": "^5",
       },
+    },
+    "packages/site-content": {
+      "name": "@zonos/site-content",
     },
     "packages/ui": {
       "name": "@zonos/ui",
@@ -936,6 +941,8 @@
     "@vscode/l10n": ["@vscode/l10n@0.0.18", "", {}, "sha512-KYSIHVmslkaCDyw013pphY+d7x1qV8IZupYfeIfzNA+nsaWHbn5uPuQRvdRFsa9zFzGeudPuoGoZ1Op4jrJXIQ=="],
 
     "@workflow/serde": ["@workflow/serde@4.1.0", "", {}, "sha512-pav4F2BoirECWR7Nf1TKt+2eETcBj7jj4cBefQ8VXQCA6NPkaKeLfj/zMgi+3zYV5ZIBT4GuUiphsj0/b9hPQQ=="],
+
+    "@zonos/site-content": ["@zonos/site-content@workspace:packages/site-content"],
 
     "@zonos/ui": ["@zonos/ui@workspace:packages/ui"],
 

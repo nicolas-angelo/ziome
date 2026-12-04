@@ -1,0 +1,8 @@
+{
+  "name": "@zonos/site-content",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./footer": "./footer.ts"
+  }
+}

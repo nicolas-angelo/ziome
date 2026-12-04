@@ -4,6 +4,7 @@ import "blume:theme";
 import Favicon from "blume/components/layout/Favicon.astro";
 import Fonts from "blume/components/layout/Fonts.astro";
 import BlogNav from "./blog-nav.astro";
+import SiteFooter from "./site-footer.astro";
 
 interface Props {
   title: string;
@@ -48,6 +49,7 @@ const image = new URL(Astro.props.shareImage ?? `/og${href}.png`, origin).href;
   <body class="blog-surface">
     <BlogNav />
     <main class:list={{listing: href === "/blog"}}><slot /></main>
+    <SiteFooter />
   </body>
 </html>
 

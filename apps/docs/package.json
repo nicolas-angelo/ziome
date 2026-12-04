@@ -11,6 +11,7 @@
     "preview": "blume preview"
   },
   "dependencies": {
+    "@zonos/site-content": "workspace:*",
     "@zonos/ui": "workspace:*",
     "blume": "^2.0.0",
     "clsx": "^2.1.1",
