@@ -15,7 +15,6 @@ export default defineConfig({
         "/docs/quickstart",
         "/docs/building-agents",
         "/docs/ai-assistance",
-        "/docs/cli",
       ],
     },
   },

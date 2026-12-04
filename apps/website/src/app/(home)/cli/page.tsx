@@ -66,7 +66,7 @@ const operations = [
 
 function QuickstartLink() {
   return (
-    <PageLink href="/docs/cli" className={styles.cta}>
+    <PageLink href="/docs/quickstart" className={styles.cta}>
       Read the quickstart <IconArrowUpRight size={16} aria-hidden />
     </PageLink>
   );

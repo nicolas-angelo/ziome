@@ -44,4 +44,4 @@ The starter registers an agent named `assistant`. Check its status and active se
 zonos agents assistant info
 ```
 
-[Read the CLI quickstart](/docs/cli) for setup and deployment details.
+[Read the Quickstart](/docs/quickstart) for setup and deployment details.
