@@ -14,6 +14,10 @@
   --docs-brand-gap: 11px;
 }
 
+:root[data-theme="dark"] {
+  --blume-border: rgb(255 255 255 / 13%);
+}
+
 body {
   min-height: 100svh;
   background-color: #090909;
