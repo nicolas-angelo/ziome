@@ -1,5 +1,3 @@
-@import "@zonos/ui/navbar-midnight.css";
-
 /* Midnight: black and charcoal surfaces with a bold mint-green accent.
  * Imported only by the main-site route group layout.
  * Tokens are document-scoped, including body-mounted portals.

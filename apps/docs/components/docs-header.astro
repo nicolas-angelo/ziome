@@ -2,9 +2,7 @@
 import Search from "blume/components/layout/Search.astro";
 import { NavbarBrand, NavbarShell, NavbarToggle } from "@zonos/ui/components/navbar-shell";
 import "@zonos/ui/navbar.css";
-import "@zonos/ui/navbar-midnight.css";
 import "./docs-snippets.css";
-import "./docs-navbar.css";
 import logoMarkup from "../zonos-mark.svg?raw";
 
 const { logo, navigation, searchEnabled, searchLocale, searchStrings, searchVersion } = Astro.props;
@@ -12,13 +10,13 @@ const { logo, navigation, searchEnabled, searchLocale, searchStrings, searchVers
 
 <NavbarShell data-blume-header="" data-scrolled="false" data-menu-open="false" data-nav-theme="dark">
   <Fragment slot="bar">
-    <div class="docs-navbar-leading">
+    <div class="docs-navbar-leading flex items-center gap-2 [@media(max-width:640px)]:gap-1">
       <NavbarToggle data-blume-nav-toggle="" aria-label="Toggle navigation" aria-controls="blume-nav-drawer" aria-expanded={false} />
       <NavbarBrand href="/" title={logo?.text ?? "Docs"} divided>
-        <span slot="logo" class="docs-navbar-emblem" aria-hidden="true" set:html={logoMarkup} />
+        <span slot="logo" class="contents" aria-hidden="true" set:html={logoMarkup} />
       </NavbarBrand>
     </div>
-    <div class="docs-navbar-controls">
+    <div class="docs-navbar-controls flex items-center gap-2 [@media(max-width:640px)]:gap-1">
       {searchEnabled && <Search navigation={navigation} locale={searchLocale} strings={searchStrings} version={searchVersion} />}
       <a
         href="https://github.com/zonos-ai"

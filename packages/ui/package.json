@@ -4,7 +4,6 @@
   "type": "module",
   "exports": {
     "./navbar.css": "./src/styles/navbar.css",
-    "./navbar-midnight.css": "./src/styles/navbar-midnight.css",
     "./code-font.css": "./src/styles/code-font.css",
     "./globals.css": "./src/styles/globals.css",
     "./components/*": "./src/components/*.tsx",
