@@ -1,3 +1,28 @@
+/* Shared metrics for the React navbar and Blume's native docs header. */
+:root {
+  --navbar-brand-size: 31px;
+  --navbar-brand-scrolled-size: 27px;
+  --navbar-brand-gap: 11px;
+  --navbar-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --navbar-pill-top: 18px;
+  --navbar-pill-gutter: 40px;
+  --navbar-pill-padding: 26px;
+  --navbar-pill-max-width: 960px;
+  --navbar-mobile-padding-start: 19px;
+  --navbar-mobile-padding-end: 12px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --navbar-brand-size: 20px;
+    --navbar-brand-scrolled-size: 19px;
+    --navbar-brand-gap: 8px;
+    --navbar-pill-top: 14px;
+    --navbar-pill-gutter: 32px;
+    --navbar-pill-padding: 20px;
+  }
+}
+
 /* The header settles into a floating capsule as the journey begins. */
 .site-header {
   position: fixed;
@@ -10,9 +35,9 @@
   padding: 0;
   max-width: 100%;
   transition:
-    top 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    top 0.75s var(--navbar-ease),
+    width 0.75s var(--navbar-ease),
+    max-width 0.75s var(--navbar-ease);
 }
 .site-nav {
   display: flex;
@@ -32,22 +57,22 @@
     0 0 0 0 color-mix(in srgb, var(--ring) 0.0000%, transparent),
     0 12px 32px var(--site-nav-box-shadow-2);
   transition:
-    height 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.75s var(--navbar-ease),
+    padding 0.75s var(--navbar-ease),
+    border-radius 0.75s var(--navbar-ease),
     border-color 0.25s,
     box-shadow 0.25s,
     background 0.25s,
     color 0.25s;
 }
 .site-header[data-scrolled="true"] {
-  top: 18px;
-  width: calc(100% - 40px);
-  max-width: 960px;
+  top: var(--navbar-pill-top);
+  width: calc(100% - var(--navbar-pill-gutter));
+  max-width: var(--navbar-pill-max-width);
 }
 .site-header[data-scrolled="true"] .site-nav {
   height: 66px;
-  padding-inline: 26px;
+  padding-inline: var(--navbar-pill-padding);
   border-radius: 999px;
   border-color: var(--site-header-border-color);
   background: var(--site-header-background);
@@ -144,7 +169,7 @@
 @media (max-width: 640px) {
   .site-nav {
     height: var(--nav-height-mobile, 82px);
-    padding-inline: 19px 12px;
+    padding-inline: var(--navbar-mobile-padding-start) var(--navbar-mobile-padding-end);
     gap: 14px;
   }
   .site-nav .brand {
@@ -165,12 +190,12 @@
     letter-spacing: 0.3px;
   }
   .site-header[data-scrolled="true"] {
-    top: 14px;
-    width: calc(100% - 32px);
+    top: var(--navbar-pill-top);
+    width: calc(100% - var(--navbar-pill-gutter));
   }
   .site-header[data-scrolled="true"] .site-nav {
     height: 60px;
-    padding-inline: 20px;
+    padding-inline: var(--navbar-pill-padding);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -223,8 +248,8 @@
     background: currentColor;
     transform-origin: center;
     transition:
-      width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.4s var(--navbar-ease),
+      transform 0.4s var(--navbar-ease),
       opacity 0.2s;
   }
   .menu-glyph > span:nth-child(1) {
@@ -271,7 +296,7 @@
     transform: translateY(-8px);
     transition:
       opacity 0.25s,
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s var(--navbar-ease),
       visibility 0.25s;
   }
   .site-header:not([data-scrolled="true"]) .site-nav-links {
@@ -335,34 +360,30 @@
 }
 
 /* The full wordmark remains visible in pill navigation. */
-.site-nav .brand {
-  transition: font-size 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+:is(.site-nav .brand, [data-blume-header] a:has(> .truncate)) {
+  transition: font-size 0.7s var(--navbar-ease);
 }
-.site-header[data-scrolled="true"] .brand {
-  font-size: 27px;
-}
-@media (max-width: 640px) {
-  .site-header[data-scrolled="true"] .brand {
-    font-size: 19px;
-  }
+.site-header[data-scrolled="true"] .brand,
+html[data-docs-scrolled]:not([data-blume-nav-open]) [data-blume-header] a:has(> .truncate) {
+  font-size: var(--navbar-brand-scrolled-size);
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-nav .brand {
+  :is(.site-nav .brand, [data-blume-header] a:has(> .truncate)) {
     transition: none;
   }
 }
 
 .site-nav .brand img {
   transition:
-    width 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    width 0.7s var(--navbar-ease),
+    height 0.7s var(--navbar-ease);
 }
 .site-header[data-scrolled="true"] .brand img {
   width: 14px;
   height: 27px;
 }
 .menu-glyph {
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s var(--navbar-ease);
 }
 @media (max-width: 640px) {
   .site-header[data-scrolled="true"] .brand img {
@@ -467,7 +488,7 @@
     background: var(--background);
     opacity: 0;
     transition:
-      grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      grid-template-rows 0.4s var(--navbar-ease),
       opacity 0.25s,
       visibility 0.4s;
   }
@@ -550,12 +571,11 @@
   }
 }
 
-.site-nav .brand {
-  display: flex; align-items: center; gap: 11px;
-  font-size: 31px; font-weight: 650; letter-spacing: -1.5px;
+:is(.site-nav .brand, [data-blume-header] a:has(> .truncate)) {
+  display: flex; align-items: center; gap: var(--navbar-brand-gap);
+  font-size: var(--navbar-brand-size); font-weight: 650; letter-spacing: -1.5px;
 }
 .site-nav .brand svg { height: 1.16cap; width: auto; flex: none; color: var(--primary); }
 @media (max-width: 640px) {
   .site-nav .site-nav-links { display: none; }
-  .site-nav .brand { font-size: 20px; gap: 8px; }
 }

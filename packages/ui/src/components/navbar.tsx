@@ -1,14 +1,17 @@
 "use client";
 
-import type { ComponentType, AnchorHTMLAttributes } from "react";
+import type { ComponentType, AnchorHTMLAttributes, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { ZonosIcon } from "./zonos-icon";
 
 
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 type NavLink = ComponentType<LinkProps> | "a";
 
-function Resources({ pathname, Link, onNavigate }: {
+type Item = { label: string; href: string; icon?: string; className?: string };
+type Group = { label: string; items: Item[] };
+
+function LinkGroup({ group, pathname, Link, onNavigate }: {
+  group: Group;
   pathname: string;
   Link: NavLink;
   onNavigate: () => void;
@@ -43,16 +46,13 @@ function Resources({ pathname, Link, onNavigate }: {
       }}
     >
       <summary ref={summary}>
-        Resources
+        {group.label}
         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="m4 6 4 4 4-4" />
         </svg>
       </summary>
       <div className="nav-resource-links">
-        {[
-          { label: "Documentation", href: "/docs", icon: "m8 8-4 4 4 4m8-8 4 4-4 4m-3-12-2 16" },
-          { label: "Blog", href: "/blog", icon: "M4 19V5h16v14H4Zm4-10h8m-8 5h5" },
-        ].map(({ label, href, icon }) => (
+        {group.items.map(({ label, href, icon }) => (
           <Link
             key={href}
             href={href}
@@ -62,9 +62,9 @@ function Resources({ pathname, Link, onNavigate }: {
               onNavigate();
             }}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            {icon && <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d={icon} />
-            </svg>
+            </svg>}
             {label}
           </Link>
         ))}
@@ -73,9 +73,16 @@ function Resources({ pathname, Link, onNavigate }: {
   );
 }
 
-export function Navigation({ pathname, Link = "a" }: {
+export function Navigation({
+  pathname, Link = "a", logo, title, homeLabel, items, actions = [],
+}: {
   pathname: string;
   Link?: NavLink;
+  logo: ReactNode;
+  title: string;
+  homeLabel: string;
+  items: (Item | Group)[];
+  actions?: Item[];
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [surface, setSurface] = useState<"dark" | "light">("dark");
@@ -174,24 +181,22 @@ export function Navigation({ pathname, Link = "a" }: {
   }, [open]);
 
   const brand = (
-    <Link href="/" aria-label="Zonos home" className="brand" onClick={() => setOpen(false)}>
-      <ZonosIcon /><span>zonos</span>
+    <Link href="/" aria-label={homeLabel} className="brand" onClick={() => setOpen(false)}>
+      {logo}<span>{title}</span>
     </Link>
   );
-  const links = (
-    <>
-      <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => setOpen(false)}>
-        Home
+  const links = items.map((item) =>
+    "items" in item ? (
+      <LinkGroup key={item.label} group={item} pathname={pathname} Link={Link} onNavigate={() => setOpen(false)} />
+    ) : (
+      <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)}>
+        {item.label}
       </Link>
-      <Resources pathname={pathname} Link={Link} onNavigate={() => setOpen(false)} />
-    </>
+    ),
   );
-  const accountActions = (
+  const accountActions = actions.length > 0 && (
     <div className="nav-account-actions">
-      {[
-        { label: "Sign In", href: "/sign-in", className: "nav-sign-in" },
-        { label: "Early Access", href: "/early-access", className: "nav-access" },
-      ].map(({ label, href, className }) => (
+      {actions.map(({ label, href, className }) => (
         <Link
           key={href}
           href={href}

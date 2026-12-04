@@ -1,1 +1,1 @@
-export { ZonosIcon } from "site-navigation/zonos-icon";
+export { ZonosIcon } from "@zonos/ui/components/zonos-icon";

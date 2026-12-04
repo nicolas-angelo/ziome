@@ -1,4 +1,4 @@
-:is(html[data-site-theme="home"], .blog-site-navigation) {
+:is(html[data-site-theme="home"], html:has([data-blume-header]), .blog-site-navigation) {
   --nav-height: 85px;
   --nav-height-mobile: 70px;
   --nav-height-scrolled: 51px;

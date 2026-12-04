@@ -2,7 +2,7 @@
 @layer theme, base, clerk, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-@import "site-navigation/styles.css" layer(components);
+@import "@zonos/ui/navbar.css" layer(components);
 /* Shared Vega tokens and utilities for workspace components. */
 @import "@zonos/ui/globals.css";
 @source "../";
