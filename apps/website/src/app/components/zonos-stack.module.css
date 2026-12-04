@@ -221,7 +221,7 @@
   padding: 21px 11px 11px calc(var(--file-inset) - 1ch);
   translate: 0 3px;
   overflow: hidden;
-  color: #c0c9d0;
+  color: var(--syntax-text);
   font: inherit;
   white-space: pre;
   mask-image: linear-gradient(
@@ -235,20 +235,20 @@
   font: inherit;
 }
 .codeDeclaration {
-  color: #e2e9ee;
+  color: var(--syntax-declaration);
 }
 .codeImportKeyword {
-  color: #a5b4fc;
+  color: var(--syntax-keyword);
 }
 .codeFunction {
-  color: #e2ecef;
+  color: var(--syntax-function);
   font-weight: 550;
 }
 .codeProperty {
-  color: #cbd7e4;
+  color: var(--syntax-property);
 }
 .codeString {
-  color: #9befce;
+  color: var(--syntax-string);
 }
 @media (prefers-reduced-motion: no-preference) {
   .codeFunction[data-cycle] {

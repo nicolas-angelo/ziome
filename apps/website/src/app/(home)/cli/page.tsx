@@ -63,6 +63,21 @@ const operations = [
   },
 ];
 
+function ShellCommand({ command }: { command: string }) {
+  return (
+    <code>
+      {command.split(" ").map((word, index) => (
+        <span
+          key={`${word}-${index}`}
+          data-syntax={index === 0 ? "command" : word.startsWith("--") ? "option" : undefined}
+        >
+          {index > 0 && " "}{word}
+        </span>
+      ))}
+    </code>
+  );
+}
+
 function QuickstartLink() {
   return (
     <PageLink href="/docs/cli" className={styles.cta}>
@@ -98,7 +113,7 @@ export default function CliPage() {
               {commands.map((command) => (
                 <li key={command}>
                   <span aria-hidden>$</span>
-                  <code>{command}</code>
+                  <ShellCommand command={command} />
                 </li>
               ))}
             </ol>
@@ -137,7 +152,7 @@ export default function CliPage() {
                 <h3>{operation.title}</h3>
                 <p>{operation.description}</p>
               </div>
-              <code>{operation.command}</code>
+              <ShellCommand command={operation.command} />
             </li>
           ))}
         </ul>

@@ -24,12 +24,28 @@
   --input: #303030;
   --ring: #525252;
   --brand: var(--primary);
+  --syntax-text: #c0c9d0;
+  --syntax-declaration: #e2e9ee;
+  --syntax-keyword: #a5b4fc;
+  --syntax-function: #e2ecef;
+  --syntax-property: #cbd7e4;
+  --syntax-string: #9befce;
+  --syntax-comment: #a1a1aa;
   --chart-1: var(--primary);
   --chart-2: #6ec4dc;
   --chart-3: #91a9e6;
   --chart-4: #b69adc;
   --chart-5: #dfc28a;
   --radius: 0.75rem;
+}
+
+[data-syntax="command"],
+[data-syntax="string"] {
+  color: var(--syntax-string);
+}
+
+[data-syntax="option"] {
+  color: var(--syntax-keyword);
 }
 
 @theme inline {

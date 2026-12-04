@@ -66,13 +66,14 @@
 }
 
 .commandList li {
+  color: var(--syntax-text);
   display: flex;
   gap: 12px;
   white-space: nowrap;
   font-size: clamp(12px, 1.5vw, 15px);
 }
 
-.commandList span {
+.commandList li > span {
   color: var(--primary);
   font-family: var(--font-code);
   user-select: none;
@@ -140,7 +141,7 @@
 
 .operationList code {
   overflow-wrap: anywhere;
-  color: var(--primary);
+  color: var(--syntax-text);
   font-size: clamp(12px, 1.5vw, 15px);
 }
 

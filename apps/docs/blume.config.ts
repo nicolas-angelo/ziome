@@ -1,6 +1,7 @@
 import { defineConfig } from "blume";
 
 import { z } from "zod";
+import { zonosCodeTheme } from "./lib/code-theme";
 
 export default defineConfig({
   frontmatter: { extend: { featuredImage: z.string().optional(), category: z.string().optional() } },
@@ -8,6 +9,7 @@ export default defineConfig({
   logo: { image: "/zonos-mark.svg", text: "Docs", href: "/" },
   content: { root: "content" },
   navigation: { sidebar: { items: ["/docs", "/docs/cli"] } },
+  markdown: { code: { theme: { dark: zonosCodeTheme, light: zonosCodeTheme } } },
   description: "Documentation for the Zonos platform.",
   theme: {
     mode: "dark",
