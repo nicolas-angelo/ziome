@@ -7,17 +7,23 @@ An agent definition describes what the agent does. A session holds one conversat
 
 ## Define an agent
 
-The [Quickstart](/docs/quickstart) starts with a plain message handler. You can test this agent without setting up a model provider.
+In `agents.ts`, use `defineAgent` to tell the agent how to respond. This example echoes the incoming message and runs without a model provider.
 
 ```ts
-import { createRegistry, defineAgent } from "@zonos/agents";
+import { defineAgent } from "@zonos/agents";
 
-export const assistant = defineAgent({
+const assistant = defineAgent({
   onMessage({ text }) {
     return { text: `Received: ${text}` };
   },
 });
+```
 
+## Register the agent
+
+Add `createRegistry` to the import from `@zonos/agents`, then export the registry below the agent definition. The key `assistant` is the name your application uses to look up the deployed agent.
+
+```ts
 export const registry = createRegistry({ assistant });
 ```
 
@@ -29,18 +35,19 @@ For work that needs a model, connect a provider to your Zonos Cloud account. Thi
 zonos providers connect codex
 ```
 
-Replace the contents of `agents.ts` with a support agent that can triage requests.
+Replace the `assistant` definition with a support agent that can triage requests.
 
 ```ts
-import { createRegistry, defineAgent } from "@zonos/agents";
-
 const support = defineAgent({
   model: "codex/gpt-5.6-sol",
   instructions: () =>
     "Triage support requests. Summarize the issue, note missing details, and suggest a next step.",
-  objectives: ["Flag incidents that need a human response"],
 });
+```
 
+Update the registry export to register `support`.
+
+```ts
 export const registry = createRegistry({ support });
 ```
 
