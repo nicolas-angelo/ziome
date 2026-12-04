@@ -114,6 +114,7 @@ export function Navigation({ pathname, Link = "a" }: {
   const links = [
     { label: "Home", href: "/" },
     { label: "Docs", href: "/docs" },
+    { label: "Blog", href: "/blog" },
     // { label: "Story", href: "/story" },
     // { label: "Proactive Agents", href: "/proactive", isNew: true },
   ].map(({ label, href }) => (
