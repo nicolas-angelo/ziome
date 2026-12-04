@@ -12,21 +12,27 @@ const { logo, navigation, searchEnabled, searchLocale, searchStrings, searchVers
 
 <NavbarShell data-blume-header="" data-scrolled="false" data-menu-open="false" data-nav-theme="dark">
   <Fragment slot="bar">
-    <NavbarBrand href="/" title={logo?.text ?? "Docs"} divided>
-      <span slot="logo" class="docs-navbar-emblem" aria-hidden="true" set:html={logoMarkup} />
-    </NavbarBrand>
+    <div class="docs-navbar-leading">
+      <NavbarToggle data-blume-nav-toggle="" aria-label="Toggle navigation" aria-controls="blume-nav-drawer" aria-expanded={false} />
+      <NavbarBrand href="/" title={logo?.text ?? "Docs"} divided>
+        <span slot="logo" class="docs-navbar-emblem" aria-hidden="true" set:html={logoMarkup} />
+      </NavbarBrand>
+    </div>
     <div class="docs-navbar-controls">
       {searchEnabled && <Search navigation={navigation} locale={searchLocale} strings={searchStrings} version={searchVersion} />}
       <a
         href="https://github.com/zonos-ai"
         aria-label="Zonos on GitHub"
-        class="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        class="docs-navbar-github inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.65 1.22 3.29.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z" />
         </svg>
       </a>
-      <NavbarToggle data-blume-nav-toggle="" aria-label="Toggle navigation" aria-controls="blume-nav-drawer" aria-expanded={false} />
+      <a class="docs-navbar-action" data-docs-request-invite href="/early-access">Request Invite</a>
+      <form method="post" action="/api/clerk/session" data-docs-sign-out data-astro-reload hidden>
+        <button class="docs-navbar-action" type="submit">Log out</button>
+      </form>
     </div>
   </Fragment>
 </NavbarShell>
@@ -44,6 +50,25 @@ const { logo, navigation, searchEnabled, searchLocale, searchStrings, searchVers
     if (open) root.style.setProperty("--blume-drawer-top", `${header.getBoundingClientRect().bottom}px`);
   }
 
+  async function syncAccount() {
+    const invite = document.querySelector<HTMLElement>("[data-docs-request-invite]");
+    const signOut = document.querySelector<HTMLElement>("[data-docs-sign-out]");
+    if (!invite || !signOut) return;
+    try {
+      const response = await fetch("/api/clerk/session", { cache: "no-store" });
+      if (!response.ok) return;
+      const { signedIn } = await response.json();
+      invite.hidden = signedIn === true;
+      signOut.hidden = !invite.hidden;
+    } catch {
+      // Standalone docs previews still offer the early-access link.
+    }
+  }
+
+  void syncAccount();
+  window.addEventListener("pageshow", syncAccount);
+  document.addEventListener("astro:page-load", syncAccount);
+
   syncHeader();
   new MutationObserver(syncHeader).observe(root, { attributeFilter: ["data-blume-nav-open"] });
   window.addEventListener("scroll", syncHeader, { passive: true });
@@ -58,7 +83,7 @@ const { logo, navigation, searchEnabled, searchLocale, searchStrings, searchVers
     if (!(event.target instanceof Element) || !document.querySelector("[data-blume-header]")) return;
     if (event.target.closest("[data-blume-nav-toggle]")) {
       root.toggleAttribute("data-blume-nav-open");
-    } else if (event.target.closest("[data-blume-search-open], [data-blume-nav-drawer] a")) {
+    } else if (event.target.closest("[data-blume-search-open], [data-blume-nav-drawer] a, [data-docs-request-invite]")) {
       root.removeAttribute("data-blume-nav-open");
     }
   }, true);

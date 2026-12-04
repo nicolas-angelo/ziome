@@ -7,21 +7,56 @@ body:has([data-blume-header]) {
   display: contents;
 }
 
+.docs-navbar-leading,
 .docs-navbar-controls {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+.docs-navbar-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.docs-navbar-action:hover {
+  background: color-mix(in srgb, var(--primary) 88%, white);
+}
+
+.docs-navbar-action[hidden] {
+  display: none;
+}
+
+[data-docs-sign-out] .docs-navbar-action {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+[data-docs-sign-out] .docs-navbar-action:hover {
+  background: var(--accent);
+}
+
 @media (641px <= width < 64rem) {
-  .docs-navbar-controls .menu-toggle {
+  .docs-navbar-leading .menu-toggle {
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
   }
 
-  .docs-navbar-controls .menu-glyph {
+  .docs-navbar-leading .menu-glyph {
     display: block;
     width: 20px;
     height: 16px;
@@ -29,7 +64,7 @@ body:has([data-blume-header]) {
     border-block: 2px solid currentColor;
   }
 
-  [data-menu-open="true"] .docs-navbar-controls .menu-glyph {
+  [data-menu-open="true"] .docs-navbar-leading .menu-glyph {
     border: 0;
     background:
       linear-gradient(45deg, transparent 45%, currentColor 46% 54%, transparent 55%),
@@ -40,6 +75,26 @@ body:has([data-blume-header]) {
 @media (max-width: 640px) {
   body:has([data-blume-header]) {
     padding-top: var(--nav-height-mobile);
+  }
+
+  [data-blume-header] .site-nav,
+  .docs-navbar-leading,
+  .docs-navbar-controls {
+    gap: 4px;
+  }
+
+  .docs-navbar-leading .menu-toggle,
+  .docs-navbar-controls :is([data-blume-search-open], .docs-navbar-github) {
+    width: 34px;
+    height: 36px;
+  }
+
+  [data-blume-header][data-scrolled="true"] .site-nav {
+    padding-inline: min(var(--navbar-pill-padding), 3vw);
+  }
+
+  .docs-navbar-action {
+    padding-inline: 9px;
   }
 
   [data-blume-nav-drawer] {
