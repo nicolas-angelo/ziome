@@ -100,21 +100,17 @@ html[data-docs-scrolled]:not([data-blume-nav-open]) [data-blume-header] a:has(> 
     --docs-brand-size: 23px;
     --docs-brand-gap: 8px;
   }
-  html[data-blume-nav-open] [data-blume-header] {
-    background-color: #090909;
-    background-image: var(--docs-graphite-wash);
-    background-size: 100vw 760px;
-    background-repeat: no-repeat;
-  }
   [data-blume-nav-drawer] {
     width: 100%;
     max-width: none;
     border-inline-end: 0;
   }
   html[data-blume-nav-open] [data-blume-nav-drawer] {
-    top: var(--docs-expanded-height);
-    height: calc(100dvh - var(--docs-expanded-height));
-    background-position: left calc(-1 * var(--docs-expanded-height));
+    /* One surface behind the transparent navbar and the full menu. */
+    top: 0;
+    height: 100dvh;
+    padding-top: calc(var(--docs-expanded-height) + 1rem);
+    background-position: left top;
   }
   [data-blume-header] { padding-right: calc(var(--docs-expanded-padding) + 44px); }
   html[data-docs-scrolled]:not([data-blume-nav-open]) [data-blume-header] { padding-right: calc(var(--docs-nav-padding) + 44px); }
