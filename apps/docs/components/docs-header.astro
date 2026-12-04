@@ -1,0 +1,15 @@
+---
+import Header from "blume/components/layout/Header.astro";
+---
+
+<Header {...Astro.props} />
+
+<script>
+  function syncHeader() {
+    document.documentElement.toggleAttribute("data-docs-scrolled", window.scrollY > 24);
+  }
+
+  syncHeader();
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  document.addEventListener("astro:page-load", syncHeader);
+</script>

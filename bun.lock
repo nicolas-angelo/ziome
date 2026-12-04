@@ -12,7 +12,6 @@
       "name": "docs",
       "dependencies": {
         "blume": "^2.0.0",
-        "site-navigation": "workspace:*",
       },
     },
     "apps/website": {

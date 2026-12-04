@@ -1,27 +1,52 @@
 :root {
-  --background: #090909;
-  --foreground: #f4f4f5;
-  --primary: #79debb;
-  --ring: #525252;
-  --secondary-foreground: #e4e4e7;
   --nav-height: 85px;
-  --nav-height-mobile: 70px;
-  --nav-height-scrolled: 51px;
-  --nav-height-scrolled-mobile: 46px;
-  --site-header-background: #111111f5;
-  --site-header-border-color: #393939b3;
-  --site-header-box-shadow: #1b1b1be6;
-  --site-nav-links-text: #a1a1aa;
-  --site-nav-links-text-2: var(--foreground);
-  --menu-toggle-text: #b4b4bc;
-  --tui-window-box-shadow: #0005;
-  --font-body: var(--blume-font-body), sans-serif;
-  --font-navigation: var(--font-body);
+  --pill-height: 51px;
+  --pill-top: 18px;
+  --pill-gutter: 40px;
+  --nav-padding: 5vw;
+
 }
-body { padding-top: var(--nav-height); }
-.site-header { font-family: var(--font-body); color: var(--foreground); }
-.site-header[data-scrolled="false"] .site-nav { background: var(--background); box-shadow: none; }
-[data-blume-header] { position: relative; z-index: 1; }
+
+body:has([data-blume-header]) { padding-top: var(--nav-height); }
+
+[data-blume-header] {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  height: var(--nav-height);
+  margin-inline: auto;
+  padding-inline: var(--nav-padding);
+  background-color: #090909;
+  border: 1px solid transparent;
+  transition-property: top, width, max-width, height, padding, border-radius, background-color, box-shadow;
+  transition-duration: 750ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-docs-scrolled] [data-blume-header] {
+  top: var(--pill-top);
+  width: calc(100% - var(--pill-gutter));
+  max-width: 960px;
+  height: var(--pill-height);
+  padding-inline: 24px;
+  border-radius: 999px;
+  border-color: #393939b3;
+  background-color: #111111f5;
+  box-shadow: 0 0 0 3px #1b1b1be6, 0 0 0 4.5px #393939, 0 9px 22px #0003;
+}
+
 @media (max-width: 640px) {
-  body { padding-top: var(--nav-height-mobile); }
+  :root {
+    --nav-height: 70px;
+    --pill-height: 46px;
+    --pill-top: 14px;
+    --pill-gutter: 32px;
+    --nav-padding: 22px;
+  }
+  html[data-docs-scrolled] [data-blume-header] { padding-inline: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-blume-header] { transition: none; }
 }
