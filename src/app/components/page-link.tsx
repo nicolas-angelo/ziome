@@ -46,6 +46,10 @@ export function PageLink({
 }: Omit<ComponentProps<typeof Link>, "href" | "scroll" | "onNavigate"> & {
   href: string;
 }) {
+  // Documentation is served by a separate app under the same origin.
+  if (href === "/docs" || href.startsWith("/docs/")) {
+    return <a {...props} href={href} />;
+  }
   return (
     <Link
       {...props}

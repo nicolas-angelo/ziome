@@ -1,0 +1,5 @@
+node_modules/
+.blume/
+.astro/
+dist/
+out/

@@ -12,7 +12,7 @@ const footerGroups: {
   // },
   {
     title: "Developers",
-    items: [{ label: "Documentation" }, { label: "MCP" }],
+    items: [{ label: "Documentation", href: "/docs" }, { label: "MCP" }],
   },
   {
     title: "Company",

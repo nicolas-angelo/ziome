@@ -107,6 +107,7 @@ export function SiteHeader() {
   const brand = <Brand onClick={() => setOpen(false)} />;
   const links = [
     { label: "Home", href: "/", isNew: false },
+    { label: "Docs", href: "/docs", isNew: false },
     // { label: "Story", href: "/story" },
     // { label: "Proactive Agents", href: "/proactive", isNew: true },
   ].map(({ label, href, isNew }) => (
