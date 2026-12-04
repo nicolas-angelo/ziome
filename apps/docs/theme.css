@@ -128,19 +128,20 @@ body {
 
 #blume-content [data-blume-card] {
   --corner-glow: color-mix(in oklab, var(--brand) 29%, transparent);
-  --corner-edge: color-mix(in oklab, var(--brand) 68%, transparent);
+  --corner-edge: color-mix(in oklab, var(--brand) 82%, transparent);
+  border-width: 2px;
   border-color: transparent;
   background:
     radial-gradient(ellipse 92% 105% at 100% 0%, var(--corner-glow), transparent 70%) padding-box,
     var(--satin-card-sheen) padding-box,
     var(--satin-card-base) padding-box,
-    radial-gradient(ellipse 65% 73% at 100% 0%, var(--corner-edge), transparent 76%) border-box,
-    linear-gradient(#ffffff12, #ffffff12) border-box;
+    radial-gradient(ellipse 65% 73% at 100% 0%, var(--corner-edge) 14%, transparent 66%) border-box,
+    linear-gradient(#ffffff0c, #ffffff0c) border-box;
 }
 
 #blume-content a[data-blume-card]:hover {
   --corner-glow: color-mix(in oklab, var(--brand) 37%, transparent);
-  --corner-edge: color-mix(in oklab, var(--brand) 85%, transparent);
+  --corner-edge: color-mix(in oklab, var(--brand) 95%, transparent);
 }
 
 #blume-content :is(a[data-blume-card], nav[aria-label="Pagination"] > a):focus-visible {
