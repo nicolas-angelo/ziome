@@ -2,7 +2,7 @@ import { defineConfig } from "blume";
 
 export default defineConfig({
   title: "Zonos Docs",
-  logo: { image: "/zonos-mark.svg", text: "Docs", href: "/docs" },
+  logo: { image: "/zonos-mark.svg", text: "Docs", href: "/" },
   content: { root: "content" },
   description: "Documentation for the Zonos platform.",
   theme: {
