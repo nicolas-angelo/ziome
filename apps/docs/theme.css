@@ -11,6 +11,16 @@
   --docs-brand-gap: 11px;
 }
 
+body {
+  min-height: 100svh;
+  background-color: #090909;
+  background-image:
+    radial-gradient(ellipse 110% 760px at 50% 0, #252525 0%, #171717 42%, transparent 85%),
+    linear-gradient(180deg, #111 0%, #090909 65%);
+  background-size: 100% 760px;
+  background-repeat: no-repeat;
+}
+
 body:has([data-blume-header]) {
   padding-top: var(--docs-expanded-height);
 }
