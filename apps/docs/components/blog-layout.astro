@@ -1,0 +1,75 @@
+---
+import data from "blume:data";
+import "blume:theme";
+import Favicon from "blume/components/layout/Favicon.astro";
+import Fonts from "blume/components/layout/Fonts.astro";
+import BlogNav from "./blog-nav.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  href: string;
+  article?: boolean;
+  date?: string | null;
+}
+const { title, description, href, article, date } = Astro.props;
+const origin = data.config.site || Astro.url.origin;
+const canonical = new URL(href, origin).href;
+const image = new URL(`/og${href}.png`, origin).href;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Zonos</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="Zonos Blog" href="/blog/rss.xml" />
+    <link rel="alternate" type="text/markdown" href={`${href}.md`} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    {description && <meta property="og:description" content={description} />}
+    {article && <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: title,
+      description,
+      datePublished: date ?? undefined,
+      image,
+      url: canonical,
+    }).replaceAll("<", "\\u003c")} />}
+    <Favicon favicon={data.config.favicon} appleIcon={data.config.appleIcon} />
+    <Fonts cssVars={data.fontCssVars} />
+  </head>
+  <body class="blog-surface">
+    <BlogNav />
+    <main><slot /></main>
+  </body>
+</html>
+
+<style>
+  .blog-surface {
+    margin: 0;
+    min-height: 100svh;
+    color: #f4f4f5;
+    background: #0b0b0b;
+    font-family: var(--blume-font-body);
+  }
+  main {
+    width: min(100% - 3rem, 44rem);
+    margin-inline: auto;
+    padding-block: clamp(8rem, 16vw, 12rem) 6rem;
+  }
+  main :global(h1) {
+    margin: 0;
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    font-weight: 550;
+    line-height: 1.05;
+    letter-spacing: -.055em;
+  }
+  main :global(time) { color: #aaa; font-size: .875rem; }
+  main :global(a:focus-visible) { outline: 2px solid #79debb; outline-offset: 5px; }
+</style>

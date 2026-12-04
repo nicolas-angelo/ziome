@@ -1,0 +1,29 @@
+---
+import BlogLayout from "../../components/blog-layout.astro";
+import { displayDate, publishedPosts } from "../../lib/blog";
+
+const posts = await publishedPosts();
+---
+<BlogLayout title="Blog" href="/blog">
+  <h1>Blog</h1>
+  <ul>
+    {posts.map((post) => (
+      <li>
+        <a href={post.href}>
+          {post.date && <time datetime={post.date}>{displayDate(post.date)}</time>}
+          <h2>{post.title}</h2>
+          {post.description && <p>{post.description}</p>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</BlogLayout>
+
+<style>
+  ul { list-style: none; padding: 0; margin-top: 3rem; }
+  li { border-top: 1px solid #323232; }
+  a { display: block; padding-block: 1.75rem; text-decoration: none; color: inherit; }
+  h2 { margin: .5rem 0; font-size: 1.65rem; font-weight: 550; letter-spacing: -.035em; }
+  a:hover h2 { text-decoration: underline; text-underline-offset: .15em; }
+  p { margin: 0; color: #bbb; line-height: 1.6; }
+</style>

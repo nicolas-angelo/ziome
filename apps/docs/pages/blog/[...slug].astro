@@ -1,0 +1,41 @@
+---
+import BlumePage from "blume/components/BlumePage.astro";
+import BlogLayout from "../../components/blog-layout.astro";
+import { displayDate, publishedPosts } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.href.slice("/blog/".length) },
+    props: { post, previous: posts[index + 1], next: posts[index - 1] },
+  }));
+}
+const { post, previous, next } = Astro.props;
+---
+<BlogLayout {...post} article>
+  <article>
+    <header>
+      {post.date && <time datetime={post.date}>{displayDate(post.date)}</time>}
+      <h1>{post.title}</h1>
+      {post.description && <p>{post.description}</p>}
+    </header>
+    <div class="prose prose-invert max-w-none"><BlumePage id={post.id} /></div>
+  </article>
+  {(previous || next) && (
+    <nav aria-label="Blog articles">
+      {previous && <a href={previous.href} rel="prev"><small>Previous</small>{previous.title}</a>}
+      {next && <a href={next.href} rel="next"><small>Next</small>{next.title}</a>}
+    </nav>
+  )}
+</BlogLayout>
+
+<style>
+  header { margin-bottom: 2.25rem; }
+  time { display: block; margin-bottom: .75rem; }
+  header p { margin: 1rem 0 0; font-size: 1.25rem; line-height: 1.6; color: #bdbdbd; }
+  nav { display: flex; gap: 1.5rem; border-top: 1px solid #323232; margin-top: 3rem; padding-top: 1.5rem; }
+  nav a { color: inherit; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav small { display: block; color: #aaa; }
+  a[rel="next"] { margin-left: auto; text-align: right; }
+</style>
