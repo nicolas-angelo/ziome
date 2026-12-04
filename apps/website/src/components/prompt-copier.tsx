@@ -4,7 +4,6 @@ import { IconCheck } from "@tabler/icons-react";
 import Image from "next/image";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { cn } from "@zonos/ui/lib/utils";
-import styles from "./prompt-copier.module.css";
 
 const agentMarks = [
   {
@@ -93,24 +92,24 @@ export function PromptCopier({
   }
 
   return (
-    <div className={cn(styles.root, className)}>
+    <div className={cn("flex w-full min-w-0 justify-center", className)}>
       <button
         type="button"
-        className={styles.copier}
+        className="prompt-copy-copier relative isolate flex h-[52px] w-[min(304px,100%)] min-w-0 cursor-pointer items-center justify-end gap-2 overflow-hidden rounded-full border border-solid border-[#ffffff20] p-1.5 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         data-variant={variant}
         data-copied={copied}
         aria-label={copied ? "Copied Prompt" : "Copy agent prompt"}
         title={prompt}
         onClick={copyPrompt}
       >
-        <span className={styles.stack} aria-hidden="true">
+        <span className="prompt-copy-stack pointer-events-none absolute top-[9px] left-2.5 h-8 w-[103px]" aria-hidden="true">
           {agentMarks.map((mark, index) => {
             const position =
               (index - active + agentMarks.length) % agentMarks.length;
             return (
               <span
                 key={mark.id}
-                className={styles.bubble}
+                className="prompt-copy-bubble absolute top-0 left-[calc(var(--slot)*21px)] grid size-8 place-items-center rounded-full [background:var(--bubble-fill)] [&_img]:size-[19px] [&_img]:object-contain"
                 style={
                   {
                     "--slot": position,
@@ -122,7 +121,7 @@ export function PromptCopier({
                 <Image
                   src={`/brands/coding-agents/${mark.src}`}
                   className={
-                    mark.id === "grok-bot" ? styles.grokMark : undefined
+                    mark.id === "grok-bot" ? "scale-150" : undefined
                   }
                   width={20}
                   height={20}
@@ -133,9 +132,9 @@ export function PromptCopier({
             );
           })}
         </span>
-        <span className={styles.action} aria-hidden="true">
-          <span className={styles.defaultLabel}>Copy agent prompt</span>
-          <span className={styles.copiedLabel}>
+        <span className="prompt-copy-action relative flex h-9 w-[174px] shrink-0 items-center justify-center rounded-full border border-solid border-[#ffffff0a] text-[#f4f4f5]" aria-hidden="true">
+          <span className="prompt-copy-default-label absolute flex items-center justify-center gap-[5px] whitespace-nowrap font-[family-name:var(--font-body)] text-[13px] leading-[1.4] font-medium">Copy agent prompt</span>
+          <span className="prompt-copy-copied-label absolute flex items-center justify-center gap-[5px] whitespace-nowrap font-[family-name:var(--font-body)] text-[13px] leading-[1.4] font-medium [&_svg]:text-primary">
             Copied Prompt
             <IconCheck size={16} stroke={1.8} />
           </span>

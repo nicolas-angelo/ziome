@@ -5,12 +5,7 @@
     {
       "restore_to": "src/app/components/nervous-system-hero.tsx",
       "saved_as": "src/app/components/nervous-system-hero.tsx",
-      "sha256": "b7cb2d035e74c19403effa94b71779a9ede075e6057b10a24a1d634e404f29dc"
-    },
-    {
-      "restore_to": "src/app/components/nervous-system-hero.module.css",
-      "saved_as": "src/app/components/nervous-system-hero.module.css",
-      "sha256": "2481ff3713142f9c1ee891203300072cfea4c72cef50915afbbde18493b7d684"
+      "sha256": "174d48f5e805088c2f12d7ed301cb323c04a2ee3d759d1d44f04707efd941c26"
     },
     {
       "restore_to": "src/components/icons/sidebar.tsx",
@@ -30,7 +25,7 @@
     {
       "restore_to": "src/app/globals.css",
       "saved_as": "src/app/globals.css",
-      "sha256": "32a1437c4bc6c81aba995f8e6abdf91b68f053dc785da24ed93a72a363f1bd39"
+      "sha256": "617f2d35b7d461ad1348e77176dc7b8a2392eaa87ccb920b59920e0a5bfd1dd6"
     },
     {
       "restore_to": "src/app/mint-theme.css",

@@ -22,7 +22,6 @@ import {
 } from "react";
 import { SidebarIcon } from "@/components/icons/sidebar";
 import { ZonosIcon } from "@/components/icons/zonos";
-import styles from "./nervous-system-hero.module.css";
 
 const firstStage = -2;
 const listeningDuration = 3000;
@@ -58,7 +57,7 @@ function Mark({ app }: { app: Brand }) {
     zonos: ZonosIcon,
   }[app];
   return (
-    <span className={styles.mark} data-app={app}>
+    <span className="nervous-system-mark grid place-items-center w-[29px] h-[29px] shrink-0 rounded-[7px]" data-app={app}>
       <Icon />
     </span>
   );
@@ -280,7 +279,7 @@ function TerminalJourney({
             : "Taking action";
   return (
     <div
-      className={styles.terminalShell}
+      className="nervous-system-terminal-shell relative isolate"
       ref={shellRef}
       data-integration-side={
         integration === "stripe" ? "left" : integration ? "right" : undefined
@@ -289,27 +288,27 @@ function TerminalJourney({
       {integration && (
         <div
           key={`${stage}-${integration}`}
-          className={styles.integration}
+          className="nervous-system-integration absolute z-[3] left-[-19px] w-[42px] h-[42px]"
           data-integration-tile
           data-app={integration}
           data-side={integration === "stripe" ? "left" : "right"}
         >
-          <span className={styles.integrationHalo} />
-          <span className={styles.dataPulse} />
+          <span className="nervous-system-integration-halo absolute inset-[-3px] rounded-[15px] opacity-0" />
+          <span className="nervous-system-data-pulse absolute z-[1] left-[19px] top-[19px] w-[4px] h-[4px] rounded-full opacity-0" />
           <Mark app={integration} />
         </div>
       )}
-      <div className={styles.terminal}>
-        <div className={styles.terminalBar}>
-          <span className={styles.terminalPrompt}>&gt;</span>
+      <div className="nervous-system-terminal overflow-hidden rounded-[13px]">
+        <div className="nervous-system-terminal-bar flex items-center gap-[8px] py-[12px] px-[16px] text-[length:var(--type-code)]">
+          <span className="nervous-system-terminal-prompt text-[color:var(--ui-accent)] text-[length:var(--type-code)] font-medium shrink-0">&gt;</span>
           <strong>zonos</strong>
-          <span className={styles.terminalPhase}>
+          <span className="nervous-system-terminal-phase flex items-center gap-[6px] ml-auto text-[color:var(--ui-muted)] text-[length:var(--type-meta)]">
             <i />
             {phase}
           </span>
         </div>
         <div
-          className={styles.terminalOutput}
+          className="nervous-system-terminal-output relative max-h-[170px] min-h-[110px] overflow-hidden py-[15px] px-[16px]"
           ref={outputRef}
           data-diff={stage === 11}
         >
@@ -324,7 +323,7 @@ function TerminalJourney({
               return (
                 <div
                   key={entry.id}
-                  className={styles.entry}
+                  className="nervous-system-entry [padding:0_0_15px] text-[length:var(--type-code)] leading-[1.65]"
                   data-current={current}
                   data-entry-app={entry.app}
                   style={
@@ -333,12 +332,12 @@ function TerminalJourney({
                     } as CSSProperties
                   }
                 >
-                  <div className={styles.entryLine} data-entry-line>
-                    <span className={styles.terminalPrompt}>&gt;</span>
-                    <span className={styles.entryLabel}>
+                  <div className="nervous-system-entry-line flex items-start gap-[8px]" data-entry-line>
+                    <span className="nervous-system-terminal-prompt text-[color:var(--ui-accent)] text-[length:var(--type-code)] font-medium shrink-0">&gt;</span>
+                    <span className="nervous-system-entry-label min-w-0 flex-1 text-[color:var(--ui-foreground)]">
                       {entry.label}
                       {current && entry.label === "Thinking" && (
-                        <span className={styles.thinkingDots}>
+                        <span className="nervous-system-thinking-dots">
                           <i>.</i>
                           <i>.</i>
                           <i>.</i>
@@ -347,38 +346,38 @@ function TerminalJourney({
                     </span>
                     {entry.id === "listen" ? null : current &&
                       entry.id !== "received" ? (
-                      <span className={styles.entryStatus}>
-                        <span className={styles.pending} />
-                        <span className={styles.done}>done</span>
+                      <span className="nervous-system-entry-status grid place-items-center [margin:3px_0_0_auto] min-w-[25px] h-[16px] text-[length:var(--type-meta)] text-[color:var(--ui-accent)] shrink-0">
+                        <span className="nervous-system-pending opacity-0" />
+                        <span className="nervous-system-done opacity-100">done</span>
                       </span>
                     ) : (
-                      <span className={styles.completed}>done</span>
+                      <span className="nervous-system-completed mt-[3px] min-w-[25px] text-center text-[length:var(--type-meta)] text-[color:var(--ui-muted)] shrink-0">done</span>
                     )}
                   </div>
                   {entry.detail && (
-                    <div className={styles.entryDetail}>{entry.detail}</div>
+                    <div className="nervous-system-entry-detail [margin:3px_22px_0_25px] text-[color:var(--ui-muted)]">{entry.detail}</div>
                   )}
                   {entry.diff && (
-                    <div className={styles.terminalDiff}>
-                      <code className={styles.removed}>
+                    <div className="nervous-system-terminal-diff grid gap-[1px] [margin:9px_0_0_25px] overflow-hidden rounded-[5px]">
+                      <code className="nervous-system-removed text-[color:var(--hero-ui-error)]">
                         − return retry(payment);
                       </code>
-                      <code className={styles.added}>
+                      <code className="nervous-system-added text-[color:var(--hero-ui-success)]">
                         + const policy = payment.retryPolicy;
                       </code>
-                      <code className={styles.added}>
+                      <code className="nervous-system-added text-[color:var(--hero-ui-success)]">
                         + return retry(payment, policy);
                       </code>
                     </div>
                   )}
                   {entry.result && (
-                    <div className={styles.entryResult}>{entry.result}</div>
+                    <div className="nervous-system-entry-result [margin:5px_20px_0_25px] text-[color:var(--hero-ui-success)]">{entry.result}</div>
                   )}
                 </div>
               );
             })}
-          <span className={styles.cursor} />
-          <div className={styles.tailSpace} />
+          <span className="nervous-system-cursor block w-[6px] h-[12px] ml-[25px]" />
+          <div className="nervous-system-tail-space" />
         </div>
       </div>
     </div>
@@ -387,26 +386,26 @@ function TerminalJourney({
 
 function PullRequest({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={styles.pr} data-compact={compact}>
-      <div className={styles.prHeading}>
+    <div className="nervous-system-pr m-auto p-[18px] rounded-[14px]" data-compact={compact}>
+      <div className="nervous-system-pr-heading flex items-center gap-[8px] text-[length:var(--type-meta)] text-[color:var(--ui-muted)]">
         <Mark app="github" />
         <span>zonos / platform</span>
-        <span className={styles.draft}>Draft</span>
+        <span className="nervous-system-draft ml-auto py-[3px] px-[6px] text-[length:var(--type-meta)] rounded-[99px]">Draft</span>
       </div>
-      <div className={styles.prTitle}>
+      <div className="nervous-system-pr-title flex items-center gap-[8px] mt-[15px]">
         <IconGitPullRequest />
         <strong>Restore checkout retry policy</strong>
       </div>
-      <div className={styles.prMeta}>
+      <div className="nervous-system-pr-meta flex gap-[8px] items-center flex-wrap [margin:9px_0_0_25px] text-[length:var(--type-meta)] text-[color:var(--ui-muted)]">
         <span>#128</span>
-        <span className={styles.additions}>+12</span>
-        <span className={styles.deletions}>−3</span>
+        <span className="text-[color:var(--hero-ui-success)]">+12</span>
+        <span className="text-[color:var(--hero-ui-error)]">−3</span>
         <span>
           <IconCheck /> Tests passed
         </span>
       </div>
       {!compact && (
-        <div className={styles.prFoot}>
+        <div className="nervous-system-pr-foot flex gap-[7px] items-center mt-[15px] pt-[12px] text-[length:var(--type-meta)] text-[color:var(--ui-muted)]">
           <Mark app="zonos" />
           <span>Opened by Zonos</span>
           <IconArrowUpRight />
@@ -418,22 +417,22 @@ function PullRequest({ compact = false }: { compact?: boolean }) {
 
 function SentryIssue() {
   return (
-    <div className={styles.signal}>
-      <div className={styles.signalHeading}>
+    <div className="nervous-system-signal m-auto p-[14px] rounded-[12px]">
+      <div className="nervous-system-signal-heading flex items-center gap-[9px]">
         <Mark app="sentry" />
         <strong>Sentry</strong>
         <span>production</span>
       </div>
-      <div className={styles.signalIssue}>
-        <span className={styles.issueDot} />
+      <div className="grid grid-cols-[5px_minmax(0,_1fr)] gap-[8px] mt-[10px]">
+        <span className="nervous-system-issue-dot w-[5px] h-[5px] mt-[7px] rounded-full" />
         <div>
           <h3>Error</h3>
-          <p className={styles.signalMessage}>
+          <p className="nervous-system-signal-message [margin:4px_0_6px] pl-[7px] text-[color:var(--ui-foreground)] text-[length:var(--type-body)] leading-[1.5]">
             Checkout retry policy is missing
           </p>
-          <div className={styles.signalMeta}>
+          <div className="nervous-system-signal-meta flex items-center flex-wrap text-[length:var(--type-meta)] text-[color:var(--ui-muted)]">
             <span>PLATFORM-42</span>
-            <span className={styles.unhandled}>Unhandled</span>
+            <span className="text-[color:var(--hero-ui-error)]">Unhandled</span>
             <code>POST /checkout</code>
             <span>3 events</span>
           </div>
@@ -455,17 +454,17 @@ function WorkflowFrame({
   if (stage < 13)
     return (
       <div
-        className={styles.workflow}
+        className="nervous-system-workflow relative flex flex-col justify-center w-full min-h-[365px]"
         data-intro={stage <= 0}
         data-listening={stage === -2}
         data-received={stage === 0 && received}
       >
         <div
-          className={styles.triggerSlot}
+          className="nervous-system-trigger-slot absolute z-[2] top-0 left-0 right-0 opacity-0"
           data-visible={stage >= -1 && stage <= 0}
         >
           <SentryIssue />
-          <div className={styles.signalConduit} data-pulsing={stage === 0}>
+          <div className="nervous-system-signal-conduit relative h-[36px] w-[4px] mx-auto my-0" data-pulsing={stage === 0}>
             <span />
           </div>
         </div>
@@ -478,8 +477,8 @@ function WorkflowFrame({
     );
   if (stage === 13) return <PullRequest />;
   return (
-    <div className={styles.slack}>
-      <div className={styles.slackBar}>
+    <div className="nervous-system-slack rounded-[15px] overflow-hidden">
+      <div className="nervous-system-slack-bar flex items-center gap-[8px] py-[11px] px-[16px]">
         <Mark app="slack" />
         <strong># engineering</strong>
         <span>
@@ -487,10 +486,10 @@ function WorkflowFrame({
           <SidebarIcon />
         </span>
       </div>
-      <div className={styles.slackMessage}>
+      <div className="nervous-system-slack-message flex items-start gap-[10px] p-[18px]">
         <Mark app="zonos" />
         <div>
-          <div className={styles.slackSender}>
+          <div className="nervous-system-slack-sender flex gap-[6px] items-center min-h-[21px]">
             <strong>Zonos</strong>
             <span>APP</span>
             <time>just now</time>
@@ -500,7 +499,7 @@ function WorkflowFrame({
             draft fix with test coverage. Ready for your review.
           </p>
           <PullRequest compact />
-          <span className={styles.review}>
+          <span className="nervous-system-review inline-flex items-center gap-[5px] py-[6px] px-[9px] rounded-[5px] text-[color:var(--ui-accent)] text-[length:var(--type-meta)] font-medium">
             View draft PR <IconArrowUpRight />
           </span>
         </div>
@@ -573,16 +572,16 @@ export function NervousSystemHero() {
   return (
     <figure
       ref={sceneRef}
-      className={styles.scene}
+      className="nervous-system-scene relative grid place-items-center min-h-[405px] [margin:28px_auto_20px] py-[24px] px-[5%] isolate text-left pointer-events-none scheme-dark"
       data-stage={frame.stage}
       data-motion={frame.animated}
       role="img"
       aria-label="An illustrative Zonos workflow: zonos listen observes new activity. A Sentry issue arrives and sends a signal into the terminal, which logs its receipt. Zonos considers the team’s reliability objective, investigates Stripe payments, a previous Linear issue, and Git history. It initializes a sandbox, clones the repository, finds and fixes the regression, checks the diff and tests, commits and pushes a branch, opens a draft pull request, and notifies the team in Slack."
     >
-      <div className={styles.aura} aria-hidden="true" />
+      <div className="nervous-system-aura absolute -z-[1]" aria-hidden="true" />
       <div
         key={frame.stage < 13 ? "terminal" : frame.stage}
-        className={styles.frame}
+        className="nervous-system-frame w-full max-w-[530px]"
         aria-hidden="true"
       >
         <WorkflowFrame

@@ -1,4 +1,3 @@
-import styles from "./get-started-cta.module.css";
 import { SectionHeading } from "./section-heading";
 import { WaitlistForm } from "./waitlist-form";
 
@@ -6,7 +5,7 @@ export function GetStartedCta() {
   return (
     <section
       aria-labelledby="get-started-title"
-      className={styles.section}
+      className="comparison-surface relative px-[5%] pt-[clamp(96px,9vw,120px)] pb-[90px] [@media(max-width:760px)]:px-[6%] [@media(max-width:760px)]:pt-[72px] [@media(max-width:760px)]:pb-14"
       data-nav-theme="light"
     >
       <div className="mx-auto max-w-[1180px]">

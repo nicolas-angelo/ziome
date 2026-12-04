@@ -1,12 +1,11 @@
 import { DarkSection } from "@/components/dark-section";
-import styles from "./proactive-callout.module.css";
 import { InitiativeIllustration } from "./proactive-illustrations";
 import { SectionHeading } from "./section-heading";
 
 export function ProactiveCallout() {
   return (
     <DarkSection
-      className={styles.section}
+      className="[--divider-surface:#252525] [--dark-section-background:var(--home-graphite-wash-raised)]"
       aria-labelledby="proactive-callout-title"
       data-home-divider=""
     >

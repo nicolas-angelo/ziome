@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import styles from "./rotating-word.module.css";
 
 export function RotatingWord({
   words,
@@ -61,18 +60,18 @@ export function RotatingWord({
   }, [frame.current, words]);
 
   return (
-    <span className={styles.root}>
+    <span className="inline-flex align-baseline">
       <span className="sr-only">{words[0]}</span>
-      <span className={styles.viewport} style={{ width }} aria-hidden="true">
+      <span className="relative inline-block align-baseline [perspective:700px] motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ width }} aria-hidden="true">
         {frame.previous !== null && (
-          <span key={`out-${frame.previous}`} className={styles.outgoing}>
+          <span key={`out-${frame.previous}`} className="absolute top-0 left-0 inline-block w-max whitespace-nowrap [transform-origin:50%_55%] backface-hidden motion-safe:animate-[word-out_500ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:hidden">
             {words[frame.previous]}
           </span>
         )}
         <span
           key={`in-${frame.current}`}
           ref={wordRef}
-          className={styles.incoming}
+          className="inline-block w-max whitespace-nowrap [transform-origin:50%_55%] backface-hidden motion-safe:data-[animate=true]:animate-[word-in_500ms_cubic-bezier(0.22,1,0.36,1)_both]"
           data-animate={frame.previous !== null}
         >
           {words[frame.current]}

@@ -8,7 +8,6 @@ import {
   useState,
 } from "react";
 import { InlineSnippet } from "@zonos/ui/components/code-snippet";
-import styles from "./hero-command-tabs.module.css";
 import { PromptCopier } from "./prompt-copier";
 
 const quickstartPrompt =
@@ -69,9 +68,9 @@ export function HeroCommandTabs() {
   }
 
   return (
-    <div className={styles.root}>
+    <div className="w-[min(304px,100%)] min-w-0">
       <div
-        className={styles.audiences}
+        className="mb-4 flex items-center justify-center [@media(max-width:640px)]:justify-start"
         role="tablist"
         aria-label="Get started as"
       >
@@ -80,6 +79,7 @@ export function HeroCommandTabs() {
             key={audience.id}
             id={`${id}-${audience.id}`}
             type="button"
+            className="cursor-pointer border-0 bg-transparent px-[18px] py-0.5 font-[family-name:var(--font-body)] text-[14px] leading-normal font-medium text-(--command-muted) not-first:[border-left:1.5px_solid_#38383d] hover:text-(--command-foreground) focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary aria-selected:text-(--command-foreground) motion-safe:transition-colors motion-safe:duration-160 [@media(max-width:640px)]:first:pl-0"
             role="tab"
             aria-selected={value === audience.id}
             aria-controls={`${id}-panel`}
@@ -97,21 +97,21 @@ export function HeroCommandTabs() {
       <div
         id={`${id}-panel`}
         ref={panelRef}
-        className={styles.snippetPanel}
+        className="mx-auto w-full max-w-full data-[audience=humans]:w-max motion-safe:[&>*]:animate-[snippet-content-in_260ms_ease_both] [@media(max-width:640px)]:mx-0"
         data-audience={value}
         role="tabpanel"
         aria-labelledby={`${id}-${value}`}
       >
         {value === "agents" ? (
           <PromptCopier
-            className={styles.agentSnippet}
+            className="[&>button]:w-full"
             prompt={quickstartPrompt}
             variant="inset"
           />
         ) : (
           <InlineSnippet
             command={`bunx ${active.command}`}
-            className={styles.humanSnippet}
+            className="h-[52px] min-h-[52px] w-full gap-2.5 rounded-full border border-solid border-[#ffffff20] bg-[linear-gradient(180deg,#272729e8,#1c1c1fe8)] py-1.5 pr-1.5 pl-4 shadow-[0_8px_16px_#00000030,0_2px_4px_-1px_#00000066,inset_0_1px_#ffffff12,inset_0_-1px_#ffffff04] [&_code]:font-semibold [&_code]:text-[#d4d4d8] [&_button]:size-9 [&_button]:rounded-full [&_button]:border [&_button]:border-solid [&_button]:border-[#ffffff0a] [&_button]:bg-[linear-gradient(#3b3b40,#303035)] [&_button]:text-[#f4f4f5] [&_button]:shadow-[inset_0_1px_#ffffff0a,0_1px_2px_#00000040] [&_button_svg]:size-4 [&_button_svg]:stroke-2"
           />
         )}
       </div>

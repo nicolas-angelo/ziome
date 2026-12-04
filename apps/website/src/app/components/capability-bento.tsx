@@ -19,8 +19,9 @@ import {
 import { type CSSProperties, useEffect, useId, useState } from "react";
 import { ZonosIcon } from "@/components/icons/zonos";
 import { BentoCard, BentoGrid } from "@/components/ui/bento";
-import styles from "./capability-bento.module.css";
 import { useVisibleAnimation } from "./use-visible-animation";
+
+const capabilityCopyClass = "capability-copy relative z-[1] px-[var(--card-padding)] pb-[var(--card-padding)] first:pt-[var(--card-padding)] first:pb-0";
 
 const goalEvents = [
   {
@@ -95,37 +96,37 @@ function GoalVisual() {
   return (
     <div
       ref={ref}
-      className={styles.goalVisual}
+      className="w-full isolate"
       role="img"
       aria-label="Sentry reports a 500 error when accepting a team invite. Zonos matches the issue to its onboarding objective, finds an unhandled expired invite in the stack trace, and opens a GitHub issue. An unrelated successful build needs no action."
     >
-      <div className={styles.goalLens} aria-hidden="true">
-        <span className={styles.goalBullseye} />
+      <div className="capability-goal-lens" aria-hidden="true">
+        <span className="capability-goal-bullseye" />
       </div>
-      <div className={styles.goalLog} key={key} aria-hidden="true">
-        <div className={styles.goalIncoming}>
-          <span className={styles.goalSource}>
+      <div className="ml-[clamp(0px,4%,23px)] w-[min(83%,328px)]" key={key} aria-hidden="true">
+        <div className="capability-goal-incoming flex min-h-16 items-center gap-[10px] rounded-[13px] px-3 py-[10px]">
+          <span className="capability-goal-source grid flex-none place-items-center">
             <Icon />
           </span>
-          <div className={styles.goalEventDetail}>
-            <div className={styles.goalEventKey}>
+          <div className="capability-goal-event-detail min-w-0 flex-1">
+            <div className="capability-goal-event-key flex flex-wrap items-baseline gap-x-2 gap-y-[2px]">
               <strong>{app}</strong>
               <code>{key}</code>
             </div>
             <p>{detail}</p>
           </div>
           {revealed === 0 && (
-            <span className={styles.goalProcessing}>
+            <span className="capability-goal-processing flex flex-none items-center gap-[3px]">
               <i />
               <i />
               <i />
             </span>
           )}
         </div>
-        <ol className={styles.goalTimeline} data-no-match={event !== 0}>
+        <ol className="capability-goal-timeline" data-no-match={event !== 0}>
           {steps.map(({ Icon: StepIcon, title, detail: stepDetail }, index) => (
             <li key={title} data-visible={index < revealed}>
-              <span className={styles.goalStepIcon}>
+              <span className="capability-goal-step-icon grid flex-none place-items-center">
                 <StepIcon />
               </span>
               <div>
@@ -146,23 +147,23 @@ function MemoryVisual() {
     <div
       ref={ref}
       data-running={running}
-      className={styles.memoryVisual}
+      className="capability-memory-visual"
       role="img"
       aria-label="A saved fix lifts out of a project memory card file. The note says to reuse the same idempotency key when retrying checkout."
     >
-      <div className={styles.memoryFile} aria-hidden="true">
-        <div className={styles.memoryDivider} data-kind="decisions">
+      <div className="capability-memory-file" aria-hidden="true">
+        <div className="capability-memory-divider" data-kind="decisions">
           <span>Decisions</span>
         </div>
-        <div className={styles.memoryDivider} data-kind="past-work">
+        <div className="capability-memory-divider" data-kind="past-work">
           <span>Past work</span>
         </div>
-        <div className={styles.memoryNote}>
+        <div className="capability-memory-note">
           <small>Saved fix</small>
           <strong>Checkout retries</strong>
           <span>Reuse the same idempotency key.</span>
         </div>
-        <div className={styles.memoryFileFront} />
+        <div className="capability-memory-file-front" />
       </div>
     </div>
   );
@@ -183,7 +184,7 @@ function ConnectionsVisual() {
   const pulseGradient = useId();
   return (
     <div
-      className={styles.signalScene}
+      className="capability-signal-scene"
       ref={ref}
       data-running={running}
       style={
@@ -195,9 +196,9 @@ function ConnectionsVisual() {
       role="img"
       aria-label="Connected tools take turns sending live signals to the Zonos agent."
     >
-      <div className={styles.vortex} aria-hidden="true" />
+      <div className="capability-vortex" aria-hidden="true" />
       <svg
-        className={styles.inboundSignals}
+        className="capability-inbound-signals"
         viewBox="0 0 100 65"
         fill="none"
         aria-hidden="true"
@@ -223,7 +224,7 @@ function ConnectionsVisual() {
               transform={`translate(${(x + launch * dx).toFixed(2)} ${(startY + launch * dy).toFixed(2)}) rotate(${((angle * 180) / Math.PI).toFixed(2)})`}
             >
               <g
-                className={styles.signalWave}
+                className="capability-signal-wave"
                 style={
                   {
                     "--signal-distance": `${distance.toFixed(2)}px`,
@@ -243,7 +244,7 @@ function ConnectionsVisual() {
       {orbitApps.map(({ name, Icon, x, y, size, angle }, index) => (
         <span
           key={name}
-          className={styles.signalTile}
+          className="capability-signal-tile"
           data-tool={name}
           style={
             {
@@ -263,7 +264,7 @@ function ConnectionsVisual() {
           <Icon />
         </span>
       ))}
-      <span className={styles.signalReceiver} aria-hidden="true">
+      <span className="capability-signal-receiver" aria-hidden="true">
         <ZonosIcon />
       </span>
     </div>
@@ -276,22 +277,22 @@ function InboxVisual() {
     <div
       ref={ref}
       data-running={running}
-      className={styles.inboxScene}
+      className="capability-inbox-scene"
       role="img"
       aria-label="An account setup email with the subject Your API key is ready arrives at the agent’s own inbox, agent-01@agentmail.to."
     >
       <div
-        className={`${styles.inboxEnvelope} ${styles.inboxEnvelopeBack}`}
+        className="capability-inbox-envelope capability-inbox-envelope-back"
         aria-hidden="true"
       />
       <div
-        className={`${styles.inboxEnvelope} ${styles.inboxEnvelopeFront}`}
+        className="capability-inbox-envelope capability-inbox-envelope-front"
         aria-hidden="true"
       >
-        <span className={styles.inboxFlap} />
-        <div className={styles.inboxLetterSlot}>
-          <div className={styles.inboxMessage}>
-            <div className={styles.inboxHeaders}>
+        <span className="capability-inbox-flap" />
+        <div className="capability-inbox-letter-slot">
+          <div className="capability-inbox-message">
+            <div className="capability-inbox-headers">
               <span><b>From</b> Account setup</span>
               <span><b>To</b> agent-01@agentmail.to</span>
             </div>
@@ -299,7 +300,7 @@ function InboxVisual() {
             <p>You can now connect your account.</p>
           </div>
         </div>
-        <span className={styles.inboxSeal}>
+        <span className="capability-inbox-seal">
           <ZonosIcon />
         </span>
       </div>
@@ -310,21 +311,21 @@ function InboxVisual() {
 function PaymentsVisual() {
   const { ref, running } = useVisibleAnimation();
   return (
-    <div ref={ref} className={styles.paymentScene} data-running={running} role="img"
+    <div ref={ref} className="capability-payment-scene" data-running={running} role="img"
       aria-label="The agent wallet includes a virtual card, auto-pay, a $25 spending limit, Browserbase and AgentMail as allowed tools, and two example purchases: $0.06 for a 30-minute Browserbase session and $2.00 to create an AgentMail inbox.">
-      <div className={styles.agentPayCard} aria-hidden="true">
-        <i className={styles.payChip} />
+      <div className="capability-agent-pay-card" aria-hidden="true">
+        <i className="capability-pay-chip" />
         <small><i />Auto-pay</small>
       </div>
-      <div className={styles.spendingCap} aria-hidden="true">
+      <div className="capability-spending-cap" aria-hidden="true">
         <IconAdjustmentsHorizontal /><b>$25</b> cap
       </div>
-      <div className={styles.payAllowlist} aria-hidden="true">
+      <div className="capability-pay-allowlist" aria-hidden="true">
         <img src="/brands/browserbase.svg" alt="" />
         <img src="/brands/agentmail.png" alt="" />
         <IconCheck />
       </div>
-      <div className={styles.payActivity} aria-hidden="true">
+      <div className="capability-pay-activity" aria-hidden="true">
         <ul>
           <li>
             <span>Browserbase<small>30-minute session</small></span>
@@ -342,24 +343,24 @@ function PaymentsVisual() {
 
 export function CapabilityBento() {
   return (
-    <BentoGrid className={styles.grid}>
-      <BentoCard className={`${styles.card} ${styles.inbox}`}>
-        <div className={styles.copy}>
+    <BentoGrid className="capability-grid mt-[54px] grid-cols-12 gap-[18px]">
+      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-inbox col-span-7">
+        <div className={capabilityCopyClass}>
           <h3>Portable Identity</h3>
           <p>
             One work email for your agent to create accounts across services,
             receive confirmations, and carry conversations from one task to the next.
           </p>
         </div>
-        <div className={styles.inboxArtwork}>
+        <div className="grid flex-1 place-items-center px-[14px] pt-3 pb-4">
           <InboxVisual />
         </div>
       </BentoCard>
-      <BentoCard className={`${styles.card} ${styles.context}`}>
-        <div className={styles.cardArtwork}>
+      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-context col-span-5">
+        <div className="capability-card-artwork grid min-w-0 flex-1 items-center">
           <MemoryVisual />
         </div>
-        <div className={styles.copy}>
+        <div className={capabilityCopyClass}>
           <h3>Collective Thinking</h3>
           <p>
             What one agent learns can shape another’s next move. Agents can draw
@@ -367,11 +368,11 @@ export function CapabilityBento() {
           </p>
         </div>
       </BentoCard>
-      <BentoCard className={`${styles.card} ${styles.resources}`}>
-        <div className={styles.cardArtwork}>
+      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-resources col-span-4">
+        <div className="capability-card-artwork grid min-w-0 flex-1 items-center">
           <ConnectionsVisual />
         </div>
-        <div className={styles.copy}>
+        <div className={capabilityCopyClass}>
           <h3>Situational Awareness</h3>
           <p>
             Signals let you deliver live notifications from peer agents, custom
@@ -379,20 +380,20 @@ export function CapabilityBento() {
           </p>
         </div>
       </BentoCard>
-      <BentoCard className={`${styles.card} ${styles.environments}`}>
-        <div className={styles.copy}>
+      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-environments col-span-4">
+        <div className={capabilityCopyClass}>
           <h3>Spending Authority</h3>
           <p>
             Use a built-in wallet or connect your own from a supported provider.
             Choose which services your agent can pay for and set its spending limits.
           </p>
         </div>
-        <div className={styles.cardArtwork}>
+        <div className="capability-card-artwork grid min-w-0 flex-1 items-center">
           <PaymentsVisual />
         </div>
       </BentoCard>
-      <BentoCard className={`${styles.card} ${styles.objectives}`}>
-        <div className={styles.copy}>
+      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-objectives col-span-4">
+        <div className={capabilityCopyClass}>
           <h3>Guiding Priorities</h3>
           <p>
             Set goals that last beyond one task. Objectives shape how your
@@ -400,7 +401,7 @@ export function CapabilityBento() {
             between assignments.
           </p>
         </div>
-        <div className={styles.cardArtwork}>
+        <div className="capability-card-artwork grid min-w-0 flex-1 items-center">
           <GoalVisual />
         </div>
       </BentoCard>

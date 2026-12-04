@@ -1,7 +1,6 @@
 "use client";
 
 import { ZonosIcon } from "@/components/icons/zonos";
-import styles from "./capability-bento.module.css";
 import { proactivityModes } from "./proactivity-modes";
 import { useVisibleAnimation } from "./use-visible-animation";
 
@@ -17,21 +16,21 @@ export function BentoDial() {
     <div
       ref={ref}
       data-running={running}
-      className={styles.proactivityVisual}
+      className="capability-proactivity-visual grid min-w-0 place-items-center"
       role="img"
       aria-label={proactivityModes
         .map((mode) => `${mode.label}: ${mode.description}`)
         .join(" ")}
     >
-      <div className={styles.dialInstrument} aria-hidden="true">
-        <div className={styles.dialLabels}>
+      <div className="relative h-[225px] w-[min(100%,280px)]" aria-hidden="true">
+        <div className="capability-dial-labels">
           {proactivityModes.map((mode) => (
             <span key={mode.label}>{mode.label}</span>
           ))}
         </div>
-        <div className={styles.dialAssembly}>
+        <div className="capability-dial-assembly">
           <svg
-            className={styles.dialScale}
+            className="capability-dial-scale"
             viewBox="0 0 220 220"
             fill="none"
             aria-hidden="true"
@@ -46,7 +45,7 @@ export function BentoDial() {
             {[-60, 0, 60].map((angle) => (
               <circle
                 key={angle}
-                className={styles.dialStop}
+                className="capability-dial-stop"
                 cx="110"
                 cy="26"
                 r="2.8"
@@ -54,10 +53,10 @@ export function BentoDial() {
               />
             ))}
           </svg>
-          <div className={styles.dialTrack} />
-          <div className={styles.dialKnob}>
-            <div className={styles.dialFace}>
-              <span className={styles.dialIndicator} />
+          <div className="capability-dial-track" />
+          <div className="capability-dial-knob">
+            <div className="capability-dial-face">
+              <span className="capability-dial-indicator" />
               <ZonosIcon />
             </div>
           </div>

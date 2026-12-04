@@ -1,5 +1,6 @@
 "use client";
 
+import "./illustrations.css";
 import { GitHubDark, Linear, Slack } from "@ridemountainpig/svgl-react";
 import {
   IconChartBar,
@@ -11,7 +12,6 @@ import {
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ZonosIcon } from "@/components/icons/zonos";
-import styles from "./agent-activity-hero.module.css";
 
 const yamlSource = `agents:
   customer-champion:
@@ -228,9 +228,9 @@ export function AgentActivityHero({
       });
   }, [revealCount, feedPhase, reducedMotion, detailed]);
   return (
-    <div className={detailed ? styles.detailWrap : styles.scrollTrack}>
+    <div className={detailed ? "w-full" : "activity-hero-scroll-track"}>
       <div
-        className={`${styles.visual} ${detailed ? styles.light : styles.compact}`}
+        className={`activity-hero-visual isolate ${detailed ? "activity-hero-light" : "activity-hero-compact"}`}
         ref={sceneRef}
         data-animated={!detailed && elapsed !== null}
         data-scroll-driven={!detailed}
@@ -239,14 +239,14 @@ export function AgentActivityHero({
         aria-label="An Enterprise SSO request leads Zonos to connect related requests, account notes, a Slack discussion, and sign-in policies. It finds a rollout blocker and an existing backlog issue, then opens a draft PR and prepares a support reply."
       >
         {!detailed && (
-          <div className={styles.configPanel}>
-            <div className={styles.fileHeader}>
-              <span className={styles.fileTab}>
-                <ZonosIcon className={styles.fileTabLogo} />
+          <div className="activity-hero-config-panel">
+            <div className="activity-hero-file-header [font:400_11px_/_1.5_var(--font-code)]">
+              <span className="activity-hero-file-tab inline-flex items-center gap-[7px] [padding:12px_4px_11px]">
+                <ZonosIcon className="activity-hero-file-tab-logo" />
                 zonos.yml
               </span>
             </div>
-            <pre className={styles.yaml}>
+            <pre className="activity-hero-yaml [margin:0]">
               <code>
                 {yamlLines.map(({ text: line, id }) => {
                   const content = line.trimStart();
@@ -255,7 +255,7 @@ export function AgentActivityHero({
                   return (
                     <span
                       key={id}
-                      className={styles.editorLine}
+                      className="activity-hero-editor-line grid"
                       data-highlight={
                         content === "initiative: high" ||
                         (content === "objectives:" && id === "yaml-line-9") ||
@@ -263,20 +263,20 @@ export function AgentActivityHero({
                       }
                     >
                       <span
-                        className={styles.lineText}
+                        className="activity-hero-line-text whitespace-pre-wrap"
                         style={{ paddingLeft: `${indent}ch` }}
                       >
                         {colon >= 0 ? (
                           <>
-                            <span className={styles.yamlKey}>
+                            <span className="activity-hero-yaml-key">
                               {content.slice(0, colon + 1)}
                             </span>
-                            <span className={styles.commandString}>
+                            <span className="activity-hero-command-string">
                               {content.slice(colon + 1)}
                             </span>
                           </>
                         ) : (
-                          <span className={styles.commandString}>
+                          <span className="activity-hero-command-string">
                             {content}
                           </span>
                         )}
@@ -286,7 +286,7 @@ export function AgentActivityHero({
                 })}
               </code>
             </pre>
-            <div className={styles.editorFooter}>
+            <div className="activity-hero-editor-footer justify-between [padding:7px_14px] [font:400_9px_/_1.4_var(--font-body)]">
               <span>
                 <IconCheck size={11} aria-hidden="true" /> Configuration valid
               </span>
@@ -294,12 +294,12 @@ export function AgentActivityHero({
             </div>
           </div>
         )}
-        <div className={styles.activity}>
-          <div className={styles.activityHeader}>
+        <div className="activity-hero-activity z-2">
+          <div className="activity-hero-activity-header flex justify-between items-center">
             <span>Activity Feed</span>
           </div>
           <div
-            className={styles.feedViewport}
+            className="activity-hero-feed-viewport"
             ref={feedRef}
             onWheel={(event) => {
               if (event.deltaY < 0) followFeed.current = false;
@@ -316,14 +316,16 @@ export function AgentActivityHero({
                 followFeed.current = true;
             }}
           >
-            <div className={styles.timeline}>
+            <div className="activity-hero-timeline">
               {detailed && time < 3800 ? (
-                <div className={styles.emptyFeed}>No activity yet</div>
+                <div className="activity-hero-empty-feed [padding:34px_0] [font:400_13px_/_1.5_var(--font-body)] text-center">
+                  No activity yet
+                </div>
               ) : (
                 <>
-                  <div className={styles.signalEntry}>
-                    <div className={styles.event}>
-                      <div className={styles.eventIcon}>
+                  <div className="activity-hero-signal-entry relative">
+                    <div className="activity-hero-event">
+                      <div className="activity-hero-event-icon grid shrink-0">
                         <Image
                           src="/brands/plain.png"
                           alt=""
@@ -331,8 +333,8 @@ export function AgentActivityHero({
                           height={22}
                         />
                       </div>
-                      <div className={styles.eventContent}>
-                        <div className={styles.signalHeading}>
+                      <div className="activity-hero-event-content min-w-[0]">
+                        <div className="activity-hero-signal-heading flex items-baseline flex-wrap">
                           <strong>Plain</strong>
                           <span aria-hidden="true">·</span>
                           <span>
@@ -342,20 +344,20 @@ export function AgentActivityHero({
                         {detailed ? (
                           <h3>“Can we require SSO for everyone?”</h3>
                         ) : (
-                          <div className={styles.supportTicket}>
+                          <div className="activity-hero-support-ticket [grid-column:2] flex items-center gap-[9px] min-w-[0] mt-[12px]">
                             <span
-                              className={styles.ticketAvatar}
+                              className="activity-hero-ticket-avatar inline-flex items-center justify-center"
                               aria-hidden="true"
                             >
                               M
                             </span>
-                            <div className={styles.ticketCopy}>
-                              <p className={styles.ticketQuestion}>
+                            <div className="activity-hero-ticket-copy min-w-[0] [flex:1]">
+                              <p className="activity-hero-ticket-question">
                                 Can we require SSO for everyone?
                               </p>
-                              <p className={styles.signalContact}>
+                              <p className="activity-hero-signal-contact">
                                 <span>Acme Co</span>
-                                <span className={styles.enterpriseBadge}>
+                                <span className="activity-hero-enterprise-badge [padding:2px_7px] [font:500_10px_/_1.5_var(--font-body)]">
                                   Enterprise
                                 </span>
                               </p>
@@ -363,9 +365,9 @@ export function AgentActivityHero({
                           </div>
                         )}
                         {detailed && (
-                          <p className={styles.signalContact}>
+                          <p className="activity-hero-signal-contact">
                             <span>Mark Johnson · Acme Co</span>
-                            <span className={styles.enterpriseBadge}>
+                            <span className="activity-hero-enterprise-badge [padding:2px_7px] [font:500_10px_/_1.5_var(--font-body)]">
                               Enterprise
                             </span>
                           </p>
@@ -376,11 +378,11 @@ export function AgentActivityHero({
                   {detailed && (
                     <>
                       {time >= 4300 && (
-                        <div className={styles.relevance}>
-                          <div className={styles.processing}>
+                        <div className="activity-hero-relevance [padding:16px_0_0]">
+                          <div className="activity-hero-processing flex items-center gap-[9px] [font:500_14px_/_1.5_var(--font-body)]">
                             {time < 5800 ? (
                               <span
-                                className={styles.loadingSquares}
+                                className="activity-hero-loading-squares inline-flex"
                                 aria-hidden="true"
                               >
                                 <i />
@@ -388,22 +390,22 @@ export function AgentActivityHero({
                                 <i />
                               </span>
                             ) : (
-                              <IconCheck className={styles.processingCheck} />
+                              <IconCheck className="activity-hero-processing-check" />
                             )}
                             Assessing the request
                           </div>
                           {time >= 5800 && (
-                            <p className={styles.signalReasoning}>
+                            <p className="activity-hero-signal-reasoning [margin:8px_0_16px] pl-[24px] [font:400_13px_/_1.6_var(--font-body)]">
                               An Enterprise customer wants to require SSO across
                               their organization. This may be blocking a wider
                               rollout.
                             </p>
                           )}
                           {time >= 10900 && (
-                            <div className={styles.objectiveMatch}>
-                              <span className={styles.statusDot} />
+                            <div className="activity-hero-objective-match flex items-center flex-wrap">
+                              <span className="activity-hero-status-dot w-[5px] h-[5px] shrink-0" />
                               Objective matched
-                              <span className={styles.objectiveBadge}>
+                              <span className="activity-hero-objective-badge leading-[1.5]">
                                 Enterprise enablement
                               </span>
                             </div>
@@ -412,16 +414,19 @@ export function AgentActivityHero({
                       )}
                       {time >= 10900 && (
                         <div
-                          className={styles.feedDivider}
+                          className="activity-hero-feed-divider w-[72%] h-[1px] [margin:18px_auto_2px]"
                           aria-hidden="true"
                         />
                       )}
                       {entries.map((entry) => (
-                        <div className={styles.feedEntry} key={entry.at}>
-                          <div className={styles.entryMarker}>
+                        <div
+                          className="activity-hero-feed-entry [padding:18px_0_4px_32px]"
+                          key={entry.at}
+                        >
+                          <div className="activity-hero-entry-marker absolute top-[20px] left-0 z-1 grid place-items-center">
                             {time < entry.at + 1500 ? (
                               <span
-                                className={styles.loadingSquares}
+                                className="activity-hero-loading-squares inline-flex"
                                 aria-hidden="true"
                               >
                                 <i />
@@ -429,50 +434,46 @@ export function AgentActivityHero({
                                 <i />
                               </span>
                             ) : (
-                              <IconCheck className={styles.processingCheck} />
+                              <IconCheck className="activity-hero-processing-check" />
                             )}
                           </div>
-                          <div className={styles.entryBody}>
-                            <div className={styles.processing}>
+                          <div className="min-w-[0]">
+                            <div className="activity-hero-processing flex items-center gap-[9px] [font:500_14px_/_1.5_var(--font-body)]">
                               {entry.label}
                             </div>
-                            <p className={styles.reasoningDetail}>
+                            <p className="activity-hero-reasoning-detail [font:400_13px_/_1.55_var(--font-body)]">
                               {entry.detail}
                             </p>
                             {time >= entry.at + 1500 &&
                               (entry.label === "Opening a draft PR" ? (
-                                <div className={styles.result}>
-                                  <div className={styles.resultIcon}>
+                                <div className="activity-hero-result items-center [padding:12px] [grid-template-columns:34px_minmax(0,_1fr)_17px]">
+                                  <div className="activity-hero-result-icon grid shrink-0">
                                     <GitHubDark />
                                   </div>
                                   <div>
                                     <strong>Require organization SSO</strong>
                                     <p>
                                       Draft PR #145 <span>·</span>
-                                      <span className={styles.diffAdded}>
+                                      <span className="activity-hero-diff-added">
                                         +86
                                       </span>
-                                      <span className={styles.diffRemoved}>
+                                      <span className="activity-hero-diff-removed">
                                         −4
                                       </span>
                                     </p>
                                   </div>
-                                  <IconGitPullRequest
-                                    className={styles.prIcon}
-                                  />
-                                  <span
-                                    className={`${styles.draftCta} ${styles.resultCta}`}
-                                  >
+                                  <IconGitPullRequest className="activity-hero-pr-icon w-[17px] h-[17px] ml-auto" />
+                                  <span className="activity-hero-draft-cta inline-flex items-center gap-[14px] [padding:5px_9px] [font:500_12px_/_1.4_var(--font-body)] activity-hero-result-cta [grid-column:2_/_-1] mt-[3px]">
                                     View PR <span aria-hidden="true">↗</span>
                                   </span>
                                 </div>
                               ) : (
-                                <div className={styles.finding}>
-                                  <span className={styles.findingGlyph}>
+                                <div className="activity-hero-finding flex items-start gap-[10px] [padding:10px_12px]">
+                                  <span className="activity-hero-finding-glyph grid place-items-center shrink-0">
                                     <entry.Icon />
                                   </span>
                                   <div>
-                                    <span className={styles.findingSource}>
+                                    <span className="activity-hero-finding-source [font:500_11px_/_1.4_var(--font-body)]">
                                       {entry.source}
                                     </span>
                                     <p>{entry.finding}</p>
@@ -481,8 +482,8 @@ export function AgentActivityHero({
                               ))}
                             {entry.label === "Requesting review" &&
                               time >= entry.at + 2800 && (
-                                <div className={styles.draftPanel}>
-                                  <div className={styles.draftHeader}>
+                                <div className="activity-hero-draft-panel mt-[12px] overflow-hidden">
+                                  <div className="activity-hero-draft-header flex items-center gap-[8px] [padding:11px_13px] [font:500_12px_/_1.5_var(--font-body)]">
                                     <Image
                                       src="/brands/plain.png"
                                       alt=""
@@ -491,15 +492,15 @@ export function AgentActivityHero({
                                     />
                                     <span>
                                       Plain{" "}
-                                      <span className={styles.draftBadge}>
+                                      <span className="activity-hero-draft-badge">
                                         Draft
                                       </span>
                                     </span>
-                                    <span className={styles.draftRecipient}>
+                                    <span className="activity-hero-draft-recipient ml-auto text-[11px] font-normal">
                                       Acme
                                     </span>
                                   </div>
-                                  <div className={styles.draftBody}>
+                                  <div className="activity-hero-draft-body [padding:13px]">
                                     <strong>Re: Requiring SSO</strong>
                                     <p>
                                       Thanks for raising this. We’re reviewing
@@ -507,7 +508,7 @@ export function AgentActivityHero({
                                       organization. Should any administrators
                                       retain a recovery sign-in?
                                     </p>
-                                    <span className={styles.draftCta}>
+                                    <span className="activity-hero-draft-cta inline-flex items-center gap-[14px] [padding:5px_9px] [font:500_12px_/_1.4_var(--font-body)]">
                                       View Draft{" "}
                                       <span aria-hidden="true">↗</span>
                                     </span>
@@ -520,25 +521,25 @@ export function AgentActivityHero({
                     </>
                   )}
                   {!detailed && (
-                    <div className={styles.heroResponse}>
-                      <span className={styles.responseAvatar}>
+                    <div className="activity-hero-hero-response">
+                      <span className="activity-hero-response-avatar grid place-items-center">
                         <ZonosIcon />
                       </span>
-                      <div className={styles.responseContent}>
-                        <p className={styles.initialReasoning}>
+                      <div className="min-w-[0]">
+                        <p className="activity-hero-initial-reasoning [margin:0_0_12px] [font:400_12px_/_1.6_var(--font-body)]">
                           Acme wants to require SSO across their organization.
                           This could be an adoption blocker.
                         </p>
-                        <div className={styles.objectiveCheckpoint}>
+                        <div className="activity-hero-objective-checkpoint flex items-center flex-wrap gap-[4px]">
                           <IconCheck size={13} aria-hidden="true" />
                           <span>Objective matched ·</span>
                           <strong>Enterprise enablement</strong>
                         </div>
-                        <div className={styles.contextReference}>
-                          <span className={styles.contextLabel}>
+                        <div className="activity-hero-context-reference grid">
+                          <span className="activity-hero-context-label">
                             Context found
                           </span>
-                          <span className={styles.contextIssue}>
+                          <span className="activity-hero-context-issue flex items-center flex-wrap">
                             <Image
                               src="/brands/plain.png"
                               alt="Plain"
@@ -547,63 +548,65 @@ export function AgentActivityHero({
                             />
                             <span>9 related support requests</span>
                           </span>
-                          <span className={styles.contextIssue}>
+                          <span className="activity-hero-context-issue flex items-center flex-wrap">
                             <Linear />
                             <span>
-                              <span className={styles.issueIdentifier}>
+                              <span className="[font-family:var(--font-code)] text-[0.95em]">
                                 ENG-104
                               </span>{" "}
                               · SSO enforcement
                             </span>
-                            <span className={styles.backlogBadge}>Backlog</span>
+                            <span className="activity-hero-backlog-badge">
+                              Backlog
+                            </span>
                           </span>
                         </div>
-                        <div className={styles.responseMessage}>
-                          <p className={styles.responseConclusion}>
+                        <div className="activity-hero-response-message [align-items:start]">
+                          <p className="activity-hero-response-conclusion">
                             Required for Acme’s rollout. Draft implementation
                             ready.
                           </p>
                         </div>
-                        <div className={styles.responseActions}>
+                        <div className="activity-hero-response-actions">
                           {heroSteps.map((step) => (
                             <div
-                              className={styles.summaryEntry}
+                              className="activity-hero-summary-entry flex"
                               key={step.label}
                             >
-                              <span className={styles.findingGlyph}>
+                              <span className="activity-hero-finding-glyph grid place-items-center shrink-0">
                                 <step.Icon />
                               </span>
-                              <div className={styles.summaryBody}>
+                              <div className="activity-hero-summary-body min-w-[0] [flex:1]">
                                 <strong
                                   className={
                                     "badge" in step
-                                      ? styles.prTitleRow
+                                      ? "activity-hero-pr-title-row"
                                       : undefined
                                   }
                                 >
                                   <span
                                     className={
                                       "badge" in step
-                                        ? styles.prTitleText
+                                        ? "min-w-[0] max-w-[24ch] overflow-hidden text-ellipsis"
                                         : undefined
                                     }
                                   >
                                     {step.label}
                                   </span>
                                   {"channel" in step && (
-                                    <span className={styles.channelName}>
+                                    <span className="activity-hero-channel-name [font-family:var(--font-code)] [font-style:normal] font-normal">
                                       {" "}
                                       {step.channel}
                                     </span>
                                   )}
                                   {"number" in step && (
-                                    <span className={styles.prNumber}>
+                                    <span className="activity-hero-pr-number [font-family:var(--font-code)] font-normal">
                                       {" "}
                                       {step.number}
                                     </span>
                                   )}
                                   {"badge" in step && (
-                                    <span className={styles.draftBadge}>
+                                    <span className="activity-hero-draft-badge">
                                       {step.badge}
                                     </span>
                                   )}

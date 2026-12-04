@@ -7,7 +7,6 @@ import { AnimatedCopyButton } from "@zonos/ui/components/animated-copy-button";
 import { ShellCommand } from "@zonos/ui/components/shell-command";
 import { DarkSection } from "@/components/dark-section";
 import { socialImage } from "@/lib/social-image";
-import styles from "./page.module.css";
 
 const title = "Zonos CLI";
 const description =
@@ -66,7 +65,7 @@ const operations = [
 
 function QuickstartLink() {
   return (
-    <PageLink href="/docs/quickstart" className={styles.cta}>
+    <PageLink href="/docs/quickstart" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline hover:underline-offset-4">
       Read the quickstart <IconArrowUpRight size={16} aria-hidden />
     </PageLink>
   );
@@ -76,8 +75,8 @@ export default function CliPage() {
   return (
     <main id="top" className="home-page relative isolate overflow-x-clip">
       <PageArrival pathname="/cli" />
-      <section className={`home-hero ${styles.hero}`} aria-labelledby="cli-title">
-        <div className={styles.heroInner}>
+      <section className={`home-hero min-h-0 px-[5%] [@media(max-width:760px)]:px-[6%]`} aria-labelledby="cli-title">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-[clamp(32px,7vw,96px)] [@media(max-width:760px)]:grid-cols-1">
           <div>
             <Eyebrow className="text-primary">Early access</Eyebrow>
             <HomeHeroHeading id="cli-title" className="px-0">
@@ -87,18 +86,18 @@ export default function CliPage() {
             <QuickstartLink />
           </div>
 
-          <figure className={styles.terminal}>
-            <figcaption className={styles.terminalBar}>
-              <span>
+          <figure className="m-0 min-w-0 overflow-hidden rounded-[20px] [border:var(--satin-card-border)] [background:var(--satin-card-sheen),var(--satin-card-base)] [box-shadow:var(--satin-card-shadow)]">
+            <figcaption className="flex items-center justify-between gap-[9px] border-0 border-b border-solid border-border py-[7px] pr-[9px] pl-[18px] text-[13px] text-muted-foreground">
+              <span className="flex items-center gap-[9px]">
                 <IconTerminal2 size={17} aria-hidden />
                 New project
               </span>
               <AnimatedCopyButton text={commands.join("\n")} />
             </figcaption>
-            <ol className={styles.commandList}>
+            <ol className="m-0 grid list-none gap-3 overflow-x-auto px-[18px] pt-[22px] pb-[26px]">
               {commands.map((command) => (
-                <li key={command}>
-                  <span aria-hidden>$</span>
+                <li className="flex gap-3 whitespace-nowrap text-[length:clamp(12px,1.5vw,15px)] text-(--syntax-text)" key={command}>
+                  <span className="font-[family-name:var(--font-code)] text-primary select-none" aria-hidden>$</span>
                   <ShellCommand command={command} />
                 </li>
               ))}
@@ -108,35 +107,35 @@ export default function CliPage() {
       </section>
 
       <section
-        className={styles.workflow}
+        className="comparison-surface relative px-[5%] py-[clamp(78px,10vw,128px)] [@media(max-width:760px)]:px-[6%]"
         data-home-divider=""
         data-nav-theme="light"
         aria-labelledby="cli-workflow-title"
       >
-        <div className={styles.sectionInner}>
+        <div className="mx-auto max-w-[1180px]">
           <SectionHeading
             id="cli-workflow-title"
             title="From local project to deployed agent"
           />
-          <ol className={styles.steps}>
+          <ol className="mx-0 mt-[clamp(28px,5vw,52px)] mb-0 grid list-none grid-cols-3 gap-[clamp(18px,4vw,52px)] p-0 [@media(max-width:760px)]:grid-cols-1">
             {workflow.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
+              <li className="border-0 border-t border-solid border-[color-mix(in_srgb,currentColor_19%,transparent)] pt-5" key={step.title}>
+                <h3 className="m-0 text-[length:clamp(18px,2vw,23px)] leading-[1.2] font-[550] tracking-[-0.025em]">{step.title}</h3>
+                <p className="mx-0 mt-2.5 mb-0 max-w-[43ch] text-[15px] leading-[1.65] text-muted-foreground">{step.description}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <DarkSection className={styles.operations} data-home-divider="" aria-labelledby="cli-operations-title">
+      <DarkSection className="[--divider-surface:#252525]" data-home-divider="" aria-labelledby="cli-operations-title">
         <SectionHeading id="cli-operations-title" title="Manage agents from the terminal" />
-        <ul className={styles.operationList}>
+        <ul className="mx-0 mt-[clamp(28px,5vw,52px)] mb-0 list-none p-0">
           {operations.map((operation) => (
-            <li key={operation.command}>
+            <li className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-x-[26px] gap-y-3.5 border-0 border-t border-solid border-border py-[18px] [@media(max-width:760px)]:grid-cols-1 [&_code]:[overflow-wrap:anywhere] [&_code]:text-[length:clamp(12px,1.5vw,15px)] [&_code]:text-(--syntax-text)" key={operation.command}>
               <div>
-                <h3>{operation.title}</h3>
-                <p>{operation.description}</p>
+                <h3 className="m-0 text-[length:clamp(18px,2vw,23px)] leading-[1.2] font-[550] tracking-[-0.025em]">{operation.title}</h3>
+                <p className="mx-0 mt-2.5 mb-0 max-w-[43ch] text-[15px] leading-[1.65] text-muted-foreground">{operation.description}</p>
               </div>
               <ShellCommand command={operation.command} />
             </li>

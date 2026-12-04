@@ -6,7 +6,6 @@ import { RuntimeBlueprint } from "@/app/components/runtime-blueprint";
 import { Eyebrow, HomeHeroHeading, Lead } from "@/app/components/typography";
 import { DarkSection } from "@/components/dark-section";
 import { socialImage } from "@/lib/social-image";
-import styles from "@/app/components/proactive-runtime.module.css";
 
 const title = "Proactive Agents | Zonos";
 const description =
@@ -47,7 +46,7 @@ export default function ProactivePage() {
       </section>
       <ProactiveRuntime showEditorial={false} />
       <DarkSection
-        className={styles.blueprintSection}
+        className="[--divider-surface:#252525] [--dark-section-background:var(--home-graphite-wash-raised)]"
         aria-labelledby="initiative-title"
         data-home-divider=""
       >

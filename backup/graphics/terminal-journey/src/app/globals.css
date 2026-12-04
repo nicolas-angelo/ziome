@@ -5530,3 +5530,716 @@
     color: var(--nav-emblem);
   }
 }
+
+/* Nervous system terminal animation */
+.nervous-system-scene {
+  --ui-background: var(--hero-ui-background);
+  --ui-foreground: var(--hero-ui-foreground);
+  --ui-muted: var(--hero-ui-muted);
+  --ui-border: var(--hero-ui-border);
+  --ui-accent: var(--primary);
+  --type-title: 14px;
+  --type-body: 13px;
+  --type-meta: 11px;
+  --type-code: 12px;
+  width: min(760px, 100%);
+}
+.nervous-system-aura {
+  inset: 0 -20%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--primary) 9%, transparent),
+    transparent 68%
+  );
+  filter: blur(24px);
+}
+.nervous-system-mark > svg {
+  width: 21px;
+  height: 21px;
+}
+.nervous-system-mark:where([data-app="zonos"]) {
+  background: var(--hero-ui-avatar);
+  color: var(--ui-accent);
+  border: 1px solid var(--ui-border);
+}
+.nervous-system-mark:where([data-app="zonos"]) > svg {
+  width: 11px;
+  height: 23px;
+}
+.nervous-system-mark:where([data-app="github"], [data-app="linear"]) {
+  background: var(--hero-ui-inset);
+}
+.nervous-system-mark:where([data-app="github"], [data-app="linear"], [data-app="sentry"])
+  > svg {
+  filter: grayscale(1) brightness(0) invert(1);
+  width: 19px;
+  height: 19px;
+  opacity: 0.85;
+}
+.nervous-system-mark:where([data-app="bash"]) {
+  color: var(--ui-muted);
+}
+.nervous-system-signal,
+.nervous-system-terminal,
+.nervous-system-pr,
+.nervous-system-slack {
+  border: 1px solid var(--ui-border);
+  background: var(--ui-background);
+  color: var(--ui-foreground);
+  box-shadow:
+    0 18px 55px #0004,
+    0 2px 5px #0002;
+}
+.nervous-system-signal {
+  width: min(100%, 370px);
+}
+.nervous-system-signal-heading > .nervous-system-mark {
+  width: 22px;
+  height: 22px;
+}
+.nervous-system-signal-heading > .nervous-system-mark > svg {
+  width: 17px;
+  height: 17px;
+}
+.nervous-system-signal-heading strong {
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+.nervous-system-signal-heading > span:last-child {
+  margin-left: auto;
+  font-size: var(--type-meta);
+  color: var(--ui-muted);
+}
+.nervous-system-issue-dot {
+  background: var(--hero-ui-purple);
+}
+.nervous-system-signal h3 {
+  font-size: var(--type-title);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+.nervous-system-signal-message {
+  border-left: 2px solid var(--hero-ui-error);
+}
+.nervous-system-signal-meta {
+  gap: 5px 8px;
+}
+.nervous-system-signal-meta code {
+  font: inherit;
+}
+.nervous-system-integration {
+  --data-travel: 52px;
+  top: var(--integration-y, 74px);
+}
+.nervous-system-integration[data-side="right"] {
+  --data-travel: -52px;
+  top: var(--integration-y, 74px);
+  left: auto;
+  right: -19px;
+}
+.nervous-system-integration > .nervous-system-mark {
+  position: relative;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 1px solid color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
+  border-radius: 12px;
+  background: var(--ui-background);
+  box-shadow:
+    0 6px 18px #0005,
+    0 0 16px color-mix(in srgb, var(--ui-accent) 10%, transparent);
+}
+.nervous-system-integration > .nervous-system-mark > svg {
+  width: 23px;
+  height: 23px;
+}
+.nervous-system-integration-halo {
+  border: 1px solid var(--ui-accent);
+}
+.nervous-system-data-pulse {
+  background: var(--ui-accent);
+  box-shadow: 0 0 7px var(--ui-accent);
+}
+.nervous-system-terminal {
+  font-family: var(--font-code), monospace;
+}
+.nervous-system-terminal-bar {
+  border-bottom: 1px solid var(--ui-border);
+}
+.nervous-system-terminal-bar strong {
+  font-weight: 500;
+}
+.nervous-system-terminal-phase i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+}
+.nervous-system-terminal-output {
+  height: var(--focus-height, 150px);
+  background: var(--hero-ui-inset);
+  mask-image: linear-gradient(transparent, #000 10px, #000);
+}
+.nervous-system-entry-line > .nervous-system-terminal-prompt {
+  width: 17px;
+  text-align: center;
+}
+.nervous-system-entry-detail {
+  overflow-wrap: anywhere;
+}
+.nervous-system-entry-result {
+  overflow-wrap: anywhere;
+}
+.nervous-system-entry-status > span {
+  grid-area: 1 / 1;
+}
+.nervous-system-completed {
+  opacity: 0.55;
+}
+.nervous-system-pending::after {
+  content: "⠋";
+}
+.nervous-system-entry[data-current="false"] .nervous-system-entry-label {
+  color: var(--ui-muted);
+}
+.nervous-system-thinking-dots i {
+  font-style: normal;
+}
+.nervous-system-cursor {
+  background: var(--ui-accent);
+  opacity: 0.7;
+}
+.nervous-system-terminal-diff {
+  border: 1px solid var(--ui-border);
+}
+.nervous-system-terminal-diff code {
+  display: block;
+  padding: 3px 7px;
+  font: inherit;
+  font-size: var(--type-meta);
+  overflow-wrap: anywhere;
+}
+.nervous-system-removed {
+  background: var(--hero-ui-error-bg);
+}
+.nervous-system-added {
+  background: var(--hero-ui-success-bg);
+}
+.nervous-system-pr {
+  width: min(100%, 410px);
+}
+.nervous-system-draft {
+  border: 1px solid var(--ui-border);
+}
+.nervous-system-pr-title > svg {
+  width: 17px;
+  height: 17px;
+  color: var(--hero-ui-purple);
+  flex-shrink: 0;
+}
+.nervous-system-pr-title strong {
+  font-size: var(--type-title);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.2px;
+}
+.nervous-system-pr-meta > span:last-child {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  margin-left: auto;
+}
+.nervous-system-pr-meta svg {
+  width: 11px;
+  height: 11px;
+  color: var(--ui-accent);
+}
+.nervous-system-pr-foot {
+  border-top: 1px solid var(--ui-border);
+}
+.nervous-system-pr-foot > .nervous-system-mark {
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+}
+.nervous-system-pr-foot > .nervous-system-mark > svg {
+  height: 16px;
+  width: 8px;
+}
+.nervous-system-pr-foot > svg {
+  width: 13px;
+  height: 13px;
+  margin-left: auto;
+}
+.nervous-system-slack-bar {
+  border-bottom: 1px solid var(--ui-border);
+}
+.nervous-system-slack-bar > .nervous-system-mark {
+  width: 20px;
+  height: 20px;
+}
+.nervous-system-slack-bar > .nervous-system-mark > svg {
+  width: 18px;
+  height: 18px;
+}
+.nervous-system-slack-bar > strong {
+  font-size: var(--type-body);
+  font-weight: 500;
+}
+.nervous-system-slack-bar > span:last-child {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+  color: var(--ui-muted);
+}
+.nervous-system-slack-bar > span:last-child > svg {
+  width: 14px;
+  height: 14px;
+}
+.nervous-system-slack-message > div {
+  min-width: 0;
+  flex: 1;
+}
+.nervous-system-slack-sender strong {
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+.nervous-system-slack-sender > span {
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: var(--hero-ui-avatar);
+  color: var(--ui-muted);
+  font: 9px var(--font-code);
+}
+.nervous-system-slack-sender time {
+  font-size: var(--type-meta);
+  color: var(--ui-muted);
+}
+.nervous-system-slack-message p {
+  font-size: var(--type-body);
+  line-height: 1.6;
+  margin: 6px 0 13px;
+  color: var(--ui-foreground);
+}
+.nervous-system-pr[data-compact="true"] {
+  width: 100%;
+  padding: 11px;
+  border-radius: 9px;
+  box-shadow: none;
+  background: var(--hero-ui-inset);
+}
+.nervous-system-pr[data-compact="true"] .nervous-system-pr-heading > .nervous-system-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+}
+.nervous-system-pr[data-compact="true"] .nervous-system-pr-heading > .nervous-system-mark > svg {
+  width: 16px;
+  height: 16px;
+}
+.nervous-system-pr[data-compact="true"] .nervous-system-pr-title {
+  margin-top: 9px;
+}
+.nervous-system-pr[data-compact="true"] .nervous-system-pr-title strong {
+  font-size: var(--type-body);
+}
+.nervous-system-pr[data-compact="true"] .nervous-system-pr-title > svg {
+  width: 14px;
+  height: 14px;
+}
+.nervous-system-pr[data-compact="true"] .nervous-system-pr-meta {
+  margin-top: 7px;
+  margin-left: 0;
+}
+.nervous-system-review {
+  border: 1px solid var(--ui-border);
+  background: var(--hero-ui-avatar);
+  margin-top: 10px;
+}
+.nervous-system-review > svg {
+  width: 11px;
+  height: 11px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nervous-system-scene[data-motion="true"] .nervous-system-pending::after {
+    animation: nervous-system-terminal-spin 0.8s step-end infinite;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-integration {
+    animation: nervous-system-app-arrive 0.4s ease both;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-integration-halo {
+    animation: nervous-system-integration-pulse 1.6s ease-out infinite;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-data-pulse {
+    animation: nervous-system-data-in 1.2s 0.05s ease-in-out infinite;
+  }
+
+  .nervous-system-scene[data-motion="true"] .nervous-system-frame {
+    animation: nervous-system-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-entry[data-current="true"] {
+    animation: nervous-system-append 0.35s var(--entry-delay, 0ms) ease both;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-entry[data-current="true"] .nervous-system-entry-result {
+    animation: nervous-system-append 0.35s calc(1.2s + var(--entry-delay, 0ms)) ease both;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-pending {
+    animation: nervous-system-pending 1.2s var(--entry-delay, 0ms) step-end both;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-done {
+    animation: nervous-system-complete 1.2s var(--entry-delay, 0ms) step-end both;
+  }
+  .nervous-system-scene[data-motion="true"][data-stage="1"] .nervous-system-pending,
+  .nervous-system-scene[data-motion="true"][data-stage="4"] .nervous-system-pending,
+  .nervous-system-scene[data-motion="true"][data-stage="8"] .nervous-system-pending {
+    animation: none;
+    opacity: 1;
+  }
+  .nervous-system-scene[data-motion="true"][data-stage="1"] .nervous-system-done,
+  .nervous-system-scene[data-motion="true"][data-stage="4"] .nervous-system-done,
+  .nervous-system-scene[data-motion="true"][data-stage="8"] .nervous-system-done {
+    opacity: 0;
+    animation: none;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-thinking-dots i {
+    animation: nervous-system-dot 1.2s ease-in-out infinite;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-thinking-dots i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-thinking-dots i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-cursor {
+    animation: nervous-system-dot 1.5s ease-in-out infinite;
+  }
+  .nervous-system-scene[data-motion="true"][data-stage="13"] .nervous-system-pr {
+    animation: nervous-system-pop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes nervous-system-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes nervous-system-append {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes nervous-system-pending {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes nervous-system-complete {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes nervous-system-dot {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes nervous-system-pop {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (max-width: 640px) {
+  .nervous-system-scene {
+    --type-title: 13px;
+    --type-body: 12px;
+    --type-meta: 10px;
+    --type-code: 11px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    min-height: 360px;
+    padding: 20px 6%;
+  }
+  .nervous-system-terminal-bar {
+    padding: 11px 12px;
+  }
+  .nervous-system-terminal-output {
+    padding: 12px;
+    max-height: 170px;
+    min-height: 100px;
+  }
+  .nervous-system-terminal-phase {
+    gap: 5px;
+  }
+  .nervous-system-entry {
+    padding-bottom: 13px;
+  }
+  .nervous-system-entry-line {
+    gap: 6px;
+  }
+  .nervous-system-entry-detail,
+  .nervous-system-entry-result {
+    margin-left: 23px;
+    margin-right: 0;
+  }
+  .nervous-system-terminal-diff {
+    margin-left: 0;
+  }
+  .nervous-system-terminal-diff code {
+    font-size: var(--type-meta);
+  }
+  .nervous-system-signal {
+    padding: 12px;
+  }
+  .nervous-system-slack-message {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+  .nervous-system-slack-message > .nervous-system-mark {
+    width: 25px;
+    height: 25px;
+    border-radius: 6px;
+  }
+  .nervous-system-slack-message > .nervous-system-mark > svg {
+    width: 10px;
+    height: 21px;
+  }
+  .nervous-system-slack-bar {
+    padding: 10px 12px;
+  }
+  .nervous-system-pr {
+    padding: 15px;
+  }
+  .nervous-system-pr-meta {
+    gap: 6px;
+  }
+  .nervous-system-pr[data-compact="true"] .nervous-system-pr-title {
+    gap: 6px;
+  }
+}
+
+@keyframes nervous-system-app-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes nervous-system-integration-pulse {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+@keyframes nervous-system-data-in {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(var(--data-travel));
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateX(var(--data-travel));
+  }
+}
+@media (max-width: 640px) {
+  .nervous-system-integration {
+    --data-travel: 40px;
+    width: 36px;
+    height: 36px;
+    left: -16px;
+    top: var(--integration-y, 70px);
+  }
+  .nervous-system-integration[data-side="right"] {
+    --data-travel: -40px;
+    right: -16px;
+    left: auto;
+    top: var(--integration-y, 70px);
+  }
+  .nervous-system-integration > .nervous-system-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .nervous-system-integration > .nervous-system-mark > svg {
+    width: 20px;
+    height: 20px;
+  }
+  .nervous-system-integration-halo {
+    border-radius: 13px;
+  }
+  .nervous-system-data-pulse {
+    left: 16px;
+    top: 16px;
+  }
+}
+.nervous-system-workflow > .nervous-system-terminal-shell {
+  width: 100%;
+  z-index: 1;
+  transform: translateY(0);
+}
+.nervous-system-workflow[data-intro="true"] .nervous-system-terminal-output {
+  min-height: 132px;
+  max-height: 132px;
+}
+.nervous-system-workflow[data-intro="true"][data-listening="false"] > .nervous-system-terminal-shell {
+  transform: translateY(67px);
+}
+.nervous-system-trigger-slot {
+  visibility: hidden;
+  transform: translateY(-10px);
+}
+.nervous-system-trigger-slot[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nervous-system-signal-conduit > span {
+  display: block;
+  width: 4px;
+  height: 12px;
+  opacity: 0;
+  border-radius: 99px;
+  background: linear-gradient(to bottom, transparent, var(--ui-accent));
+  filter: drop-shadow(0 0 6px var(--ui-accent));
+}
+.nervous-system-workflow[data-received="true"] .nervous-system-terminal {
+  border-color: color-mix(in srgb, var(--ui-accent) 65%, var(--ui-border));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ui-accent) 12%, transparent),
+    0 0 28px color-mix(in srgb, var(--ui-accent) 10%, transparent),
+    0 18px 55px #0004;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nervous-system-scene[data-motion="true"] .nervous-system-workflow > .nervous-system-terminal-shell {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-trigger-slot {
+    transition:
+      opacity 0.55s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.55s;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-terminal {
+    transition:
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  .nervous-system-scene[data-motion="true"] .nervous-system-signal-conduit[data-pulsing="true"] > span {
+    animation: nervous-system-wake-signal 1.1s ease-in both;
+  }
+}
+@keyframes nervous-system-wake-signal {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(28px) scaleY(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(42px) scaleY(0.6);
+  }
+}
+@media (max-width: 640px) {
+  .nervous-system-workflow {
+    min-height: 360px;
+  }
+}
+
+@keyframes nervous-system-terminal-spin {
+  0%,
+  100% {
+    content: "⠋";
+  }
+  10% {
+    content: "⠙";
+  }
+  20% {
+    content: "⠹";
+  }
+  30% {
+    content: "⠸";
+  }
+  40% {
+    content: "⠼";
+  }
+  50% {
+    content: "⠴";
+  }
+  60% {
+    content: "⠦";
+  }
+  70% {
+    content: "⠧";
+  }
+  80% {
+    content: "⠇";
+  }
+  90% {
+    content: "⠏";
+  }
+}
+
+.nervous-system-terminal-output[data-diff="true"] {
+  max-height: 190px;
+}
+.nervous-system-tail-space {
+  height: var(--tail-space, 0px);
+}
+
+.nervous-system-terminal-shell[data-integration-side="left"] .nervous-system-terminal-output {
+  padding-left: 28px;
+}
+.nervous-system-terminal-shell[data-integration-side="right"] .nervous-system-terminal-output {
+  padding-right: 30px;
+}
+@media (max-width: 640px) {
+  .nervous-system-terminal-shell[data-integration-side="left"] .nervous-system-terminal-output {
+    padding-left: 24px;
+  }
+  .nervous-system-terminal-shell[data-integration-side="right"] .nervous-system-terminal-output {
+    padding-right: 28px;
+  }
+}

@@ -1,5 +1,4 @@
 import { CapabilityBento } from "./capability-bento";
-import styles from "./proactive-runtime.module.css";
 import { SectionHeading } from "./section-heading";
 import { Eyebrow, Heading, Lead } from "./typography";
 
@@ -12,20 +11,20 @@ export function ProactiveRuntime({
 
   return (
     <section
-      className={styles.section}
+      className="proactive-runtime-section relative [padding:0_5%_calc(var(--section-cut-depth)_+_88px)] text-[color:var(--foreground)] scheme-light"
       data-home-divider=""
       aria-labelledby={showEditorial ? "proactive-title" : "essentials-title"}
       id="proactive-runtime"
       data-nav-theme="light"
     >
-      <div className={styles.inner}>
+      <div className="mx-auto max-w-[1180px]">
         {showEditorial && (
-          <header className={styles.editorial}>
+          <header className="py-[clamp(96px,9vw,120px)] lg:grid lg:grid-cols-12 lg:gap-x-[18px] lg:[align-items:first_baseline] lg:[&>p]:[grid-column:1/span_5] lg:[&>h2]:[grid-column:1/span_5] lg:[&>h2]:row-start-2">
             <Eyebrow className="font-semibold">New Primitives</Eyebrow>
             <Heading as="h2" id="proactive-title">
               Rethinking agents from first principles
             </Heading>
-            <div className={styles.manifesto}>
+            <div className="max-w-[65ch] lg:[grid-column:7/-1] lg:row-start-2">
               <Lead className="lg:mt-0">
                 An agent can know what to do next and still depend on you to do
                 it. Closing that gap takes a harness you can shape around the
@@ -35,7 +34,7 @@ export function ProactiveRuntime({
           </header>
         )}
         <Essentials
-          className={styles.essentials}
+          className="pt-[clamp(36px,5vw,64px)] [border-top:1px_solid_var(--border)] data-standalone:pt-[clamp(72px,9vw,120px)] data-standalone:[border-top:0]"
           data-standalone={!showEditorial || undefined}
           aria-labelledby={showEditorial ? "essentials-title" : undefined}
         >

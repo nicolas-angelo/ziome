@@ -135,3 +135,62 @@
     transition: none;
   }
 }
+
+.copy-command-icon[data-icon="check"] {
+  --enter-turn: -45deg;
+  --exit-turn: 45deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Analytic spring response: mass 1, stiffness 300, damping 20. */
+  .copy-command-button {
+    --copy-spring: linear(
+      0,
+      0.11,
+      0.35,
+      0.6,
+      0.82,
+      0.98,
+      1.07,
+      1.11,
+      1.1,
+      1.08,
+      1.05,
+      1.02,
+      1,
+      0.99,
+      0.99,
+      0.99,
+      0.99,
+      0.99,
+      1,
+      1,
+      1
+    );
+  }
+  .copy-command-icon[data-animate="true"] {
+    animation: copy-command-icon-in 160ms var(--copy-spring) both;
+  }
+  .copy-command-icon[data-leaving="true"] {
+    animation: copy-command-icon-out 160ms var(--copy-spring) both;
+  }
+}
+@keyframes copy-command-icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(var(--enter-turn, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+@keyframes copy-command-icon-out {
+  from {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.5) rotate(var(--exit-turn, 0deg));
+  }
+}

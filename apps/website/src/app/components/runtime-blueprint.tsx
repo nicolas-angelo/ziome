@@ -1,10 +1,9 @@
-import styles from "./proactive-runtime.module.css";
 import { ProactivityPrinciples } from "./proactivity-principles";
 import { SectionHeading } from "./section-heading";
 
 export function RuntimeBlueprint() {
   return (
-    <div className={styles.proactivityCallout}>
+    <div className="grid grid-cols-1 justify-items-center gap-[clamp(28px,5vw,52px)]">
       <SectionHeading
         as="h2"
         align="center"
@@ -14,7 +13,7 @@ export function RuntimeBlueprint() {
         title="Agents with a nervous system"
         description="Zonos agents stay connected to what’s happening, use your goals to decide what matters, and pick up where they left off."
       />
-      <div className={styles.initiativeBody}>
+      <div className="w-[min(100%,1080px)]">
         <ProactivityPrinciples />
       </div>
     </div>

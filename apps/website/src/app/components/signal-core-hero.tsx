@@ -1,5 +1,6 @@
 "use client";
 
+import "./illustrations.css";
 import {
   IconBrandGithub,
   IconBrandSentry,
@@ -9,7 +10,6 @@ import {
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { LinearIcon } from "@/components/icons/linear";
 import { GeometricCore } from "./geometric-core";
-import styles from "./signal-core-hero.module.css";
 
 const initializationPauseMs = 1600;
 const deployTrimMs = 350;
@@ -317,7 +317,7 @@ export function SignalCoreHero() {
     <figure
       id="signal-terminal-hero"
       ref={root}
-      className={styles.visual}
+      className="signal-core-visual relative [width:min(650px,_100%)] isolate pointer-events-none text-left"
       style={{ "--signal-speed": `${signalTravelMs}ms` } as CSSProperties}
       data-ready={frame.ready}
       data-motion={frame.motion}
@@ -327,14 +327,14 @@ export function SignalCoreHero() {
     >
       <div
         key={frame.cycle}
-        className={styles.canvas}
+        className="signal-core-canvas relative h-[370px]"
         data-settled={frame.settled}
         data-delivery={frame.delivery}
         aria-hidden="true"
       >
-        <div className={styles.ambient} />
+        <div className="signal-core-ambient absolute [inset:20px_-15%_10px] -z-1" />
         <svg
-          className={styles.connections}
+          className="absolute z-3 inset-0 w-full h-[410px] overflow-visible"
           ref={connections}
           viewBox="0 0 600 410"
           preserveAspectRatio="none"
@@ -350,13 +350,13 @@ export function SignalCoreHero() {
                   stroke="none"
                 />
                 <g
-                  className={styles.current}
+                  className="signal-core-current"
                   data-current={`${index}-${leg}`}
                   opacity="0"
                 >
-                  <path className={styles.currentTail} />
-                  <path className={styles.packet} />
-                  <circle className={styles.currentHead} r="1.8" />
+                  <path className="signal-core-current-tail" />
+                  <path className="signal-core-packet" />
+                  <circle className="signal-core-current-head" r="1.8" />
                 </g>
               </g>
             )),
@@ -365,7 +365,7 @@ export function SignalCoreHero() {
         {sources.map(({ name, Icon, x }, index) => (
           <div
             key={name}
-            className={styles.source}
+            className="signal-core-source absolute z-4 top-[300px] grid place-items-center"
             data-source={name}
             data-visible={index < frame.sources}
             data-firing={frame.firing === index}
@@ -375,24 +375,29 @@ export function SignalCoreHero() {
           </div>
         ))}
         <div
-          className={`${styles.terminal} ${styles.deploy}`}
+          className="signal-core-terminal absolute z-2 left-[50%] overflow-hidden signal-core-deploy [width:min(390px,_100%)] h-[100px]"
           data-dismissed={frame.deployed}
           data-rising={frame.rising}
           data-deploy-panel
           data-powering={frame.powering}
         >
-          <div className={styles.command}>
+          <div className="signal-core-command flex items-center whitespace-nowrap">
             <span>&gt;</span>
             <code>zonos deploy</code>
           </div>
-          <div className={styles.deployOutput}>
-            {!frame.complete && <i className={styles.loader} />}
+          <div className="signal-core-deploy-output flex items-center gap-[8px] mt-[8px] whitespace-nowrap">
+            {!frame.complete && (
+              <i className="signal-core-loader w-[11px] h-[11px] shrink-0" />
+            )}
             {frame.complete ? (
-              <span className={styles.deploymentStatus}>
+              <span className="signal-core-deployment-status leading-[1.4]">
                 <span>Deployment successful.</span>
                 <span>
                   1 agent(s) live on the Zonos Network.
-                  <i className={styles.cursor} data-deploy-cursor />
+                  <i
+                    className="signal-core-cursor w-[5px] h-[11px] ml-auto shrink-0"
+                    data-deploy-cursor
+                  />
                 </span>
               </span>
             ) : (
@@ -401,7 +406,7 @@ export function SignalCoreHero() {
           </div>
         </div>
         <div
-          className={styles.runtime}
+          className="signal-core-runtime absolute z-3 left-[50%] w-[220px] h-[170px]"
           data-signal-core
           data-visible={frame.core}
           data-thinking={frame.thinking}
@@ -409,13 +414,13 @@ export function SignalCoreHero() {
           data-emerging={frame.emerging}
         >
           <svg
-            className={styles.core}
+            className="w-full h-full overflow-visible"
             data-core-fallback
             viewBox="-160 -150 320 300"
             fill="none"
             aria-hidden="true"
           >
-            <g className={styles.geometry}>
+            <g className="signal-core-geometry">
               <GeometricCore
                 active={frame.thinking}
                 animated={frame.motion && frame.running}
@@ -431,37 +436,37 @@ export function SignalCoreHero() {
           </svg>
         </div>
         <div
-          className={`${styles.terminal} ${styles.listen}`}
+          className="signal-core-terminal absolute z-2 left-[50%] overflow-hidden signal-core-listen [width:min(440px,_100%)] h-[40px]"
           data-listen-panel
           data-visible={frame.listening}
           data-charged={frame.charged}
         >
-          <div className={styles.command}>
+          <div className="signal-core-command flex items-center whitespace-nowrap">
             <span>&gt;</span>
             <code>{listenCommand}</code>
-            <i className={styles.cursor} />
+            <i className="signal-core-cursor w-[5px] h-[11px] ml-auto shrink-0" />
           </div>
         </div>
         <div
-          className={`${styles.toast} ${styles.prToast}`}
+          className="signal-core-toast absolute items-center signal-core-pr-toast"
           data-notice
           data-visible={frame.pr}
         >
-          <span className={styles.toastMark}>
+          <span className="signal-core-toast-mark grid place-items-center shrink-0">
             <IconBrandGithub />
           </span>
           <div>
             <strong>Draft PR created</strong>
             <span>#128 · Fix checkout retries</span>
           </div>
-          <IconGitPullRequest className={styles.prState} />
+          <IconGitPullRequest className="signal-core-pr-state w-[13px] h-[13px] ml-auto" />
         </div>
         <div
-          className={`${styles.toast} ${styles.slackToast}`}
+          className="signal-core-toast absolute items-center signal-core-slack-toast"
           data-notice
           data-visible={frame.slack}
         >
-          <span className={styles.toastMark}>
+          <span className="signal-core-toast-mark grid place-items-center shrink-0">
             <IconBrandSlack />
           </span>
           <div>

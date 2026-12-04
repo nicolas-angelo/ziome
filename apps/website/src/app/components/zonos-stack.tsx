@@ -26,7 +26,8 @@ import { ZonosIcon } from "@/components/icons/zonos";
 import { BentoCard, BentoGrid } from "@/components/ui/bento";
 import { AgentsSdkExample } from "./agents-sdk-example";
 import { SectionHeading } from "./section-heading";
-import styles from "./zonos-stack.module.css";
+
+const stackCopyClass = "stack-copy relative z-[1] px-[var(--card-padding)] pb-[var(--card-padding)] first:pt-[var(--card-padding)] first:pb-0";
 
 function PlainLogo() {
   return (
@@ -63,14 +64,14 @@ const signalCells = [
 export function SignalsVisual() {
   return (
     <div
-      className={styles.signalsVisual}
+      className="stack-signals-visual relative grid min-w-0 flex-1 place-items-center"
       role="img"
       aria-label="Livewire surrounded by Linear, Slack, Sentry, GitHub, Plain, Resend, Gmail, and Vercel."
     >
-      <div className={styles.honeycomb} aria-hidden="true">
+      <div className="stack-honeycomb" aria-hidden="true">
         {signalCells.map(({ column, row, Icon, name }) => (
           <span
-            className={styles.hex}
+            className="stack-hex"
             data-cell={name}
             key={`${column}:${row}`}
             style={{ "--column": column, "--row": row } as CSSProperties}
@@ -92,24 +93,24 @@ const livewireSourceTiles = [
 function LivewireEmitter() {
   return (
     <div
-      className={styles.protocolVisual}
+      className="stack-protocol-visual relative grid min-w-0 flex-1 place-items-center"
       data-source="livewire"
       role="img"
       aria-label="Webhooks, code, and terminals send signals into Zonos through Livewire."
     >
-      <div className={styles.linkTrack} aria-hidden="true">
-        <div className={styles.agentFan}>
+      <div className="stack-link-track" aria-hidden="true">
+        <div className="stack-agent-fan">
           {livewireSourceTiles.map(({ id, Icon }) => (
-            <span className={styles.agentTile} data-input={id} key={id}>
+            <span className="stack-agent-tile" data-input={id} key={id}>
               <Icon size={24} stroke={1.75} />
             </span>
           ))}
         </div>
-        <span className={styles.linkPort}>
+        <span className="stack-link-port">
           <ZonosIcon />
         </span>
-        <div className={styles.linkRail}>
-          <span className={styles.linkPulse} />
+        <div className="stack-link-rail">
+          <span className="stack-link-pulse" />
         </div>
       </div>
     </div>
@@ -119,15 +120,15 @@ function LivewireEmitter() {
 function McpVisual() {
   return (
     <div
-      className={styles.mcpVisual}
+      className="stack-mcp-visual relative grid min-w-0 flex-1 place-items-center"
       role="img"
       aria-label="Model Context Protocol and Zonos logos on two overlapping tiles."
     >
-      <div className={styles.mcpPair} aria-hidden="true">
-        <span className={styles.mcpTile}>
+      <div className="stack-mcp-pair" aria-hidden="true">
+        <span className="stack-mcp-tile">
           <ModelContextProtocolDark />
         </span>
-        <span className={styles.mcpTile}>
+        <span className="stack-mcp-tile">
           <ZonosIcon />
         </span>
       </div>
@@ -146,18 +147,18 @@ const skillAgentTiles = [
 function SkillsVisual() {
   return (
     <div
-      className={styles.skillsVisual}
+      className="stack-skills-visual relative grid min-w-0 flex-1 place-items-center"
       role="img"
       aria-label="A SKILL.md file surrounded by Claude, Grok Bot, Codex, Cursor, and GitHub Copilot."
     >
-      <div className={styles.skillsAssembly} aria-hidden="true">
-        <div className={styles.skillFile}>
+      <div className="stack-skills-assembly" aria-hidden="true">
+        <div className="stack-skill-file">
           <IconMarkdown size={22} stroke={1.6} />
           <span>SKILL.md</span>
         </div>
         {skillAgentTiles.map(({ agent, x, y, angle, scale }, index) => (
           <span
-            className={styles.skillsTile}
+            className="stack-skills-tile"
             key={agent}
             style={
               {
@@ -169,7 +170,7 @@ function SkillsVisual() {
               } as CSSProperties
             }
           >
-            <span className={styles.agentMark} data-agent={agent} />
+            <span className="stack-agent-mark" data-agent={agent} />
           </span>
         ))}
       </div>
@@ -179,8 +180,8 @@ function SkillsVisual() {
 
 function PlatformVisual() {
   return (
-    <div className={styles.platformVisual} aria-hidden="true">
-      <div className={styles.platformRack}>
+    <div className="stack-platform-visual relative grid min-w-0 flex-1 place-items-center" aria-hidden="true">
+      <div className="stack-platform-rack">
         <span />
         <span />
         <span />
@@ -209,14 +210,14 @@ const networkPeers = [
 function NetworkVisual() {
   return (
     <div
-      className={styles.networkVisual}
+      className="stack-network-visual relative grid min-w-0 flex-1 place-items-center"
       role="img"
       aria-label="The Zonos Network distributes signals to agents across the network."
     >
-      <div className={styles.networkField} aria-hidden="true">
-        <div className={styles.networkLight} />
+      <div className="stack-network-field" aria-hidden="true">
+        <div className="stack-network-light" />
         <svg
-          className={styles.networkPeers}
+          className="stack-network-peers"
           viewBox="88 31 312 169"
           preserveAspectRatio="xMinYMid slice"
           fill="none"
@@ -241,19 +242,19 @@ function NetworkVisual() {
               <path
                 d={d}
                 pathLength="100"
-                className={styles.networkPacket}
+                className="stack-network-packet"
                 style={{ animationDelay: `-${[1.1, 4.4, 5.7, 2.9][index]}s` }}
               />
             </g>
           ))}
           {networkPeers.map(({ x, y, angle, Icon }) => (
             <g key={x} transform={`translate(${x} ${y}) rotate(${angle}) scale(.85)`}>
-              <g className={styles.peerModule}>
+              <g className="stack-peer-module">
                 <rect x="-32" y="-24" width="64" height="51" rx="10" fill="#1b201f" stroke="#343b38" />
                 <rect x="-32" y="-28" width="64" height="51" rx="10" fill="url(#network-peer-face)" stroke="url(#network-peer-edge)" />
                 <Icon x="-19" y="-18" width="23" height="23" stroke={1.65} color="#c2e0d5" />
                 <path d="M-19 11H-3 M1 11H5" stroke="#747c77" strokeOpacity=".55" strokeWidth="2" />
-                <circle cx="17" cy="-7" r="2" fill="#a2e8cf" className={styles.networkPulse} />
+                <circle cx="17" cy="-7" r="2" fill="#a2e8cf" className="stack-network-pulse" />
               </g>
             </g>
           ))}
@@ -265,7 +266,7 @@ function NetworkVisual() {
 
 export function ZonosStack() {
   return (
-    <DarkSection className={styles.stackSection} data-home-divider="">
+    <DarkSection className="stack-section" data-home-divider="">
       <section id="zonos-stack" aria-labelledby="stack-title">
         <SectionHeading
           align="center"
@@ -275,11 +276,11 @@ export function ZonosStack() {
           id="stack-title"
           description="SDKs for writing and running agents, and a network for connecting them."
         />
-        <BentoGrid className={styles.grid}>
+        <BentoGrid className="stack-grid mt-[54px] grid-cols-12 gap-[18px]">
           <BentoCard
-            className={`${styles.card} ${styles.coreCard} ${styles.artworkFade} ${styles.softArtworkFade}`}
+            className="stack-card flex min-h-[370px] flex-col isolate p-0 stack-core-card col-span-7 stack-artwork-fade stack-soft-artwork-fade"
           >
-            <div className={styles.copy}>
+            <div className={stackCopyClass}>
               <h3>Agents SDK</h3>
               <p>
                 Build long-running agents in TypeScript and extend what they
@@ -288,9 +289,9 @@ export function ZonosStack() {
             </div>
             <AgentsSdkExample />
           </BentoCard>
-          <BentoCard className={`${styles.card} ${styles.signalsCard}`}>
+          <BentoCard className="stack-card flex min-h-[370px] flex-col isolate p-0 col-span-5">
             <LivewireEmitter />
-            <div className={styles.copy}>
+            <div className={stackCopyClass}>
               <h3>
                 Livewire<sup>™</sup> Signals SDK
               </h3>
@@ -301,9 +302,9 @@ export function ZonosStack() {
             </div>
           </BentoCard>
           <BentoCard
-            className={`${styles.card} ${styles.platformCard} ${styles.artworkFade}`}
+            className="stack-card flex min-h-[370px] flex-col isolate p-0 stack-platform-card col-span-5 stack-artwork-fade"
           >
-            <div className={styles.copy}>
+            <div className={stackCopyClass}>
               <h3>Platform SDK</h3>
               <p>
                 Provision agents and environments, create inboxes, fund wallets,
@@ -313,9 +314,9 @@ export function ZonosStack() {
             <PlatformVisual />
           </BentoCard>
           <BentoCard
-            className={`${styles.card} ${styles.networkCard} ${styles.artworkFade}`}
+            className="stack-card flex min-h-[370px] flex-col isolate p-0 col-span-7 stack-artwork-fade"
           >
-            <div className={styles.copy}>
+            <div className={stackCopyClass}>
               <h3>Zonos Network</h3>
               <p>
                 Connects hosted agents across environments so they can discover
@@ -327,7 +328,7 @@ export function ZonosStack() {
         </BentoGrid>
       </section>
       <section
-        className={styles.integrations}
+        className="mt-[clamp(96px,9vw,120px)] pt-[clamp(36px,5vw,64px)]"
         aria-labelledby="agent-tools-title"
       >
         <SectionHeading
@@ -336,28 +337,28 @@ export function ZonosStack() {
           id="agent-tools-title"
           description="Develop, run, and manage Zonos agents from your coding environment."
         />
-        <div className={styles.integrationGrid}>
-          <article className={styles.integration}>
+        <div className="stack-integration-grid mx-auto mt-[clamp(24px,4vw,44px)] grid max-w-[980px] grid-cols-2 gap-[clamp(28px,5vw,64px)]">
+          <article className="stack-integration flex min-w-0 flex-col">
             <McpVisual />
-            <div className={styles.copy}>
+            <div className={stackCopyClass}>
               <h3>Talk to agents. Manage resources</h3>
               <p>
                 Connect your coding agent to Zonos over MCP to message running
                 agents, assign work, and manage resources.
               </p>
-              <button className={styles.integrationCta} type="button" disabled>
+              <button className="mt-4 inline-flex items-center gap-[7px] border-0 bg-none p-0 text-[14px] font-semibold text-[#c3c9cd]" type="button" disabled>
                 Configure MCP <IconArrowRight aria-hidden="true" size={14} />
               </button>
             </div>
           </article>
-          <article className={styles.integration}>
+          <article className="stack-integration flex min-w-0 flex-col">
             <SkillsVisual />
-            <div className={styles.copy}>
+            <div className={stackCopyClass}>
               <h3>Teach your coding agent to use Zonos</h3>
               <p>
                 Official skills and plugins for working across the Zonos platform.
               </p>
-              <button className={styles.integrationCta} type="button" disabled>
+              <button className="mt-4 inline-flex items-center gap-[7px] border-0 bg-none p-0 text-[14px] font-semibold text-[#c3c9cd]" type="button" disabled>
                 Discover Zonos for agents{" "}
                 <IconArrowRight aria-hidden="true" size={14} />
               </button>

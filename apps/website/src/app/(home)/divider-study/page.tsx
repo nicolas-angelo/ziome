@@ -1,4 +1,3 @@
-import styles from "./study.module.css";
 
 export const metadata = {
   title: "Section divider studies · Zonos",
@@ -63,25 +62,25 @@ const studies = [
 
 export default function DividerStudy() {
   return (
-    <main className={styles.page}>
-      <header className={styles.intro}>
-        <h1>Section divider studies</h1>
-        <nav aria-label="Jump to a divider">
+    <main className="bg-[#fafafa] px-0 pt-32 pb-0 text-[#19191b]">
+      <header className="mx-auto max-w-[1280px] px-[6vw] pb-12">
+        <h1 className="text-[length:clamp(32px,5vw,64px)] leading-[1.04] font-[550] tracking-[-0.055em]">Section divider studies</h1>
+        <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2" aria-label="Jump to a divider">
           {studies.map(({ id, name }) => (
-            <a key={id} href={`#${id}`}>
+            <a className="text-[14px] text-[#434747] underline underline-offset-4" key={id} href={`#${id}`}>
               {name}
             </a>
           ))}
         </nav>
       </header>
       {studies.map((study, i) => (
-        <section key={study.id} id={study.id} className={styles.study}>
-          <header className={styles.light}>
-            <span>Study {String(i + 2).padStart(2, "0")}</span>
-            <h2>{study.name}</h2>
+        <section key={study.id} id={study.id} className="scroll-mt-[75px] bg-[radial-gradient(ellipse_at_50%_0,#262629,#101011_85%)]">
+          <header className="bg-[#fafafa] px-[6vw] pt-[clamp(44px,6vw,84px)] pb-[26px]">
+            <span className="block text-[10px] font-[650] tracking-[0.15em] uppercase text-[#596061]">Study {String(i + 2).padStart(2, "0")}</span>
+            <h2 className="mx-0 mt-[9px] mb-0 text-[length:clamp(24px,3.2vw,46px)] leading-[1.12] font-medium tracking-[-0.045em]">{study.name}</h2>
           </header>
           <svg
-            className={styles.edge}
+            className="-mt-px block h-[clamp(42px,6vw,82px)] w-full data-[deep]:h-[clamp(84px,10vw,148px)]"
             data-deep={"deep" in study ? "" : undefined}
             viewBox="0 0 1000 72"
             preserveAspectRatio="none"
@@ -91,9 +90,9 @@ export default function DividerStudy() {
               <path key={d} fill={fill} d={d} />
             ))}
           </svg>
-          <div className={styles.dark}>
-            <span>The blueprint</span>
-            <p>Agents with a nervous system</p>
+          <div className="px-[6vw] pt-[clamp(38px,5vw,80px)] pb-[clamp(55px,7vw,100px)] text-center text-[#f5f5f5]">
+            <span className="block text-[10px] font-[650] tracking-[0.15em] uppercase text-[#94dec2]">The blueprint</span>
+            <p className="mx-0 mt-[9px] mb-0 text-[length:clamp(24px,3.2vw,46px)] leading-[1.12] font-medium tracking-[-0.045em]">Agents with a nervous system</p>
           </div>
         </section>
       ))}
