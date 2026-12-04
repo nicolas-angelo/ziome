@@ -1,19 +1,46 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "tasks": {
+    "build": {},
     "website#build": {
-      "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "env": ["DOCS_ORIGIN", "NEXT_PUBLIC_*", "CLERK_*"],
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "env": [
+        "DOCS_ORIGIN",
+        "NEXT_PUBLIC_*",
+        "CLERK_*"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/dev/**"
+      ],
+      "dependsOn": [
+        "^build"
+      ]
     },
     "docs#build": {
-      "env": ["NEXT_PUBLIC_SITE_URL"],
-      "outputs": ["dist/**", "out/**"]
+      "env": [
+        "NEXT_PUBLIC_SITE_URL"
+      ],
+      "outputs": [
+        "dist/**",
+        "out/**"
+      ],
+      "dependsOn": [
+        "^build"
+      ]
     },
     "dev": {
       "cache": false,
       "persistent": true,
-      "passThroughEnv": ["DOCS_ORIGIN", "NEXT_PUBLIC_*", "CLERK_*"]
+      "passThroughEnv": [
+        "DOCS_ORIGIN",
+        "NEXT_PUBLIC_*",
+        "CLERK_*"
+      ]
     },
     "lint": {}
   }

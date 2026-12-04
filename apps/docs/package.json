@@ -11,6 +11,7 @@
     "preview": "blume preview"
   },
   "dependencies": {
-    "blume": "^2.0.0"
+    "blume": "^2.0.0",
+    "site-navigation": "workspace:*"
   }
 }

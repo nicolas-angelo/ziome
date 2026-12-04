@@ -12,6 +12,7 @@
       "name": "docs",
       "dependencies": {
         "blume": "^2.0.0",
+        "site-navigation": "workspace:*",
       },
     },
     "apps/website": {
@@ -32,6 +33,7 @@
         "react": "19.3.0",
         "react-dom": "19.3.0",
         "remark-gfm": "^4.0.1",
+        "site-navigation": "workspace:*",
         "tailwind-merge": "^3.7.0",
         "zod": "^4.6.7",
       },
@@ -44,6 +46,15 @@
         "postcss": "^8.5.33",
         "tailwindcss": "^4.3.5",
         "typescript": "^5",
+      },
+    },
+    "packages/navigation": {
+      "name": "site-navigation",
+      "devDependencies": {
+        "@types/react": "^19",
+      },
+      "peerDependencies": {
+        "react": "^19.3.0",
       },
     },
   },
@@ -1717,6 +1728,8 @@
     "simple-icons": ["simple-icons@16.39.0", "", {}, "sha512-LHSABBcOUtTnBTclT0cNigYQkcYrJQONMD3E3FTIfkg3i2BOH7y8U8dYJapwxODMLgK5QRNlmKGzLZF1gLE6mQ=="],
 
     "sisteransi": ["sisteransi@2.0.1", "", {}, "sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA=="],
+
+    "site-navigation": ["site-navigation@workspace:packages/navigation"],
 
     "slugify": ["slugify@1.6.9", "", {}, "sha512-vZ7rfeehZui7wQs438JXBckYLkIIdfHOXsaVEUMyS5fHo1483l1bMdo0EDSWYclY0yZKFOipDy4KHuKs6ssvdg=="],
 

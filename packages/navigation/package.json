@@ -1,0 +1,11 @@
+{
+  "name": "site-navigation",
+  "private": true,
+  "exports": {
+    ".": "./index.tsx",
+    "./styles.css": "./styles.css",
+    "./zonos-icon": "./zonos-icon.tsx"
+  },
+  "peerDependencies": { "react": "^19.3.0" },
+  "devDependencies": { "@types/react": "^19" }
+}
