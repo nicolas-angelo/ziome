@@ -1,5 +1,4 @@
 import "../globals.css";
-import "./midnight-theme.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { SiteDocument, siteMetadata } from "../site-document";
 

@@ -27,7 +27,7 @@ Run `bun run lint` to check lint and formatting, `bun run lint:fix` for safe fix
 
 ## Theme
 
-The home layout imports `midnight-theme.css` for the charcoal and mint palette. Shared document markup, metadata, fonts, the navbar, and the footer live in `src/app/site-document.tsx`. The original microsite mint theme is preserved with its layout in the archive.
+The home layout imports `src/app/globals.css`, which scopes the charcoal and mint palette to the home layout and its routes. Shared document markup, metadata, fonts, the navbar, and the footer live in `src/app/site-document.tsx`. The original microsite mint theme is preserved with its layout in the archive.
 
 `globals.css` owns typography, spacing, layout, animation, and the Tailwind token mappings. All consolidated component styles remain in the components layer, below Tailwind utilities. Use `bg-background`, `text-foreground`, `text-primary`, `text-muted-foreground`, `bg-card`, `border-border`, and `ring-ring` instead of hardcoded colors. Opacity modifiers such as `bg-primary/10` work normally. Preflight is intentionally omitted to preserve the established layout. Static SVG artwork, image assets, and canvas shading still contain illustration-specific colors; swapping the CSS palette does not recolor those assets. The style-guide source is preserved in the archived secondary pages.
 
