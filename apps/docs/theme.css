@@ -131,6 +131,10 @@ body {
   outline-offset: 3px;
 }
 
+#blume-content details:has(> [data-blume-page-actions-mount]) {
+  border-radius: 14px;
+}
+
 @media (width < 64rem) {
   [data-blume-nav-drawer] {
     background-color: #090909;
