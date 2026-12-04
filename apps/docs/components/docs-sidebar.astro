@@ -1,0 +1,120 @@
+---
+import Icon from "blume/components/Icon.astro";
+import NavTree from "blume/components/layout/NavTree.astro";
+---
+
+<details class="docs-section-switcher" data-docs-section-switcher>
+  <summary>
+    <Icon name="book-open" size={16} />
+    <span>Documentation</span>
+    <Icon name="chevrons-up-down" size={15} />
+  </summary>
+  <div class="docs-section-options" aria-label="Docs sections">
+    <button type="button" aria-current="true" data-current-docs-section>
+      <span>Documentation</span>
+      <Icon name="check" size={14} />
+    </button>
+    <button type="button" disabled>
+      <span>Reference</span>
+      <span class="docs-section-badge">Coming Soon</span>
+    </button>
+  </div>
+</details>
+
+<NavTree {...Astro.props} />
+
+<script>
+  function dismiss(switcher: HTMLDetailsElement, restoreFocus = false) {
+    switcher.open = false;
+    if (restoreFocus) switcher.querySelector("summary")?.focus();
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const switcher = document.querySelector<HTMLDetailsElement>("[data-docs-section-switcher][open]");
+    if (!switcher) return;
+    if (event.target.closest("[data-current-docs-section]")) dismiss(switcher, true);
+    else if (!switcher.contains(event.target)) dismiss(switcher);
+  });
+
+  document.addEventListener("focusin", (event) => {
+    const switcher = document.querySelector<HTMLDetailsElement>("[data-docs-section-switcher][open]");
+    if (switcher && event.target instanceof Node && !switcher.contains(event.target)) dismiss(switcher);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !(event.target instanceof Element)) return;
+    const switcher = event.target.closest<HTMLDetailsElement>("[data-docs-section-switcher][open]");
+    if (!switcher) return;
+    event.preventDefault();
+    event.stopPropagation();
+    dismiss(switcher, true);
+  }, true);
+</script>
+
+<style>
+  .docs-section-switcher {
+    position: relative;
+    margin-bottom: 12px;
+    color: var(--foreground);
+    font-size: 14px;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding-inline: 12px;
+    border: 1px solid var(--blume-border);
+    border-radius: 12px;
+    background: var(--secondary);
+    font-weight: 550;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary > span { flex: 1; }
+  summary :global(svg) { color: var(--muted-foreground); }
+  summary:hover { border-color: var(--ring); }
+
+  .docs-section-options {
+    position: absolute;
+    z-index: 2;
+    inset: calc(100% + 5px) 0 auto;
+    display: grid;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--blume-border);
+    border-radius: 12px;
+    background: var(--popover);
+    box-shadow: 0 8px 24px #0005;
+  }
+
+  .docs-section-options button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding-inline: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+  }
+
+  .docs-section-options button[aria-current="true"] { cursor: pointer; }
+  .docs-section-options button[aria-current="true"]:hover { background: var(--muted); }
+  .docs-section-options button:disabled { color: var(--muted-foreground); }
+
+  .docs-section-badge {
+    padding: 2px 6px;
+    border: 1px solid var(--blume-border);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+</style>
