@@ -7,25 +7,19 @@ Use the Zonos CLI to scaffold a project, link it to a Zonos Cloud workspace, and
 
 ## Get the CLI
 
-The CLI is available from the Zonos Agents source checkout during the alpha. You’ll need Bun and access to the repository. For the cloud steps, you’ll also need a Zonos Cloud account.
-
-From the root of the Zonos Agents checkout, install the dependencies and build the CLI and SDK:
+Install the CLI with Bun.
 
 ```sh
-bun install
-bun run build
-zonos_cli="$PWD/packages/cli/dist/index.js"
-zonos() { bun "$zonos_cli" "$@"; }
+bun install zonos
 ```
 
-The shell function runs the source build from any directory in this terminal session.
+For the cloud steps, you’ll also need a Zonos Cloud account.
 
 ## Start a project
 
-From the same terminal, choose a location for your new project and run:
+Run this from the directory where you want to create your project.
 
 ```sh
-cd /path/to/your/projects
 zonos init my-agent --install
 cd my-agent
 ```

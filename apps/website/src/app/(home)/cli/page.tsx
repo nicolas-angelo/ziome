@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 const commands = [
+  "bun install zonos",
   "zonos init my-agent --install",
   "cd my-agent",
   "zonos login",
