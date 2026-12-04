@@ -1,0 +1,61 @@
+body:has([data-blume-header]) {
+  padding-top: var(--nav-height);
+}
+
+[data-blume-header] astro-slot,
+.docs-navbar-emblem {
+  display: contents;
+}
+
+.docs-navbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (641px <= width < 64rem) {
+  .docs-navbar-controls .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .docs-navbar-controls .menu-glyph {
+    display: block;
+    width: 20px;
+    height: 16px;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+    border-block: 2px solid currentColor;
+  }
+
+  [data-menu-open="true"] .docs-navbar-controls .menu-glyph {
+    border: 0;
+    background:
+      linear-gradient(45deg, transparent 45%, currentColor 46% 54%, transparent 55%),
+      linear-gradient(-45deg, transparent 45%, currentColor 46% 54%, transparent 55%);
+  }
+}
+
+@media (max-width: 640px) {
+  body:has([data-blume-header]) {
+    padding-top: var(--nav-height-mobile);
+  }
+
+  [data-blume-nav-drawer] {
+    width: 100%;
+    max-width: none;
+    border-inline-end: 0;
+  }
+
+  html[data-blume-nav-open] [data-blume-nav-drawer] {
+    top: 0;
+    height: 100dvh;
+    padding-top: calc(var(--nav-height-mobile) + 1rem);
+    background-position: left top;
+  }
+
+  [data-menu-open="false"] .docs-navbar-controls [data-blume-search-open] {
+    display: none;
+  }
+}

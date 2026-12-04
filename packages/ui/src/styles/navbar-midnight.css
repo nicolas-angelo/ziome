@@ -17,7 +17,7 @@
   --site-nav-links-border: #393939;
 }
 
-:is(html[data-colorway="midnight"], .blog-site-navigation)
+:is(html[data-colorway="midnight"], html:has([data-blume-header]), .blog-site-navigation)
   .site-header[data-scrolled="false"][data-menu-open="false"]
   .site-nav {
   background: transparent;

@@ -1,39 +1,55 @@
 ---
-import Header from "blume/components/layout/Header.astro";
+import Search from "blume/components/layout/Search.astro";
+import { NavbarBrand, NavbarShell, NavbarToggle } from "@zonos/ui/components/navbar-shell";
 import "@zonos/ui/navbar.css";
 import "@zonos/ui/navbar-midnight.css";
+import "./docs-navbar.css";
+import logoMarkup from "../zonos-mark.svg?raw";
+
+const { logo, navigation, searchEnabled, searchLocale, searchStrings, searchVersion } = Astro.props;
 ---
 
-<Header {...Astro.props} />
+<NavbarShell data-blume-header="" data-scrolled="false" data-menu-open="false" data-nav-theme="dark">
+  <Fragment slot="bar">
+    <NavbarBrand href="/" title={logo?.text ?? "Docs"} divided>
+      <span slot="logo" class="docs-navbar-emblem" aria-hidden="true" set:html={logoMarkup} />
+    </NavbarBrand>
+    <div class="docs-navbar-controls">
+      {searchEnabled && <Search navigation={navigation} locale={searchLocale} strings={searchStrings} version={searchVersion} />}
+      <NavbarToggle data-blume-nav-toggle="" aria-label="Toggle navigation" aria-controls="blume-nav-drawer" aria-expanded={false} />
+    </div>
+  </Fragment>
+</NavbarShell>
 
 <script>
-  function syncScrollState() {
-    document.documentElement.toggleAttribute("data-docs-scrolled", window.scrollY > 24);
+  const root = document.documentElement;
+  const desktop = matchMedia("(min-width: 64rem)");
+
+  function syncHeader() {
+    const header = document.querySelector<HTMLElement>("[data-blume-header]");
+    if (!header) return;
+    const open = root.hasAttribute("data-blume-nav-open");
+    header.dataset.menuOpen = String(open);
+    header.dataset.scrolled = String(window.scrollY > 24 && !open);
+    if (open) root.style.setProperty("--blume-drawer-top", `${header.getBoundingClientRect().bottom}px`);
   }
 
-  function mountMenuGlyph() {
-    const toggle = document.querySelector("[data-blume-header] [data-blume-nav-toggle]");
-    if (!toggle || toggle.querySelector(".menu-glyph")) return;
+  syncHeader();
+  new MutationObserver(syncHeader).observe(root, { attributeFilter: ["data-blume-nav-open"] });
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  window.addEventListener("pageshow", syncHeader);
+  document.addEventListener("astro:page-load", syncHeader);
+  desktop.addEventListener("change", () => {
+    if (desktop.matches) root.removeAttribute("data-blume-nav-open");
+    syncHeader();
+  });
 
-    const glyph = document.createElement("span");
-    glyph.className = "menu-glyph";
-    glyph.setAttribute("aria-hidden", "true");
-    glyph.append(document.createElement("span"), document.createElement("span"), document.createElement("span"));
-    toggle.append(glyph);
-  }
-
-  mountMenuGlyph();
-  document.addEventListener("astro:page-load", mountMenuGlyph);
-  syncScrollState();
-  window.addEventListener("scroll", syncScrollState, { passive: true });
-  window.addEventListener("pageshow", syncScrollState);
-  document.addEventListener("astro:page-load", syncScrollState);
-
-  // Close the mobile navigation drawer before Blume opens its search dialog.
   document.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest("[data-blume-search-open]") &&
-        document.documentElement.hasAttribute("data-blume-nav-open")) {
-      document.querySelector<HTMLButtonElement>("[data-blume-nav-toggle]")?.click();
+    if (!(event.target instanceof Element) || !document.querySelector("[data-blume-header]")) return;
+    if (event.target.closest("[data-blume-nav-toggle]")) {
+      root.toggleAttribute("data-blume-nav-open");
+    } else if (event.target.closest("[data-blume-search-open], [data-blume-nav-drawer] a")) {
+      root.removeAttribute("data-blume-nav-open");
     }
   }, true);
 </script>

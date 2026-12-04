@@ -4,6 +4,8 @@ import type { ComponentType, AnchorHTMLAttributes, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
 
+import { NavbarBrand, NavbarShell, NavbarToggle } from "./navbar-shell";
+
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 type NavLink = ComponentType<LinkProps> | "a";
 
@@ -180,11 +182,6 @@ export function Navigation({
     };
   }, [open]);
 
-  const brand = (
-    <Link href="/" aria-label={homeLabel} className="brand" onClick={() => setOpen(false)}>
-      {logo}<span>{title}</span>
-    </Link>
-  );
   const links = items.map((item) =>
     "items" in item ? (
       <LinkGroup key={item.label} group={item} pathname={pathname} Link={Link} onNavigate={() => setOpen(false)} />
@@ -209,14 +206,6 @@ export function Navigation({
       ))}
     </div>
   );
-  const glyph = (
-    <span className="menu-glyph" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </span>
-  );
-
   return (
     <>
       {open && (
@@ -228,31 +217,28 @@ export function Navigation({
           onClick={() => setOpen(false)}
         />
       )}
-      <header
+      <NavbarShell
         ref={headerRef}
-        className="site-header group/header"
         data-scrolled={scrolled && !open}
         data-menu-open={open}
         data-nav-theme={open ? "dark" : surface}
+        bar={
+          <>
+            <NavbarBrand Link={Link} href="/" aria-label={homeLabel} logo={logo} title={title} onClick={() => setOpen(false)} />
+            <NavbarToggle
+              ref={toggleRef}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              onClick={() => setOpen((value) => !value)}
+            />
+            <div className="site-nav-links">
+              {links}
+              {accountActions}
+            </div>
+          </>
+        }
       >
-        <nav className="site-nav" aria-label="Main navigation">
-          {brand}
-          <button
-            ref={toggleRef}
-            className="menu-toggle"
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {glyph}
-          </button>
-          <div className="site-nav-links">
-            {links}
-            {accountActions}
-          </div>
-        </nav>
         <div className="mobile-nav-fold" inert={!open}>
           <div className="mobile-nav-clip">
             <nav
@@ -265,7 +251,7 @@ export function Navigation({
             </nav>
           </div>
         </div>
-      </header>
+      </NavbarShell>
     </>
   );
 }
