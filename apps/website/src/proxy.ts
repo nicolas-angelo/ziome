@@ -18,7 +18,7 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
 
 export const config = {
   matcher: [
-    "/((?!docs(?:/|$)|_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|avif|png|gif|svg|ico|ttf|woff2?|webmanifest)).*)",
+    "/((?!(?:docs|blog|api/docs)(?:/|$)|_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|avif|png|gif|svg|ico|ttf|woff2?|webmanifest)).*)",
     "/__clerk/(.*)",
     "/@fs/:module*",
   ],

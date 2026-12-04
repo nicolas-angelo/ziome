@@ -20,10 +20,13 @@ const nextConfig: NextConfig = {
             destination: `${docsOrigin}${source}`,
           }))
         : []),
-      {
-        source: "/docs/:path*",
-        destination: `${docsOrigin}/docs/:path*`,
-      },
+      ...[
+        "/docs/:path*", "/docs.md", "/blog/:path*", "/blog.md", "/_astro/:path*",
+        "/favicon.svg", "/.well-known/ai-catalog.json", "/.well-known/ard.json",
+        "/.well-known/api-catalog", "/.well-known/agent-skills/:path*",
+        "/agent-readability.json", "/llms.txt", "/llms-full.txt", "/openapi.json",
+        "/blume-assets/:path*", "/blume-search.json", "/api/docs/:path*", "/og/:path*",
+      ].map((source) => ({ source, destination: `${docsOrigin}${source}` })),
     ];
   },
 };
