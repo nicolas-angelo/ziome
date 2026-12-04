@@ -17,7 +17,7 @@ const footerGroups: {
   {
     title: "Company",
     items: [
-      { label: "Blog" },
+      { label: "Blog", href: "/blog" },
       { label: "About" },
       { label: "Contact" },
     ],
