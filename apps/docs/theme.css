@@ -175,7 +175,7 @@ html[data-docs-scrolled]:not([data-blume-nav-open]) [data-blume-header] {
 
 [data-blume-header] a:has(> .truncate) {
   gap: var(--docs-brand-gap);
-  color: #b4b4b8;
+  color: #f4f4f5;
   font-size: var(--docs-expanded-brand);
   transition: font-size .7s var(--docs-nav-ease);
   font-weight: 650;
