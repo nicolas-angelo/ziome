@@ -1,5 +1,7 @@
 ---
 import Header from "blume/components/layout/Header.astro";
+import "@zonos/ui/navbar.css";
+import "@zonos/ui/navbar-midnight.css";
 ---
 
 <Header {...Astro.props} />
@@ -9,6 +11,19 @@ import Header from "blume/components/layout/Header.astro";
     document.documentElement.toggleAttribute("data-docs-scrolled", window.scrollY > 24);
   }
 
+  function mountMenuGlyph() {
+    const toggle = document.querySelector("[data-blume-header] [data-blume-nav-toggle]");
+    if (!toggle || toggle.querySelector(".menu-glyph")) return;
+
+    const glyph = document.createElement("span");
+    glyph.className = "menu-glyph";
+    glyph.setAttribute("aria-hidden", "true");
+    glyph.append(document.createElement("span"), document.createElement("span"), document.createElement("span"));
+    toggle.append(glyph);
+  }
+
+  mountMenuGlyph();
+  document.addEventListener("astro:page-load", mountMenuGlyph);
   syncScrollState();
   window.addEventListener("scroll", syncScrollState, { passive: true });
   window.addEventListener("pageshow", syncScrollState);
