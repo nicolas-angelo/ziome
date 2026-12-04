@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async rewrites() {
     const docsOrigin = new URL(
-      process.env.DOCS_ORIGIN || "http://127.0.0.1:3001",
+      process.env.DOCS_ORIGIN || "http://127.0.0.1:3002",
     ).origin;
     return [
       // Vite emits root-relative module URLs while serving hydrated docs locally.

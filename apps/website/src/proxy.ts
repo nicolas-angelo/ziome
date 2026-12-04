@@ -9,7 +9,7 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   if (process.env.NODE_ENV === "development" && pathname.startsWith("/@fs/")) {
     // Astro chooses its JS/CSS transformer using bare query flags. Next's
     // external rewrites serialize those flags with "=" and return raw source.
-    const origin = new URL(process.env.DOCS_ORIGIN || "http://127.0.0.1:3001");
+    const origin = new URL(process.env.DOCS_ORIGIN || "http://127.0.0.1:3002");
     const moduleUrl = new URL(pathname + search.replace(/=(?=&|$)/g, ""), origin);
     return fetch(moduleUrl, { headers: { accept: request.headers.get("accept") ?? "*/*" } });
   }

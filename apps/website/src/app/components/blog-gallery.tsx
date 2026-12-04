@@ -19,7 +19,7 @@ const parser = new XMLParser({
 async function readLatestPosts() {
   const url = new URL(
     "/blog/rss.xml",
-    process.env.DOCS_ORIGIN || "http://127.0.0.1:3001",
+    process.env.DOCS_ORIGIN || "http://127.0.0.1:3002",
   );
   const response = await fetch(url, {
     cache: "no-store",
