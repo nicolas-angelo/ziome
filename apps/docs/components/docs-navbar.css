@@ -36,6 +36,16 @@ body:has([data-blume-header]) {
   display: none;
 }
 
+[data-blume-header] .docs-navbar-action.nav-access {
+  padding-inline: 13px;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+[data-blume-header] .docs-navbar-action.nav-access::before {
+  inset: 2px;
+}
+
 [data-docs-sign-out] .docs-navbar-action {
   border: 1px solid var(--border);
   background: var(--secondary);
