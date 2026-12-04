@@ -1,7 +1,7 @@
 /* Shared metrics for the React navbar and Blume's native docs header. */
 :root {
-  --navbar-brand-size: 31px;
-  --navbar-brand-scrolled-size: 27px;
+  --navbar-brand-size: 33px;
+  --navbar-brand-scrolled-size: 29px;
   --navbar-brand-gap: 11px;
   --navbar-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --navbar-pill-top: 18px;
@@ -14,8 +14,8 @@
 
 @media (max-width: 640px) {
   :root {
-    --navbar-brand-size: 20px;
-    --navbar-brand-scrolled-size: 19px;
+    --navbar-brand-size: 22px;
+    --navbar-brand-scrolled-size: 21px;
     --navbar-brand-gap: 8px;
     --navbar-pill-top: 14px;
     --navbar-pill-gutter: 32px;
