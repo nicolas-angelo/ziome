@@ -55,6 +55,14 @@
   border-top: 1px solid var(--border);
   padding-top: clamp(36px, 5vw, 64px);
 }
+.essentials[data-standalone] {
+  border-top: 0;
+  padding-top: clamp(72px, 9vw, 120px);
+}
+.blueprintSection {
+  --divider-surface: #252525;
+  --dark-section-background: var(--home-graphite-wash-raised);
+}
 .proactivityCallout {
   display: grid;
   justify-items: center;

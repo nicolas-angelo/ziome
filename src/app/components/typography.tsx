@@ -43,6 +43,24 @@ export function Heading({
     </Tag>
   );
 }
+
+export function HomeHeroHeading({
+  className,
+  ...props
+}: Omit<Parameters<typeof Heading>[0], "as" | "variant">) {
+  return (
+    <Heading
+      {...props}
+      as="h1"
+      variant="display"
+      className={cn(
+        "mx-auto w-full max-w-[1050px] px-[5%] text-[clamp(34px,9.6vw,52px)] sm:text-[clamp(56px,6.4vw,84px)]",
+        className,
+      )}
+    />
+  );
+}
+
 export function Lead({ className, ...props }: ComponentPropsWithoutRef<"p">) {
   return (
     <p

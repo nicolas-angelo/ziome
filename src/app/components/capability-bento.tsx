@@ -10,7 +10,6 @@ import {
 import {
   IconAdjustmentsHorizontal,
   IconCheck,
-  IconMail,
   IconMinus,
   IconMcp,
   IconSearch,
@@ -292,19 +291,17 @@ function InboxVisual() {
         <span className={styles.inboxFlap} />
         <div className={styles.inboxLetterSlot}>
           <div className={styles.inboxMessage}>
-            <span className={styles.inboxMessageIcon}>
-              <IconMail size={19} stroke={1.6} />
-            </span>
-            <div>
-              <small>Account setup</small>
-              <strong>Your API key is ready</strong>
+            <div className={styles.inboxHeaders}>
+              <span><b>From</b> Account setup</span>
+              <span><b>To</b> agent-01@agentmail.to</span>
             </div>
+            <strong>Your API key is ready</strong>
+            <p>You can now connect your account.</p>
           </div>
         </div>
         <span className={styles.inboxSeal}>
           <ZonosIcon />
         </span>
-        <span className={styles.inboxAddress}>agent-01@agentmail.to</span>
       </div>
     </div>
   );
@@ -346,16 +343,16 @@ function PaymentsVisual() {
 export function CapabilityBento() {
   return (
     <BentoGrid className={styles.grid}>
-      <BentoCard className={`${styles.card} ${styles.objectives}`}>
+      <BentoCard className={`${styles.card} ${styles.inbox}`}>
         <div className={styles.copy}>
-          <h3>Goals that guide decisions</h3>
+          <h3>Portable Identity</h3>
           <p>
-            Your goals guide what signals agents pay attention to and where they
-            take initiative.
+            One work email for your agent to create accounts across services,
+            receive confirmations, and carry conversations from one task to the next.
           </p>
         </div>
-        <div className={styles.cardArtwork}>
-          <GoalVisual />
+        <div className={styles.inboxArtwork}>
+          <InboxVisual />
         </div>
       </BentoCard>
       <BentoCard className={`${styles.card} ${styles.context}`}>
@@ -363,35 +360,11 @@ export function CapabilityBento() {
           <MemoryVisual />
         </div>
         <div className={styles.copy}>
-          <h3>Memory that carries forward</h3>
+          <h3>Collective Thinking</h3>
           <p>
-            Give agents a place to keep decisions, past work, and lessons learned
-            so the next task can build on the last.
+            What one agent learns can shape another’s next move. Agents can draw
+            on memories their peers shared, even after the original session ends.
           </p>
-        </div>
-      </BentoCard>
-      <BentoCard className={`${styles.card} ${styles.inbox}`}>
-        <div className={styles.copy}>
-          <h3>An inbox of its own</h3>
-          <p>
-            Give agents their own email address to sign up for services, receive
-            confirmations, and keep conversations going.
-          </p>
-        </div>
-        <div className={styles.inboxArtwork}>
-          <InboxVisual />
-        </div>
-      </BentoCard>
-      <BentoCard className={`${styles.card} ${styles.environments}`}>
-        <div className={styles.copy}>
-          <h3>A wallet with limits you set</h3>
-          <p>
-            Give agents wallets and virtual cards so they can pay for the tools
-            they need. You decide what they can buy and how much they can spend.
-          </p>
-        </div>
-        <div className={styles.cardArtwork}>
-          <PaymentsVisual />
         </div>
       </BentoCard>
       <BentoCard className={`${styles.card} ${styles.resources}`}>
@@ -399,11 +372,36 @@ export function CapabilityBento() {
           <ConnectionsVisual />
         </div>
         <div className={styles.copy}>
-          <h3>Tools that call your agents</h3>
+          <h3>Situational Awareness</h3>
           <p>
-            Send live signals to your agents from custom tools, webhooks, or
-            400+ apps in Zonos Cloud. Agents decide which signals to act on.
+            Signals let you deliver live notifications from peer agents, custom
+            tools, webhooks, and 400+ native integrations right into ongoing sessions.
           </p>
+        </div>
+      </BentoCard>
+      <BentoCard className={`${styles.card} ${styles.environments}`}>
+        <div className={styles.copy}>
+          <h3>Spending Authority</h3>
+          <p>
+            Use a built-in wallet or connect your own from a supported provider.
+            Choose which services your agent can pay for and set its spending limits.
+          </p>
+        </div>
+        <div className={styles.cardArtwork}>
+          <PaymentsVisual />
+        </div>
+      </BentoCard>
+      <BentoCard className={`${styles.card} ${styles.objectives}`}>
+        <div className={styles.copy}>
+          <h3>Guiding Priorities</h3>
+          <p>
+            Set goals that last beyond one task. Objectives shape how your
+            agents respond to signals and where they take initiative
+            between assignments.
+          </p>
+        </div>
+        <div className={styles.cardArtwork}>
+          <GoalVisual />
         </div>
       </BentoCard>
     </BentoGrid>
