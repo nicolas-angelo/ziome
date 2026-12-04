@@ -175,11 +175,26 @@ html[data-docs-scrolled]:not([data-blume-nav-open]) [data-blume-header] {
 
 [data-blume-header] a:has(> .truncate) {
   gap: var(--docs-brand-gap);
-  color: #f4f4f5;
+  color: #b4b4b8;
   font-size: var(--docs-expanded-brand);
   transition: font-size .7s var(--docs-nav-ease);
   font-weight: 650;
-  letter-spacing: -1.5px;
+  letter-spacing: -.035em;
+}
+
+[data-blume-header] a > .truncate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--docs-brand-gap);
+}
+
+[data-blume-header] a > .truncate::before {
+  content: "";
+  height: .86em;
+  width: .07em;
+  margin-inline: .12em;
+  background: #77777c;
+  transform: skewX(-22deg);
 }
 
 [data-blume-header] a:has(> .truncate) :is([aria-hidden], svg) {
