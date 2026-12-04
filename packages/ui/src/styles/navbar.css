@@ -555,6 +555,9 @@
     margin-top: auto;
     flex-direction: column;
   }
+  .mobile-nav-links .nav-account-actions a {
+    min-height: 50px;
+  }
   .mobile-nav-backdrop {
     display: block;
     position: fixed;
