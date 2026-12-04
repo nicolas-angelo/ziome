@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   createContext,
   type ReactNode,
+  type ComponentProps,
   useCallback,
   useContext,
   useEffect,
@@ -94,71 +95,7 @@ export function RoutedSheets({
               }
             }}
           >
-            <Sheet.Portal>
-              <Sheet.View
-                className="z-[400] h-(--silk-100-lvh-dvh-pct)"
-                contentPlacement="bottom"
-                nativeEdgeSwipePrevention
-              >
-                <Sheet.Backdrop
-                  className="bg-black"
-                  travelAnimation={index === 0 ? firstBackdrop : nextBackdrop}
-                />
-                <Sheet.Content
-                  className="box-border h-[88svh] w-full max-w-[1120px] bg-transparent p-0 sm:px-4 sm:pb-4"
-                  stackingAnimation={depthAnimation}
-                >
-                  <div
-                    className={cn(
-                      "flex h-full min-h-0 flex-col overflow-clip rounded-t-[26px] border border-solid border-b-0 text-foreground sm:rounded-[28px] sm:border-b",
-                      entry.href === "/story"
-                        ? "border-foreground/15 bg-popover shadow-[0_-2px_0_#ffffff08,0_-10px_40px_#0005]"
-                        : "border-[color-mix(in_srgb,var(--brand)_40%,var(--border))] bg-card shadow-[0_-2px_0_color-mix(in_srgb,var(--brand)_20%,transparent),0_-10px_40px_#0005]",
-                    )}
-                  >
-                    <div
-                      className={cn(
-                        "relative flex min-h-[60px] shrink-0 items-center justify-center border-0 border-b border-solid px-[58px] py-2.5 text-center text-sm font-medium sm:min-h-[66px] sm:text-base",
-                        entry.href === "/story"
-                          ? "border-foreground/10 bg-[color-mix(in_srgb,var(--popover)_94%,var(--foreground))]"
-                          : "border-border bg-[color-mix(in_srgb,var(--card)_80%,var(--secondary))]",
-                      )}
-                    >
-                      <Sheet.Trigger
-                        action="dismiss"
-                        className="absolute left-[14px] grid size-[42px] cursor-pointer place-items-center rounded-full border-0 bg-transparent text-brand hover:bg-secondary"
-                        aria-label={`Close ${entry.title}`}
-                      >
-                        <svg
-                          className="size-6 stroke-current stroke-[1.8]"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </Sheet.Trigger>
-                      <Sheet.Title className="m-0 text-sm leading-normal font-medium tracking-normal sm:text-base">
-                        {entry.title}
-                      </Sheet.Title>
-                      <Sheet.Description className="sr-only">
-                        {entry.description}
-                      </Sheet.Description>
-                    </div>
-                    <Scroll.Root className="flex min-h-0 flex-1">
-                      <Scroll.View
-                        data-sheet-scroll
-                        className="h-full min-h-0 w-full"
-                      >
-                        <Scroll.Content className="w-full">
-                          {entry.children}
-                        </Scroll.Content>
-                      </Scroll.View>
-                    </Scroll.Root>
-                  </div>
-                </Sheet.Content>
-              </Sheet.View>
-            </Sheet.Portal>
+            <RoutedSheetPanel entry={entry} index={index} />
           </Sheet.Root>
         ))}
       </SheetStack.Root>
@@ -175,4 +112,82 @@ export function RouteSheet({ href, title, description, children }: SheetEntry) {
     register({ href, title, description, children });
   }, [register, href, title, description, children]);
   return null;
+}
+
+export function RoutedSheetPanel({
+  entry,
+  index = 0,
+  onTravelStatusChange,
+}: {
+  entry: SheetEntry;
+  index?: number;
+  onTravelStatusChange?: ComponentProps<
+    typeof Sheet.View
+  >["onTravelStatusChange"];
+}) {
+  return (
+    <Sheet.Portal>
+      <Sheet.View
+        className="z-[400] h-(--silk-100-lvh-dvh-pct)"
+        contentPlacement="bottom"
+        onTravelStatusChange={onTravelStatusChange}
+        nativeEdgeSwipePrevention
+      >
+        <Sheet.Backdrop
+          className="bg-black"
+          travelAnimation={index === 0 ? firstBackdrop : nextBackdrop}
+        />
+        <Sheet.Content
+          className="box-border h-[88svh] w-full max-w-[1120px] bg-transparent p-0 sm:px-4 sm:pb-4"
+          stackingAnimation={depthAnimation}
+        >
+          <div
+            className={cn(
+              "flex h-full min-h-0 flex-col overflow-clip rounded-t-[26px] border border-solid border-b-0 text-foreground sm:rounded-[28px] sm:border-b",
+              entry.href === "/story"
+                ? "border-foreground/15 bg-popover shadow-[0_-2px_0_#ffffff08,0_-10px_40px_#0005]"
+                : "border-[color-mix(in_srgb,var(--brand)_40%,var(--border))] bg-card shadow-[0_-2px_0_color-mix(in_srgb,var(--brand)_20%,transparent),0_-10px_40px_#0005]",
+            )}
+          >
+            <div
+              className={cn(
+                "relative flex min-h-[60px] shrink-0 items-center justify-center border-0 border-b border-solid px-[58px] py-2.5 text-center text-sm font-medium sm:min-h-[66px] sm:text-base",
+                entry.href === "/story"
+                  ? "border-foreground/10 bg-[color-mix(in_srgb,var(--popover)_94%,var(--foreground))]"
+                  : "border-border bg-[color-mix(in_srgb,var(--card)_80%,var(--secondary))]",
+              )}
+            >
+              <Sheet.Trigger
+                action="dismiss"
+                className="absolute left-[14px] grid size-[42px] cursor-pointer place-items-center rounded-full border-0 bg-transparent text-brand hover:bg-secondary"
+                aria-label={`Close ${entry.title}`}
+              >
+                <svg
+                  className="size-6 stroke-current stroke-[1.8]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </Sheet.Trigger>
+              <Sheet.Title className="m-0 text-sm leading-normal font-medium tracking-normal sm:text-base">
+                {entry.title}
+              </Sheet.Title>
+              <Sheet.Description className="sr-only">
+                {entry.description}
+              </Sheet.Description>
+            </div>
+            <Scroll.Root className="flex min-h-0 flex-1">
+              <Scroll.View data-sheet-scroll className="h-full min-h-0 w-full">
+                <Scroll.Content className="w-full">
+                  {entry.children}
+                </Scroll.Content>
+              </Scroll.View>
+            </Scroll.Root>
+          </div>
+        </Sheet.Content>
+      </Sheet.View>
+    </Sheet.Portal>
+  );
 }
