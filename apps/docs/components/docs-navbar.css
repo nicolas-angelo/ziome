@@ -14,16 +14,17 @@ body:has([data-blume-header]) {
   gap: 8px;
 }
 
+.docs-navbar-leading .menu-glyph {
+  --menu-top-stroke-offset: 0px;
+}
+
 .docs-navbar-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--primary);
-  color: var(--primary-foreground);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -31,15 +32,12 @@ body:has([data-blume-header]) {
   cursor: pointer;
 }
 
-.docs-navbar-action:hover {
-  background: color-mix(in srgb, var(--primary) 88%, white);
-}
-
 .docs-navbar-action[hidden] {
   display: none;
 }
 
 [data-docs-sign-out] .docs-navbar-action {
+  border: 1px solid var(--border);
   background: var(--secondary);
   color: var(--foreground);
 }

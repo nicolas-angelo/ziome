@@ -336,7 +336,7 @@
     height: 2.5px;
   }
   .menu-glyph > span:nth-child(1) {
-    left: 12px;
+    left: var(--menu-top-stroke-offset, 12px);
     width: 14px;
   }
   .menu-glyph > span:nth-child(2) {
@@ -349,7 +349,7 @@
   }
   .site-header[data-menu-open="true"] .menu-glyph > span:nth-child(1) {
     width: 26px;
-    transform: translate(-12px, 8px) rotate(45deg);
+    transform: translate(calc(-1 * var(--menu-top-stroke-offset, 12px)), 8px) rotate(45deg);
   }
 }
 
@@ -438,6 +438,7 @@
   outline-offset: 2px;
 }
 .nav-account-actions a.nav-access,
+.site-nav a.nav-access,
 .zonos-account-page .account-submit {
   font-size: 14px;
   position: relative;
