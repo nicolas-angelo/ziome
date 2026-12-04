@@ -115,6 +115,10 @@ body {
   background-repeat: no-repeat;
 }
 
+.prose [data-slot="inline-snippet"] code {
+  background: transparent;
+}
+
 @media (width < 64rem) {
   [data-blume-nav-drawer] {
     background-color: #090909;
@@ -124,9 +128,4 @@ body {
     background-repeat: no-repeat;
     border-inline-end-color: #333;
   }
-}
-
-blume-tabs[data-sync-key="package-manager"] [data-blume-tablist] {
-  gap: 4px;
-  padding: 8px 12px;
 }

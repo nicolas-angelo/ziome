@@ -31,6 +31,11 @@
   --syntax-property: #cbd7e4;
   --syntax-string: #9befce;
   --syntax-comment: #a1a1aa;
+  --command-background: #0a0a0a;
+  --command-border: #292929;
+  --command-tab: #262626;
+  --command-foreground: #e6e6e6;
+  --command-muted: #9a9a9a;
   --chart-1: var(--primary);
   --chart-2: #6ec4dc;
   --chart-3: #91a9e6;
@@ -86,7 +91,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:is([data-slot="tabbed-snippet"], blume-tabs[data-sync-key="package-manager"]) [role="tab"] {
+[data-slot="tabbed-snippet"] [role="tab"] {
   margin: 0;
   cursor: pointer;
   padding: 6px 13px;
@@ -101,25 +106,25 @@
   transition: color 150ms, background-color 150ms;
 }
 
-:is([data-slot="tabbed-snippet"], blume-tabs[data-sync-key="package-manager"]) [role="tab"]:is(:hover, [aria-selected="true"]) {
+[data-slot="tabbed-snippet"] [role="tab"]:is(:hover, [aria-selected="true"]) {
   background: var(--secondary);
   color: var(--foreground);
 }
 
-:is([data-slot="tabbed-snippet"], blume-tabs[data-sync-key="package-manager"]) [role="tab"]:focus-visible {
+[data-slot="tabbed-snippet"] [role="tab"]:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 
 @media (min-width: 640px) {
-  :is([data-slot="tabbed-snippet"], blume-tabs[data-sync-key="package-manager"]) [role="tab"] {
+  [data-slot="tabbed-snippet"] [role="tab"] {
     padding: 7px 15px;
     font-size: 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is([data-slot="tabbed-snippet"], blume-tabs[data-sync-key="package-manager"]) [role="tab"] {
+  [data-slot="tabbed-snippet"] [role="tab"] {
     transition: none;
   }
 }

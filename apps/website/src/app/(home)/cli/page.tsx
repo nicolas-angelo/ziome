@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { PageArrival, PageLink } from "@/app/components/page-link";
 import { SectionHeading } from "@/app/components/section-heading";
 import { Eyebrow, HomeHeroHeading, Lead } from "@/app/components/typography";
-import { AnimatedCopyButton } from "@/components/animated-copy-button";
+import { AnimatedCopyButton } from "@zonos/ui/components/animated-copy-button";
+import { ShellCommand } from "@zonos/ui/components/shell-command";
 import { DarkSection } from "@/components/dark-section";
 import { socialImage } from "@/lib/social-image";
 import styles from "./page.module.css";
@@ -62,21 +63,6 @@ const operations = [
     description: "See the objectives assigned to an agent.",
   },
 ];
-
-function ShellCommand({ command }: { command: string }) {
-  return (
-    <code>
-      {command.split(" ").map((word, index) => (
-        <span
-          key={`${word}-${index}`}
-          data-syntax={index === 0 ? "command" : word.startsWith("--") ? "option" : undefined}
-        >
-          {index > 0 && " "}{word}
-        </span>
-      ))}
-    </code>
-  );
-}
 
 function QuickstartLink() {
   return (

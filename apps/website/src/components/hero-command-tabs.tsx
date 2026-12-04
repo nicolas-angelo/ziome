@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { InlineSnippet } from "./code-snippet";
+import { InlineSnippet } from "@zonos/ui/components/code-snippet";
 import styles from "./hero-command-tabs.module.css";
 import { PromptCopier } from "./prompt-copier";
 

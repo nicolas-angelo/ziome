@@ -4,11 +4,6 @@
  */
 html[data-site-theme="microsite"] {
   /* Shared semantic palette, also exposed through Tailwind utilities. */
-  --command-background: #0a0a0a;
-  --command-border: #292929;
-  --command-tab: #262626;
-  --command-foreground: #e6e6e6;
-  --command-muted: #9a9a9a;
   --background: hsla(156, 33.3333%, 2.9412%, 1);
   --foreground: hsla(154.2857, 17.0732%, 91.9608%, 1);
   --card: hsla(156.9231, 35.1351%, 7.2549%, 1);

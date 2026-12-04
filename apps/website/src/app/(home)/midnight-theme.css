@@ -17,11 +17,6 @@ html[data-site-theme="home"] {
   --hero-ambient-strength: 0%;
   --stack-ambient-strength: 0%;
   /* Shared semantic palette, also exposed through Tailwind utilities. */
-  --command-background: #0a0a0a;
-  --command-border: #292929;
-  --command-tab: #262626;
-  --command-foreground: #e6e6e6;
-  --command-muted: #9a9a9a;
   --rune-etch-edge: color-mix(
     in srgb,
     var(--rune-energy) 55%,

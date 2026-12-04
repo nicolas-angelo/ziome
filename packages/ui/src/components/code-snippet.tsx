@@ -10,20 +10,26 @@ import {
 } from "react";
 import { cn } from "@zonos/ui/lib/utils";
 import { AnimatedCopyButton } from "./animated-copy-button";
+import { ShellCommand } from "./shell-command";
 
 const snippetTheme =
   "[--background:var(--command-background)] [--card:var(--command-background)] [--border:var(--command-border)] [--secondary:var(--command-tab)] [--foreground:var(--command-foreground)] [--muted-foreground:var(--command-muted)] [color-scheme:dark]";
+
+const commandClassName =
+  "min-w-0 flex-1 overflow-x-auto py-[3px] font-mono text-[13px] leading-normal font-semibold whitespace-nowrap text-[var(--foreground)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:text-sm";
 
 export type InlineSnippetProps = ComponentProps<"div"> & {
   command: string;
   prompt?: ReactNode;
   copy?: boolean;
+  highlight?: boolean;
 };
 
 export function InlineSnippet({
   command,
   prompt = "$",
   copy = true,
+  highlight = false,
   className,
   ...props
 }: InlineSnippetProps) {
@@ -45,9 +51,11 @@ export function InlineSnippet({
           {prompt}
         </span>
       )}
-      <code className="min-w-0 flex-1 overflow-x-auto py-[3px] font-mono text-[13px] leading-normal font-semibold whitespace-nowrap text-[var(--foreground)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:text-sm">
-        {command}
-      </code>
+      {highlight ? (
+        <ShellCommand command={command} className={commandClassName} />
+      ) : (
+        <code className={commandClassName}>{command}</code>
+      )}
       {copy && <AnimatedCopyButton key={command} text={command} />}
     </div>
   );
@@ -160,7 +168,7 @@ export function TabbedSnippet({
         role="tabpanel"
         aria-labelledby={`${id}-${active.id}`}
       >
-        <InlineSnippet command={active.command} />
+        <InlineSnippet command={active.command} highlight />
       </div>
     </div>
   );

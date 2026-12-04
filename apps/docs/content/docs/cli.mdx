@@ -9,36 +9,19 @@ Use the Zonos CLI to scaffold a project, link it to a Zonos Cloud workspace, and
 
 Install the CLI with your package manager.
 
-<Tabs hash={false} syncKey="package-manager">
-  <Tab title="bun">
-
-```sh
-bun install zonos
-```
-
-  </Tab>
-  <Tab title="npm">
-
-```sh
-npm install zonos
-```
-
-  </Tab>
-  <Tab title="pnpm">
-
-```sh
-pnpm add zonos
-```
-
-  </Tab>
-  <Tab title="yarn">
-
-```sh
-yarn add zonos
-```
-
-  </Tab>
-</Tabs>
+<TabbedSnippet
+  defaultValue="bun"
+  label="Package manager"
+  configuration={{
+    type: "custom",
+    options: [
+      { id: "bun", label: "bun", command: "bun install zonos" },
+      { id: "npm", label: "npm", command: "npm install zonos" },
+      { id: "pnpm", label: "pnpm", command: "pnpm add zonos" },
+      { id: "yarn", label: "yarn", command: "yarn add zonos" },
+    ],
+  }}
+/>
 
 For the cloud steps, you’ll also need a Zonos Cloud account.
 
