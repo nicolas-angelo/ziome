@@ -1,14 +1,17 @@
 {
-  "name": "@zonos/docs",
+  "name": "docs",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.4",
-  "engines": { "node": ">=22.19.0" },
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
     "dev": "blume dev --port 3001",
     "build": "blume build",
     "build:origin": "blume build && node scripts/stage-origin.mjs",
     "preview": "blume preview"
   },
-  "dependencies": { "blume": "^2.0.0" }
+  "dependencies": {
+    "blume": "^2.0.0"
+  }
 }
