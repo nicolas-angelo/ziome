@@ -1,0 +1,20 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "website#build": {
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "env": ["DOCS_ORIGIN", "NEXT_PUBLIC_*", "CLERK_*"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+    },
+    "docs#build": {
+      "env": ["NEXT_PUBLIC_SITE_URL"],
+      "outputs": ["dist/**", "out/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["DOCS_ORIGIN", "NEXT_PUBLIC_*", "CLERK_*"]
+    },
+    "lint": {}
+  }
+}

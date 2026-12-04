@@ -1,4 +1,4 @@
 {
   "installCommand": "bun install --frozen-lockfile",
-  "buildCommand": "bun run build"
+  "buildCommand": "bunx turbo run build --filter=website"
 }

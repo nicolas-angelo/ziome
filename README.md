@@ -1,15 +1,25 @@
-# Astros Labs
+# Zonos
 
-Next.js App Router conversion of the supplied Astros Labs website, scaffolded with `create-next-app` using TypeScript and Biome.
+The Next.js website and Blume docs share a Bun workspace and a root lockfile.
 
 ## Development
 
-```sh
-bun install
-bun run dev
-```
+Run `bun install --frozen-lockfile` at the repository root, then `bun run dev`.
+Open the website at http://localhost:3000 and the docs at http://localhost:3000/docs.
 
-Open http://localhost:3000. Use `bun run build` and `bun run start` for production. Bun is the package manager; commit `bun.lock` with dependency changes. Production builds use Turbopack.
+`bun run build` builds both apps. To build one, use `bun run build --filter=website`
+or `bun run build --filter=docs`. Website environment files belong in `apps/website`.
+
+## Deployment
+
+Use separate Vercel projects with root directories `apps/website` and `apps/docs`.
+Enable skipping unaffected projects on both. Set `DOCS_ORIGIN` on the website to the
+docs deployment origin and `NEXT_PUBLIC_SITE_URL` on the docs project to the public
+website origin. The website forwards `/docs` and its assets to the docs project.
+
+## Website
+
+Paths below are relative to `apps/website` unless specified otherwise.
 
 The homepage at `/` introduces Zonos with the awakened-core hero. The original complete landing page lives at `/story`. Both share the persistent navbar, footer, and floating menu. There is no `/intro` route.
 
@@ -37,8 +47,8 @@ To add a new colorway, replace the import in the appropriate group layout and re
 ## MDX content
 
 Application code lives in `src/`; static assets remain in `public/`, and authored
-content remains at the repository root in `content/`. Sector metadata and article
-bodies are in `content/sectors/**/*.mdx`. See [the content authoring guide](content/README.md)
+content remains in the website workspace under `content/`. Sector metadata and article
+bodies are in `content/sectors/**/*.mdx`. See [the content authoring guide](apps/website/content/README.md)
 for the sector frontmatter template, folder-based parser selection, and shared or
 per-template MDX component overrides.
 

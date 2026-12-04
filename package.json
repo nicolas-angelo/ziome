@@ -4,5 +4,16 @@
   "packageManager": "bun@1.4.4",
   "workspaces": [
     "apps/*"
-  ]
+  ],
+  "devDependencies": {
+    "turbo": "2.11.13"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "bun run --cwd apps/website start",
+    "lint": "turbo run lint",
+    "lint:fix": "bun run --cwd apps/website lint:fix",
+    "format": "bun run --cwd apps/website format"
+  }
 }
