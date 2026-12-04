@@ -21,7 +21,15 @@ import { ZonosIcon } from "@/components/icons/zonos";
 import { BentoCard, BentoGrid } from "@/components/ui/bento";
 import { useVisibleAnimation } from "./use-visible-animation";
 
-const capabilityCopyClass = "capability-copy relative z-[1] px-[var(--card-padding)] pb-[var(--card-padding)] first:pt-[var(--card-padding)] first:pb-0";
+const capabilityCopyClass = [
+  "capability-copy relative z-[1] px-[var(--card-padding)] pb-[var(--card-padding)] first:pt-[var(--card-padding)] first:pb-0",
+  "[&>h3]:m-0 [&>h3]:text-[19px]/[1.3] [&>h3]:font-semibold [&>h3]:tracking-[-0.45px] [&>h3]:text-[#292e37]",
+  "[&>p]:mx-0 [&>p]:mt-[11px] [&>p]:mb-0 [&>p]:max-w-[390px] [&>p]:text-[14px]/[1.65] [&>p]:font-[450] [&>p]:text-[#626c76]",
+  "[@media(max-width:640px)]:[&>h3]:text-[18px] [@media(max-width:640px)]:[&>p]:mt-[9px]",
+].join(" ");
+const capabilityCardClass =
+  "capability-card isolate flex min-h-[370px] flex-col p-0 [@media(max-width:640px)]:min-h-0 [@media(max-width:640px)]:rounded-[17px] [@media(max-width:640px)]:[grid-column:1]";
+const halfWidthCard = "[@media(min-width:641px)_and_(max-width:950px)]:[grid-column:span_6]";
 
 const goalEvents = [
   {
@@ -343,8 +351,8 @@ function PaymentsVisual() {
 
 export function CapabilityBento() {
   return (
-    <BentoGrid className="capability-grid mt-[54px] grid-cols-12 gap-[18px]">
-      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-inbox col-span-7">
+    <BentoGrid className="capability-grid mt-[54px] grid-cols-12 gap-[18px] [@media(max-width:640px)]:mt-9 [@media(max-width:640px)]:gap-[14px] [@media(max-width:640px)]:[grid-template-columns:1fr]">
+      <BentoCard className={`${capabilityCardClass} ${halfWidthCard} col-span-7`}>
         <div className={capabilityCopyClass}>
           <h3>Portable Identity</h3>
           <p>
@@ -356,7 +364,7 @@ export function CapabilityBento() {
           <InboxVisual />
         </div>
       </BentoCard>
-      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-context col-span-5">
+      <BentoCard className={`${capabilityCardClass} ${halfWidthCard} capability-context col-span-5`}>
         <div className="capability-card-artwork grid min-w-0 flex-1 items-center">
           <MemoryVisual />
         </div>
@@ -368,7 +376,7 @@ export function CapabilityBento() {
           </p>
         </div>
       </BentoCard>
-      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-resources col-span-4">
+      <BentoCard className={`${capabilityCardClass} ${halfWidthCard} capability-resources col-span-4`}>
         <div className="capability-card-artwork grid min-w-0 flex-1 items-center">
           <ConnectionsVisual />
         </div>
@@ -380,7 +388,7 @@ export function CapabilityBento() {
           </p>
         </div>
       </BentoCard>
-      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-environments col-span-4">
+      <BentoCard className={`${capabilityCardClass} ${halfWidthCard} capability-environments col-span-4`}>
         <div className={capabilityCopyClass}>
           <h3>Spending Authority</h3>
           <p>
@@ -392,7 +400,7 @@ export function CapabilityBento() {
           <PaymentsVisual />
         </div>
       </BentoCard>
-      <BentoCard className="capability-card flex min-h-[370px] flex-col isolate p-0 capability-objectives col-span-4">
+      <BentoCard className={`${capabilityCardClass} capability-objectives col-span-4 [@media(min-width:641px)_and_(max-width:950px)]:[grid-column:span_12]`}>
         <div className={capabilityCopyClass}>
           <h3>Guiding Priorities</h3>
           <p>

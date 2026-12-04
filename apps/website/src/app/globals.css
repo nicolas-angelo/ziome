@@ -72,74 +72,11 @@
     isolation: isolate;
     container-type: size;
   }
-  .electric-border__canvas {
-    position: absolute;
-    z-index: 1;
-    display: block;
-    pointer-events: none;
-  }
-  .hero-sigil-halo {
-    filter: blur(5px);
-    opacity: 0.5;
-  }
-  .hero-sigil-etch {
-    filter: drop-shadow(0 0 2px var(--rune-energy));
-  }
-  .hero-sigil-highlight {
-    opacity: 0.85;
-  }
   @media (max-width: 640px) {
     .runic-sphere {
       flex-basis: 340px;
       min-height: 320px;
       margin-top: 8px;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .runic-sphere[data-ready="true"] .hero-sigil-etch {
-      animation: hero-etch-pulse 6s ease-in-out infinite;
-      animation-play-state: paused;
-    }
-    .runic-sphere[data-in-view="true"] .hero-sigil-etch {
-      animation-play-state: running;
-    }
-    .runic-sphere[data-ready="true"] .hero-sigil-halo {
-      animation: hero-halo-breathe 6s ease-in-out infinite;
-      animation-play-state: paused;
-    }
-    .runic-sphere[data-in-view="true"] .hero-sigil-halo {
-      animation-play-state: running;
-    }
-  }
-  @keyframes hero-etch-pulse {
-    0%,
-    100% {
-      stroke: var(--rune-etch-edge);
-      filter: drop-shadow(0 0 1.6px var(--rune-energy));
-    }
-    50% {
-      stroke: var(--rune-light);
-      filter: drop-shadow(0 0 5px var(--rune-energy)) brightness(1.12);
-    }
-  }
-  @keyframes hero-sigil-breathe {
-    0%,
-    100% {
-      transform: scale(0.99);
-    }
-    50% {
-      transform: scale(1.015);
-    }
-  }
-  @keyframes hero-halo-breathe {
-    0%,
-    100% {
-      opacity: 0.3;
-      filter: blur(4px);
-    }
-    50% {
-      opacity: 0.65;
-      filter: blur(7px);
     }
   }
   h1,
@@ -226,28 +163,6 @@
     margin: 6px 0 0 -6px;
     letter-spacing: 0;
   }
-  .nav-coordinate {
-    font: 7px var(--mono);
-    letter-spacing: 1.5px;
-    color: var(--nav-coordinate-text);
-  }
-  .nav-enter {
-    border: 1px solid var(--nav-enter-border);
-    border-radius: 11px;
-    padding: 13px 17px;
-    font-size: 11px;
-    transition:
-      border-color 0.2s,
-      background 0.2s;
-  }
-  .nav-enter span {
-    color: var(--green);
-    margin-left: 25px;
-  }
-  .nav-enter:hover {
-    border-color: var(--green);
-    background: color-mix(in srgb, var(--primary) 3.5294%, transparent);
-  }
   .eyebrow {
     font: 8px var(--mono);
     letter-spacing: 1.9px;
@@ -267,58 +182,9 @@
   h1 em {
     color: var(--h1-text);
   }
-  .hero-glyph {
-    position: absolute;
-    left: 50%;
-    top: 79%;
-    transform: translate(-50%, -50%);
-    height: 57px;
-    width: 40px;
-    display: grid;
-    place-items: center;
-    filter: drop-shadow(
-      0 0 23px color-mix(in srgb, var(--primary) 33.3333%, transparent)
-    );
-  }
-  .hero-glyph img {
-    height: 57px;
-    width: 29px;
-  }
   .awakening {
     padding-top: 0;
     padding-bottom: 80px;
-  }
-  .thread-sculpture {
-    width: 100%;
-    height: 440px;
-    position: relative;
-    display: grid;
-    place-items: center;
-  }
-  .thread-sculpture svg {
-    width: 100%;
-    height: 100%;
-    max-width: 430px;
-    filter: drop-shadow(
-      0 0 14px color-mix(in srgb, var(--primary) 6.6667%, transparent)
-    );
-  }
-  .sculpture-label {
-    position: absolute;
-    left: 50%;
-    bottom: -5px;
-    transform: translateX(-50%);
-    font: 6px var(--mono);
-    letter-spacing: 1.8px;
-    color: var(--sculpture-label-text);
-    white-space: nowrap;
-  }
-  .small-principle {
-    font: 6px var(--mono);
-    letter-spacing: 1.4px;
-    color: var(--small-principle-text);
-    display: block;
-    margin-top: 35px;
   }
   .world {
     padding-bottom: 70px;
@@ -339,34 +205,6 @@
     width: 100%;
     height: 100%;
   }
-  .portal-glyph {
-    position: absolute;
-    top: 49%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90px;
-    height: 120px;
-    display: grid;
-    place-items: center;
-    filter: drop-shadow(
-      0 0 28px color-mix(in srgb, var(--primary) 26.6667%, transparent)
-    );
-    animation: portal-breathe 7s ease-in-out infinite;
-  }
-  .portal-glyph img {
-    height: 85px;
-    width: 43px;
-  }
-  .portal-inscription {
-    position: absolute;
-    bottom: 5%;
-    left: 50%;
-    transform: translateX(-50%);
-    font: 6px var(--mono);
-    letter-spacing: 2px;
-    white-space: nowrap;
-    color: var(--portal-inscription-text);
-  }
   .human {
     min-height: 760px;
     display: flex;
@@ -376,163 +214,6 @@
     isolation: isolate;
     border-top: 1px solid var(--line);
     overflow: hidden;
-  }
-  .human-copy {
-    position: relative;
-    z-index: 1;
-    padding: 40px 20px;
-  }
-  .human-copy .eyebrow {
-    font-size: 7px;
-    margin-bottom: 35px;
-  }
-  .human-copy h2 {
-    font-size: clamp(43px, 5.6vw, 77px);
-    line-height: 1.12;
-    letter-spacing: -3px;
-  }
-  .human-copy h2 em {
-    color: var(--human-copy-text);
-  }
-  .human-copy > p:not(.eyebrow) {
-    font-size: 15px;
-    line-height: 1.9;
-    color: var(--human-copy-text-2);
-    margin-top: 30px;
-  }
-  .human-orbit {
-    position: absolute;
-    width: 100%;
-    max-width: 1200px;
-    top: 53%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: -1;
-    opacity: 0.55;
-  }
-  .human-orbit svg {
-    width: 100%;
-    height: auto;
-  }
-  .orbit-you,
-  .orbit-agent {
-    position: absolute;
-    font: 6px var(--mono);
-    letter-spacing: 1.3px;
-    color: var(--orbit-you-text);
-    top: 58%;
-  }
-  .orbit-you {
-    left: 26%;
-  }
-  .orbit-agent {
-    right: 23%;
-    color: var(--green);
-  }
-  .human-copy {
-    background: radial-gradient(
-      ellipse,
-      var(--background) 25%,
-      color-mix(in srgb, var(--background) 86.6667%, transparent) 55%,
-      transparent 75%
-    );
-  }
-  .enter {
-    padding-bottom: 100px;
-    text-align: center;
-    min-height: 800px;
-  }
-  .enter-inner {
-    padding-top: 100px;
-  }
-  .enter-mark {
-    height: 65px;
-    width: 33px;
-    filter: drop-shadow(
-      0 0 26px color-mix(in srgb, var(--primary) 33.3333%, transparent)
-    );
-    margin-bottom: 28px;
-  }
-  .enter .eyebrow {
-    font-size: 7px;
-    letter-spacing: 3px;
-    margin-bottom: 24px;
-  }
-  .enter h2 {
-    font-size: clamp(60px, 6.9vw, 95px);
-    letter-spacing: -4px;
-    line-height: 1.03;
-    margin-bottom: 28px;
-  }
-  .enter h2 em {
-    color: var(--enter-text);
-  }
-  .enter-inner > p:not(.eyebrow) {
-    font-size: 14px;
-    line-height: 1.9;
-    color: var(--enter-inner-text);
-    margin-bottom: 31px;
-  }
-  .signup-command {
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 17px;
-    width: 360px;
-    max-width: 100%;
-    padding: 20px 22px;
-    border-radius: 12px;
-    border: 1px solid var(--signup-command-border);
-    background: linear-gradient(
-      110deg,
-      var(--signup-command-background),
-      var(--signup-command-background-2)
-    );
-    cursor: pointer;
-    transition:
-      border-color 0.2s,
-      background 0.2s;
-    box-shadow: 0 0 50px color-mix(in srgb, var(--primary) 1.5686%, transparent);
-  }
-  .signup-command:hover {
-    border-color: var(--green);
-    background: var(--signup-command-background-3);
-  }
-  .command-dollar {
-    color: var(--green);
-    font: 15px var(--mono);
-  }
-  .signup-command code {
-    font: 14px var(--mono);
-    color: var(--signup-command-text);
-    user-select: all;
-  }
-  .copy-label {
-    font: 7px var(--mono);
-    letter-spacing: 1px;
-    color: var(--copy-label-text);
-    white-space: nowrap;
-  }
-  .copy-label b {
-    font-size: 17px;
-    font-weight: 400;
-    margin-left: 5px;
-  }
-  .copy-status {
-    display: block;
-    min-height: 31px;
-    padding-top: 12px;
-    font: 9px var(--mono);
-    color: var(--copy-status-text);
-    line-height: 1.7;
-  }
-  .signup-note {
-    font: 6px var(--mono);
-    letter-spacing: 1.4px;
-    color: var(--signup-note-text);
-    display: block;
-    margin-top: 5px;
   }
   footer {
     margin: 0 5%;
@@ -559,27 +240,6 @@
   footer a:hover {
     color: var(--green);
   }
-  .reveal {
-    transition:
-      opacity 1s ease,
-      transform 1s ease;
-  }
-  .reveal.pending {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: none;
-  }
-  @keyframes portal-breathe {
-    50% {
-      filter: drop-shadow(
-        0 0 40px color-mix(in srgb, var(--primary) 46.6667%, transparent)
-      );
-      opacity: 0.8;
-    }
-  }
   @media (min-width: 1600px) {
     footer {
       max-width: 1440px;
@@ -591,36 +251,8 @@
     }
   }
   @media (max-width: 1000px) {
-    .thread-sculpture {
-      height: 390px;
-    }
-    .portal-glyph img {
-      height: 65px;
-      width: 33px;
-    }
-    .portal-inscription {
-      font-size: 5px;
-      letter-spacing: 1.3px;
-    }
     .human {
       min-height: 700px;
-    }
-    .human-copy h2 {
-      font-size: 60px;
-      letter-spacing: -2.5px;
-    }
-    .human-copy > p:not(.eyebrow) {
-      font-size: 13px;
-    }
-    .enter {
-      min-height: 760px;
-    }
-    .nav-coordinate {
-      font-size: 6px;
-      letter-spacing: 1px;
-    }
-    .field-coordinate {
-      font-size: 6px;
     }
   }
   @media (max-width: 640px) {
@@ -637,47 +269,8 @@
       height: 27px;
       width: 14px;
     }
-    .nav-coordinate {
-      display: none;
-    }
-    .nav-enter {
-      font-size: 10px;
-      padding: 11px 13px;
-    }
-    .nav-enter span {
-      margin-left: 15px;
-    }
-    .hero-glyph {
-      top: 78%;
-      height: 46px;
-      width: 25px;
-    }
-    .hero-glyph img {
-      height: 46px;
-      width: 24px;
-    }
-    .field-coordinate {
-      font-size: 5px;
-      max-width: 100px;
-      line-height: 1.8;
-      text-align: right;
-    }
     .awakening {
       padding-bottom: 70px;
-    }
-    .thread-sculpture {
-      height: 260px;
-      width: 80%;
-      max-width: 300px;
-      order: 1;
-    }
-    .small-principle {
-      font-size: 5px;
-      letter-spacing: 1px;
-      margin-top: 29px;
-    }
-    .sculpture-label {
-      font-size: 5px;
     }
     .world {
       padding-bottom: 60px;
@@ -686,102 +279,9 @@
       max-width: 440px;
       margin-top: 20px;
     }
-    .portal-glyph img {
-      height: 68px;
-      width: 35px;
-    }
-    .portal-inscription {
-      font-size: 5px;
-      bottom: 3%;
-    }
     .human {
       min-height: 630px;
       margin-inline: 0;
-    }
-    .human-copy {
-      padding-inline: 6%;
-      width: 100%;
-    }
-    .human-copy .eyebrow {
-      font-size: 6px;
-      letter-spacing: 1.2px;
-      margin-bottom: 27px;
-    }
-    .human-copy h2 {
-      font-size: clamp(32px, 7.4vw, 45px);
-      letter-spacing: -1.7px;
-      line-height: 1.2;
-    }
-    .human-copy > p:not(.eyebrow) {
-      font-size: 13px;
-      margin-top: 27px;
-    }
-    .human-orbit {
-      width: 180%;
-      opacity: 0.4;
-      top: 57%;
-    }
-    .orbit-you,
-    .orbit-agent {
-      font-size: 4px;
-      top: 62%;
-    }
-    .orbit-you {
-      left: 26%;
-    }
-    .orbit-agent {
-      right: 24%;
-    }
-    .enter {
-      min-height: 730px;
-      padding-bottom: 70px;
-    }
-    .enter-inner {
-      padding-top: 75px;
-    }
-    .enter-mark {
-      height: 54px;
-      width: 27px;
-      margin-bottom: 26px;
-    }
-    .enter .eyebrow {
-      font-size: 6px;
-      letter-spacing: 2px;
-    }
-    .enter h2 {
-      font-size: clamp(49px, 10.5vw, 64px);
-      letter-spacing: -2.5px;
-      margin-bottom: 25px;
-    }
-    .enter-inner > p:not(.eyebrow) {
-      font-size: 12px;
-      line-height: 1.9;
-    }
-    .signup-command {
-      width: 335px;
-      padding: 19px 15px;
-      gap: 10px;
-      border-radius: 11px;
-    }
-    .signup-command code {
-      font-size: 13px;
-    }
-    .command-dollar {
-      font-size: 14px;
-    }
-    .copy-label {
-      font-size: 6px;
-      letter-spacing: 0.6px;
-    }
-    .copy-label b {
-      font-size: 16px;
-    }
-    .copy-status {
-      font-size: 8px;
-    }
-    .signup-note {
-      font-size: 5px;
-      letter-spacing: 1px;
     }
     footer {
       margin-inline: 6%;
@@ -808,291 +308,10 @@
     html {
       scroll-behavior: auto;
     }
-    .portal-glyph {
-      animation: none;
-    }
-    .thread-particle {
-      display: none;
-    }
-    .reveal {
-      transition: none;
-    }
-    .reveal.pending {
-      opacity: 1;
-      transform: none;
-    }
   }
   /* Astros Labs: philosophy, principles, and explorations. */
-  .brand .labs-word {
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: -0.4px;
-    color: var(--brand-text);
-    align-self: center;
-    margin-left: -3px;
-  }
-  .nav-enter {
-    font-size: 10px;
-  }
-  .hero-glyph {
-    top: 78%;
-  }
-  .philosophy {
-    padding-bottom: 90px;
-  }
-  .philosophy-intro {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    align-items: center;
-    gap: 70px;
-    padding: 100px 0 75px;
-    min-height: 650px;
-  }
-  .origin-art {
-    position: relative;
-    aspect-ratio: 400 / 420;
-    width: 100%;
-    max-width: 440px;
-    margin: auto;
-  }
-  .origin-orbits {
-    position: absolute;
-    inset: 0;
-  }
-  .origin-orbits svg {
-    width: 100%;
-    height: 100%;
-  }
-  .origin-letter {
-    position: absolute;
-    top: 47%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    filter: drop-shadow(
-      0 0 30px color-mix(in srgb, var(--primary) 26.6667%, transparent)
-    );
-  }
-  .origin-letter img {
-    height: 107px;
-    width: 54px;
-  }
-  .origin-caption {
-    position: absolute;
-    bottom: 9%;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .origin-caption > span {
-    font:
-      27px Georgia,
-      serif;
-    color: var(--origin-caption-text);
-  }
-  .origin-caption small {
-    font: 6px var(--mono);
-    letter-spacing: 1.4px;
-    color: var(--origin-caption-text-2);
-    white-space: nowrap;
-  }
-  .philosophy-copy .eyebrow {
-    font-size: 7px;
-  }
-  .philosophy-copy h2 {
-    font-size: clamp(39px, 4.2vw, 60px);
-    line-height: 1.08;
-    letter-spacing: -2.3px;
-    margin-bottom: 30px;
-  }
-  .philosophy-copy h2 em {
-    color: var(--primary);
-  }
-  .philosophy-copy > p:not(.eyebrow) {
-    font-size: 13px;
-    line-height: 1.95;
-    max-width: 430px;
-    color: var(--philosophy-copy-text);
-    margin: 22px 0;
-  }
-  .definition-link {
-    color: var(--definition-link-text);
-    border-bottom: 1px solid var(--definition-link-border-bottom);
-    padding-bottom: 2px;
-    font-family: Georgia, serif;
-    font-size: 17px;
-  }
-  .definition-link > span {
-    font-family: var(--font-body);
-    font-size: 12px;
-  }
-  .definition-link:hover {
-    color: var(--green);
-    border-color: var(--green);
-  }
-  .philosophy-copy > .philosophy-principle {
-    color: var(--philosophy-copy-text-2) !important;
-    border-left: 1px solid var(--philosophy-copy-border-left);
-    padding-left: 18px;
-    font-size: 12px !important;
-    margin-top: 28px !important;
-  }
-  .lore-disclosure {
-    border-top: 1px solid var(--lore-disclosure-border-top);
-  }
-  .lore-disclosure:last-child {
-    border-bottom: 1px solid var(--lore-disclosure-border-top);
-  }
-  .lore-disclosure summary {
-    list-style: none;
-    cursor: pointer;
-    display: grid;
-    grid-template-columns: 220px 1fr 24px;
-    gap: 15px;
-    padding: 25px 0;
-    align-items: center;
-  }
-  .lore-disclosure summary::-webkit-details-marker {
-    display: none;
-  }
-  .lore-disclosure summary > span {
-    font: 7px var(--mono);
-    letter-spacing: 1px;
-    color: var(--lore-disclosure-text);
-  }
-  .lore-disclosure summary > b {
-    font-size: 14px;
-    font-weight: 450;
-    letter-spacing: -0.1px;
-    color: var(--lore-disclosure-text-2);
-  }
-  .lore-disclosure summary > i {
-    font-style: normal;
-    color: var(--green);
-    font-size: 21px;
-    line-height: 1;
-    text-align: right;
-    transition: transform 0.3s;
-  }
-  .lore-disclosure[open] summary > i {
-    transform: rotate(45deg);
-  }
-  .lore-disclosure summary:hover > b {
-    color: var(--lore-disclosure-text-3);
-  }
-  .lore-disclosure summary:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: 5px;
-  }
-  .manifesto-body {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 15px;
-    padding: 22px 0 45px;
-  }
-  .manifesto-mark {
-    font:
-      110px Georgia,
-      serif;
-    color: var(--manifesto-mark-text);
-    padding-left: 35px;
-    line-height: 1.1;
-  }
-  .manifesto-text {
-    max-width: 620px;
-  }
-  .manifesto-text p {
-    font-size: 14px;
-    line-height: 1.95;
-    color: var(--manifesto-text-text);
-    margin: 0 0 23px;
-  }
-  .manifesto-text .manifesto-emphasis {
-    font-size: 24px;
-    line-height: 1.6;
-    letter-spacing: -0.5px;
-    color: var(--manifesto-text-text-2);
-    margin-block: 35px;
-  }
-  .manifesto-text .manifesto-final {
-    color: var(--manifesto-text-text-3);
-    margin-top: 35px;
-    margin-bottom: 0;
-  }
-  .greek-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px 50px;
-    padding: 25px 0 35px;
-  }
-  .greek-grid > article {
-    padding: 0 12px 0 0;
-  }
-  .greek-word {
-    font:
-      30px Georgia,
-      serif;
-    display: flex;
-    gap: 15px;
-    align-items: baseline;
-    color: var(--greek-word-text);
-  }
-  .greek-word > small {
-    font: 9px var(--mono);
-    color: var(--greek-word-text-2);
-  }
-  .greek-grid h3 {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--greek-grid-text);
-    margin: 19px 0 12px;
-  }
-  .greek-grid p {
-    font-size: 12px;
-    line-height: 1.9;
-    color: var(--greek-grid-text-2);
-    margin: 0;
-    max-width: 380px;
-  }
-  .greek-grid a {
-    display: inline-block;
-    margin-top: 17px;
-    font: 6px var(--mono);
-    letter-spacing: 1px;
-    color: var(--greek-grid-text-3);
-  }
-  .greek-grid a:hover {
-    color: var(--green);
-  }
-  .inspiration-note {
-    font-size: 11px;
-    line-height: 1.8;
-    color: var(--inspiration-note-text);
-    max-width: 620px;
-    padding-bottom: 30px;
-    margin: 0;
-  }
   .pillars {
     padding-bottom: 100px;
-  }
-  .pillars-heading {
-    text-align: center;
-    margin: 85px 0 25px;
-  }
-  .pillars-heading .eyebrow {
-    font-size: 7px;
-    margin-bottom: 22px;
-  }
-  .pillars-heading h2 {
-    font-size: 57px;
-    margin-bottom: 23px;
-  }
-  .pillars-heading > p:not(.eyebrow) {
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--pillars-heading-text);
   }
   .relic {
     text-align: center;
@@ -1122,75 +341,7 @@
   .projects {
     padding-bottom: 115px;
   }
-  .projects-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 30px;
-    margin: 85px 0 45px;
-  }
-  .projects-heading .eyebrow {
-    font-size: 7px;
-    margin-bottom: 23px;
-  }
-  .projects-heading h2 {
-    font-size: clamp(38px, 4.2vw, 58px);
-    margin: 0;
-  }
-  .projects-heading h2 em {
-    color: var(--projects-heading-text);
-  }
-  .projects-heading > p {
-    font-size: 12px;
-    line-height: 1.9;
-    color: var(--relic-text-2);
-    margin: 0 0 3px;
-  }
-  footer .labs-word {
-    font-size: 13px;
-  }
   @media (max-width: 1000px) {
-    .philosophy-intro {
-      gap: 40px;
-      padding-top: 80px;
-      min-height: 610px;
-    }
-    .philosophy-copy h2 {
-      font-size: 43px;
-      letter-spacing: -1.8px;
-    }
-    .philosophy-copy > p:not(.eyebrow) {
-      font-size: 12px;
-    }
-    .origin-letter img {
-      height: 87px;
-      width: 44px;
-    }
-    .lore-disclosure summary {
-      grid-template-columns: 180px 1fr 20px;
-    }
-    .lore-disclosure summary > b {
-      font-size: 13px;
-    }
-    .lore-disclosure summary > span {
-      font-size: 6px;
-    }
-    .manifesto-body {
-      grid-template-columns: 180px 1fr;
-    }
-    .manifesto-mark {
-      font-size: 90px;
-      padding-left: 25px;
-    }
-    .manifesto-text p {
-      font-size: 13px;
-    }
-    .greek-grid {
-      gap: 30px;
-    }
-    .pillars-heading h2 {
-      font-size: 49px;
-    }
     .relic + .relic:before {
       left: -15px;
     }
@@ -1203,159 +354,10 @@
     .relic p br {
       display: none;
     }
-    .projects-heading > p {
-      font-size: 11px;
-      max-width: 230px;
-    }
-    .projects-heading h2 {
-      font-size: 43px;
-    }
   }
   @media (max-width: 640px) {
-    .brand .labs-word {
-      font-size: 13px;
-      margin-left: -3px;
-    }
-    .nav-enter {
-      font-size: 9px;
-      padding: 11px 12px;
-    }
-    .nav-enter span {
-      margin-left: 9px;
-    }
-    .hero-glyph {
-      top: 77%;
-    }
-    .philosophy {
-      padding-bottom: 60px;
-    }
-    .philosophy-intro {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      padding: 60px 0 40px;
-      gap: 35px;
-    }
-    .philosophy-copy {
-      order: 0;
-    }
-    .origin-art {
-      order: 1;
-      max-width: 270px;
-      width: 80%;
-      margin-top: 0;
-    }
-    .philosophy-copy h2 {
-      font-size: 45px;
-      letter-spacing: -2px;
-      margin-bottom: 27px;
-    }
-    .philosophy-copy .eyebrow {
-      font-size: 6px;
-      letter-spacing: 1.4px;
-      margin-bottom: 25px;
-    }
-    .philosophy-copy > p:not(.eyebrow) {
-      font-size: 13px;
-      line-height: 1.95;
-      max-width: 100%;
-    }
-    .philosophy-copy > .philosophy-principle {
-      font-size: 12px !important;
-    }
-    .origin-letter img {
-      height: 73px;
-      width: 37px;
-    }
-    .origin-caption > span {
-      font-size: 22px;
-    }
-    .origin-caption small {
-      font-size: 5px;
-      letter-spacing: 1px;
-    }
-    .lore-disclosure summary {
-      grid-template-columns: 1fr 18px;
-      gap: 12px;
-      padding: 21px 0;
-    }
-    .lore-disclosure summary > span {
-      grid-column: 1;
-      grid-row: 1;
-      font-size: 5px;
-      letter-spacing: 0.9px;
-    }
-    .lore-disclosure summary > b {
-      grid-column: 1;
-      grid-row: 2;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-    .lore-disclosure summary > i {
-      grid-column: 2;
-      grid-row: 1 / 3;
-      font-size: 23px;
-    }
-    .manifesto-body {
-      display: block;
-      padding: 15px 0 30px;
-    }
-    .manifesto-mark {
-      display: none;
-    }
-    .manifesto-text p {
-      font-size: 16px;
-      line-height: 1.75;
-    }
-    .manifesto-text .manifesto-emphasis {
-      font-size: 23px;
-      margin-block: 30px;
-    }
-    .greek-grid {
-      grid-template-columns: 1fr;
-      gap: 33px;
-      padding: 15px 0 30px;
-    }
-    .greek-grid > article {
-      padding-bottom: 25px;
-      border-bottom: 1px solid var(--greek-grid-border-bottom);
-    }
-    .greek-grid > article:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-    .greek-word {
-      font-size: 29px;
-    }
-    .greek-grid h3 {
-      font-size: 14px;
-    }
-    .greek-grid p {
-      font-size: 16px;
-      line-height: 1.75;
-      max-width: 100%;
-    }
-    .inspiration-note {
-      font-size: 10px;
-      line-height: 1.9;
-    }
     .pillars {
       padding-bottom: 75px;
-    }
-    .pillars-heading {
-      margin-top: 65px;
-    }
-    .pillars-heading .eyebrow {
-      font-size: 6px;
-    }
-    .pillars-heading h2 {
-      font-size: 44px;
-      letter-spacing: -2px;
-    }
-    .pillars-heading > p:not(.eyebrow) {
-      font-size: 12px;
-      max-width: 260px;
-      margin-inline: auto;
     }
     .relic + .relic:before {
       display: none;
@@ -1374,260 +376,7 @@
     .projects {
       padding-bottom: 75px;
     }
-    .projects-heading {
-      display: block;
-      margin: 65px 0 35px;
-    }
-    .projects-heading .eyebrow {
-      font-size: 6px;
-    }
-    .projects-heading h2 {
-      font-size: 41px;
-      letter-spacing: -2px;
-    }
-    .projects-heading > p {
-      font-size: 12px;
-      max-width: 100%;
-      margin-top: 25px;
-    }
-    footer .labs-word {
-      font-size: 12px;
-    }
   }
-  .waitlist-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
-    margin: 6px auto 0;
-    padding: 17px 23px;
-    background: var(--green);
-    border: 1px solid var(--green);
-    border-radius: 11px;
-    color: var(--waitlist-button-text);
-    font-size: 12px;
-    font-weight: 550;
-    min-width: 174px;
-    box-shadow: 0 0 40px color-mix(in srgb, var(--primary) 3.5294%, transparent);
-  }
-  .waitlist-button span {
-    font-size: 19px;
-    line-height: 1;
-  }
-  .waitlist-button:disabled {
-    opacity: 1;
-    cursor: default;
-  }
-  .enter h2 {
-    font-size: clamp(57px, 6.9vw, 95px);
-  }
-  @media (max-width: 640px) {
-    .enter h2 {
-      font-size: clamp(43px, 10.1vw, 61px);
-      letter-spacing: -2.5px;
-    }
-  }
-  /* Keep the celestial chart in its own layout space, clear of all hero copy. */
-  .incoming-signal,
-  .outgoing-signals,
-  .state-dormant,
-  .state-signal,
-  .state-action {
-    animation-duration: 16s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-  }
-  .incoming-signal {
-    opacity: 0;
-    filter: drop-shadow(0 0 4px var(--primary));
-    animation-name: relic-incoming;
-  }
-  .outgoing-signals {
-    opacity: 0;
-    filter: drop-shadow(0 0 4px var(--primary));
-    animation-name: relic-outgoing;
-  }
-  .state-dormant {
-    animation-name: relic-state-dormant;
-  }
-  .state-signal {
-    opacity: 0;
-    animation-name: relic-state-signal;
-  }
-  .state-action {
-    opacity: 0;
-    animation-name: relic-state-action;
-  }
-  @keyframes relic-incoming {
-    0%,
-    25%,
-    43%,
-    100% {
-      opacity: 0;
-    }
-    27%,
-    41% {
-      opacity: 1;
-    }
-  }
-  @keyframes relic-outgoing {
-    0%,
-    49%,
-    75%,
-    100% {
-      opacity: 0;
-    }
-    51%,
-    72% {
-      opacity: 1;
-    }
-  }
-  @keyframes relic-state-dormant {
-    0%,
-    24%,
-    88%,
-    100% {
-      opacity: 1;
-    }
-    27%,
-    84% {
-      opacity: 0;
-    }
-  }
-  @keyframes relic-state-signal {
-    0%,
-    25%,
-    46%,
-    100% {
-      opacity: 0;
-    }
-    28%,
-    42% {
-      opacity: 1;
-    }
-  }
-  @keyframes relic-state-action {
-    0%,
-    45%,
-    87%,
-    100% {
-      opacity: 0;
-    }
-    49%,
-    80% {
-      opacity: 1;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .incoming-signal,
-    .outgoing-signals,
-    .state-signal,
-    .state-action {
-      display: none;
-    }
-    .state-dormant {
-      opacity: 1;
-    }
-  }
-  .wake-stage {
-    display: block;
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    max-width: 540px;
-    height: 470px;
-    min-height: 420px;
-    aspect-ratio: auto;
-    margin: auto;
-    padding: 0;
-    border: 0;
-    border-radius: 18px;
-    background: transparent;
-    color: var(--white);
-    cursor: pointer;
-    text-align: initial;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  .wake-stage canvas {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-  .wake-hint {
-    position: absolute;
-    bottom: 13px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font: 7px var(--mono);
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--wake-hint-text);
-    pointer-events: none;
-    opacity: 0.8;
-  }
-  .wake-stage:hover .wake-hint {
-    color: var(--wake-stage-text);
-  }
-  .wake-stage:focus-visible {
-    outline: 1px solid var(--wake-stage-outline);
-    outline-offset: 6px;
-  }
-  @media (max-width: 1000px) {
-    .wake-stage {
-      height: 460px;
-    }
-  }
-  @media (max-width: 640px) {
-    .wake-stage {
-      width: 100%;
-      max-width: 420px;
-      height: 450px;
-      min-height: 420px;
-    }
-    .wake-hint {
-      font-size: 6px;
-      bottom: 12px;
-      letter-spacing: 1.2px;
-    }
-  }
-  /* Chapters connected by a passage through space, rather than a sidebar. */
-  .engine-plume {
-    transform-origin: 0 12px;
-    animation: flight-engine 1.7s ease-in-out infinite alternate;
-  }
-  @keyframes flight-engine {
-    to {
-      transform: scaleY(0.72);
-      opacity: 0.65;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .engine-plume {
-      animation: none;
-      opacity: 0.5;
-    }
-  }
-  /* Project zero: intelligence taking form. */
-  .agent-archive {
-    padding-top: 140px;
-  }
-  .archive-back {
-    display: block;
-    margin: 0 6% 40px;
-    font: 8px var(--mono);
-    letter-spacing: 1px;
-    color: var(--archive-back-text);
-  }
-
-  /* Four axioms: small, engraved emblems. */
-
-  /* Axioms as collected lore, each with its own seal. */
   /* Sectors: a horizontal expedition through distinct environments. */
   .sectors {
     padding-bottom: 100px;
@@ -1781,22 +530,13 @@
   /* Give chapter transitions room and keep editorial labels readable. */
 
   @media (max-width: 640px) {
-    .eyebrow,
-  .projects-heading .eyebrow {
+    .eyebrow {
       font-size: 11px;
       line-height: 1.7;
       letter-spacing: 1.2px;
       color: var(--eyebrow-text-2);
     }
-    .field-coordinate {
-      max-width: none;
-      font-size: 10px;
-    }
-    .field-coordinate {
-      text-align: right;
-    }
-    .lore-disclosure summary > span,
-  .sector-tag,
+    .sector-tag,
   .sector-status,
   .sector-coordinate,
   .swipe-footer,
@@ -1807,8 +547,7 @@
       line-height: 1.8;
       letter-spacing: 1px;
     }
-    .lore-disclosure summary > span,
-  .sector-tag,
+    .sector-tag,
   .sector-status,
   .swipe-footer,
   footer > span,
@@ -1827,140 +566,6 @@
     }
   }
 
-  /* The hero footer now contains only the centered exploration link. */
-
-  /* Hero supporting copy. */
-
-  /* Keep the exploration cue at the end of the hero, within normal flow. */
-
-  /* Fit the initial mobile viewport, including expanded browser chrome. */
-
-  /* Keep project artwork compact without cropping the illustrations. */
-
-  /* The Harness is the terminal itself, rather than an image of one. */
-  .tui-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px;
-    border-bottom: 1px solid var(--tui-header-border-bottom);
-    background: var(--card);
-  }
-  .tui-brand {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 17px;
-    color: var(--tui-brand-text);
-  }
-  .tui-brand img {
-    width: 12px;
-    height: 25px;
-  }
-  .tui-version {
-    font-size: 10px;
-    color: var(--tui-version-text);
-    margin-left: 3px;
-  }
-  .tui-demo {
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: var(--tui-demo-text);
-  }
-  .tui-session {
-    padding: 0 22px 24px;
-    font-size: 11px;
-    line-height: 1.75;
-    color: var(--greek-word-text);
-    flex: 1;
-  }
-  .tui-prompt {
-    color: var(--tui-prompt-text);
-    margin-bottom: 19px;
-  }
-  .tui-prompt > span:first-child {
-    color: var(--primary);
-    margin-right: 7px;
-  }
-  .tui-cursor {
-    color: var(--primary);
-    animation: tui-blink 1.2s step-end infinite;
-  }
-  .tui-cursor.idle {
-    visibility: hidden;
-  }
-  .tui-event,
-  .tui-line,
-  .tui-reply {
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 0.35s;
-  }
-  .tui-session .shown {
-    visibility: visible;
-    opacity: 1;
-  }
-  .tui-event {
-    padding: 13px;
-    background: var(--tui-event-background);
-    border: 1px solid var(--tui-event-border);
-    border-left: 2px solid var(--tui-event-border-left);
-    margin-bottom: 18px;
-  }
-  .tui-meta {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 3px 10px;
-    font-size: 9px;
-    letter-spacing: 0.4px;
-    color: var(--tui-meta-text);
-  }
-  .tui-event p {
-    margin: 8px 0 3px;
-    line-height: 1.7;
-  }
-  .tui-event b {
-    color: var(--tui-event-text);
-    font-weight: 500;
-  }
-  .tui-muted {
-    color: var(--orbit-you-text);
-    font-size: 10px;
-  }
-  .tui-line {
-    display: flex;
-    gap: 9px;
-    margin: 10px 0;
-    align-items: baseline;
-  }
-  .tui-symbol {
-    color: var(--tui-symbol-text);
-    flex-shrink: 0;
-  }
-  .tui-dots {
-    display: inline-flex;
-    margin-left: 3px;
-  }
-  .tui-dots i {
-    font-style: normal;
-    animation: tui-bounce 1s ease-in-out infinite;
-  }
-  .tui-dots i:nth-child(2) {
-    animation-delay: 0.15s;
-  }
-  .tui-dots i:nth-child(3) {
-    animation-delay: 0.3s;
-  }
-  .tui-reply {
-    border-top: 1px dashed var(--tui-reply-border-top);
-    padding-top: 15px;
-    margin-top: 19px;
-  }
-  .tui-reply p {
-    color: var(--tui-reply-text);
-    margin: 8px 0;
-  }
   .sr-only {
     position: absolute;
     width: 1px;
@@ -1972,146 +577,12 @@
     white-space: nowrap;
     border: 0;
   }
-  @keyframes tui-blink {
-    50% {
-      opacity: 0;
-    }
-  }
-  @keyframes tui-bounce {
-    0%,
-    60%,
-    100% {
-      transform: translateY(0);
-    }
-    30% {
-      transform: translateY(-4px);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tui-cursor,
-    .tui-dots i {
-      animation: none;
-    }
-    .tui-event,
-    .tui-line,
-    .tui-reply {
-      transition: none;
-    }
-  }
-
-  /* Match all project illustration headers; cycle through compact terminal states. */
-
-  /* An oversized terminal enters from the lower-right of the artwork stage. */
-  .tui-window {
-    position: absolute;
-    top: 22px;
-    left: 24px;
-    right: -8px;
-    bottom: -6px;
-    overflow: hidden;
-    border: 1px solid var(--tui-window-border);
-    border-radius: 10px 0 0 0;
-    background: var(--tui-window-background);
-    box-shadow:
-      -8px -5px 28px var(--tui-window-box-shadow),
-      0 0 24px var(--tui-window-box-shadow-2);
-  }
-
-  /* A neutral, squared window frame separates the terminal from its green card. */
-  .tui-window {
-    border: 1px solid var(--tui-window-border-2);
-    border-radius: 4px 0 0 0;
-    box-shadow:
-      -5px -4px 0 var(--tui-window-box-shadow-3),
-      -9px -8px 24px var(--tui-window-box-shadow-4);
-  }
-  .tui-traffic-lights {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .tui-traffic-lights span {
-    display: block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--tui-traffic-lights-background);
-    box-shadow: inset 0 0 0 1px var(--tui-traffic-lights-box-shadow);
-  }
-  .tui-traffic-lights span:nth-child(2) {
-    background: var(--tui-traffic-lights-background-2);
-  }
-  .tui-traffic-lights span:nth-child(3) {
-    background: var(--tui-traffic-lights-background-3);
-  }
-  .tui-window {
-    border-top-left-radius: 18px;
-  }
-  .tui-window {
-    border-color: var(--tui-window-border-color);
-  }
-
-  /* A little more breathing room around each flight-story text block. */
-
-
-  /* Emerald-mint palette trial. */
 
   h1 em,
   h2 em,
-  h3 em,
-  .projects-heading h2 em {
+  h3 em {
     color: var(--green);
   }
-
-  /* A full-hero grid, concentrated around the cartographic globe. */
-
-  /* The Awakening: a living mark emerges from ancient stone. */
-  .chat-dot {
-    color: var(--primary);
-  }
-
-  /* Flat facets and a visible dormant seal; the awakening releases stored light. */
-
-  /* A geometric seal fractures as its living symbol is released. */
-
-  /* A compact, flat seal with open cuts rather than shaded facets. */
-
-  /* Equal dimensions and parallel, even cuts; the seal is whole at rest. */
-
-  /* Rounded seal with a defined mint rim. */
-
-  /* Tension builds before the seal breaks apart. */
-
-  /* Faster awakening, with a brief overshoot before the mark settles. */
-
-  /* Reading-order reveals are managed centrally for every content page. */
-  .text-reveal-pending {
-    opacity: 0;
-    translate: 0 15px;
-  }
-  .text-reveal-visible {
-    opacity: 1;
-    translate: 0 0;
-    transition:
-      opacity 0.65s ease,
-      translate 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .text-reveal-pending,
-    .text-reveal-visible {
-      opacity: 1;
-      translate: none;
-      transition: none;
-    }
-  }
-
-  /* One extra viewport of native scroll gives the awakening room to unfold. */
-
-  /* Keep the pinned chapter clear of the navbar and let the burst breathe. */
-
-  /* End the mobile pin at its content so the reading copy follows naturally. */
 
   /* Clip horizontal effects without creating a scroll container above sticky. */
   html,
@@ -2119,7 +590,6 @@
     overflow-x: clip;
   }
 
-  /* Departure passages use a brief hold between the freely readable discoveries. */
   /* A lighter, half-viewport pause introduces the map before the sector cards. */
   .sector-map {
     display: block;
@@ -2133,16 +603,6 @@
     stroke: var(--ring);
     stroke-width: 1.5;
     stroke-dasharray: 1;
-  }
-  .map-point circle {
-    fill: var(--card);
-    stroke: var(--primary);
-    stroke-width: 1.5;
-  }
-  .map-point text {
-    fill: var(--brand);
-    font: 11px var(--mono);
-    text-anchor: middle;
   }
   .scroll-sector-intro {
     position: relative;
@@ -2181,25 +641,7 @@
       margin-top: 10px;
     }
   }
-
-
-  /* Hero supporting copy follows the section-introduction type scale. */
-
-  .projects-heading > p {
-    font-size: 19px;
-    line-height: 1.75;
-    max-width: 460px;
-    color: var(--muted-foreground);
-  }
-  @media (max-width: 640px) {
-    .projects-heading > p {
-      font-size: 16px;
-      max-width: 100%;
-    }
-  }
-
   /* Shared supporting-copy scale for section introductions. */
-  .projects-heading > p,
   .sectors-heading > div > p:not(.eyebrow) {
     font-size: 19px;
     line-height: 1.75;
@@ -2210,8 +652,7 @@
     max-width: 620px;
   }
   @media (max-width: 640px) {
-    .projects-heading > p,
-  .sectors-heading > div > p:not(.eyebrow) {
+    .sectors-heading > div > p:not(.eyebrow) {
       font-size: 16px;
       line-height: 1.75;
     }
@@ -2219,11 +660,7 @@
 
   /* Mobile reading labels and non-pinned section introductions share a rhythm. */
   @media (max-width: 640px) {
-    .lore-disclosure summary > span {
-      font-size: 11px;
-    }
-    #projects > .projects-heading,
-  #world .sector-intro-track:not(.scroll-sector-intro) .sectors-heading {
+    #world .sector-intro-track:not(.scroll-sector-intro) .sectors-heading {
       margin-top: 40px;
     }
   }
@@ -2387,10 +824,6 @@
   transform-origin: 8% 50%;
   transform: translate(calc(var(--overhang) + 2px), -4px) rotate(-2deg);
 }
-.agent-hero-identity > div {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
 .agent-hero-unread-dot {
   position: absolute;
   top: 0;
@@ -2470,22 +903,9 @@
   font-size: clamp(13px, 2cqw, 15px);
   color: #bfc0c4;
 }
-.agent-hero-objectives > div {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
 .agent-hero-objectives svg {
   flex-shrink: 0;
   color: var(--mint);
-}
-.agent-hero-runtime-column {
-  grid-area: proactivity;
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
 }
 .agent-hero-runtime-region {
   position: relative;
@@ -2983,7 +1403,6 @@
   --art-overlap: 52px;
   border: 1px solid transparent;
   border-top-color: #25344308;
-  border-radius: 20px;
   background:
     radial-gradient(ellipse at 100% 0%, #fafbfc, transparent 65%),
     linear-gradient(145deg, #f5f6f8, #eff1f4);
@@ -3230,22 +1649,6 @@
     translate: -50% -73%;
     rotate: 5deg;
   }
-}
-.capability-copy h3 {
-  margin: 0;
-  color: #292e37;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.45px;
-}
-.capability-copy p {
-  margin: 11px 0 0;
-  color: #626c76;
-  font-size: 14px;
-  font-weight: 450;
-  line-height: 1.65;
-  max-width: 390px;
 }
 .capability-card [role="img"] {
   pointer-events: none;
@@ -3584,36 +1987,9 @@
     transform: translateY(0);
   }
 }
-@media (max-width: 950px) and (min-width: 641px) {
-  .capability-resources,
-  .capability-context,
-  .capability-inbox,
-  .capability-environments {
-    grid-column: span 6;
-  }
-  .capability-objectives {
-    grid-column: span 12;
-  }
-}
 @media (max-width: 640px) {
-  .capability-grid {
-    grid-template-columns: 1fr;
-    margin-top: 36px;
-    gap: 14px;
-  }
   .capability-grid .capability-card {
     --card-padding: 23px;
-    grid-column: 1;
-    border-radius: 17px;
-    min-height: 0;
-  }
-  .capability-copy h3 {
-    font-size: 18px;
-  }
-  .capability-copy p {
-    font-size: 14px;
-    line-height: 1.65;
-    margin-top: 9px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3957,7 +2333,6 @@
 .stack-grid .stack-card {
   --card-padding: 27px;
   border: var(--satin-card-border);
-  border-radius: 20px;
   background: var(--card-sheen, var(--satin-card-sheen)), var(--satin-card-base);
   box-shadow: var(--satin-card-shadow);
 }
@@ -3988,36 +2363,6 @@
 }
 .stack-integration {
   --card-padding: 27px;
-}
-.stack-integration > .stack-copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.stack-integration > .stack-copy > p {
-  flex: 1;
-}
-.stack-copy h3 {
-  margin: 0;
-  color: #f1f2f3;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.45px;
-}
-.stack-copy sup {
-  margin-left: 2px;
-  font-size: 0.55em;
-  font-weight: 500;
-}
-.stack-copy p {
-  max-width: 390px;
-  margin: 11px 0 0;
-  color: #afb4bb;
-  font-size: 14px;
-  font-weight: 450;
-  line-height: 1.65;
 }
 .stack-core-visual {
   --code-line-height: clamp(18px, 1.6vw, 22px);
@@ -4756,9 +3101,6 @@
 }
 
 @media (max-width: 950px) and (min-width: 641px) {
-  .stack-grid .stack-card {
-    grid-column: span 6;
-  }
   .stack-core-visual {
     min-height: 224px;
   }
@@ -4775,28 +3117,11 @@
     justify-self: end;
     margin-inline: 0 -24px;
   }
-  .stack-integration-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .stack-integration {
     --card-padding: 23px;
   }
-  .stack-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    margin-top: 36px;
-  }
   .stack-grid .stack-card {
     --card-padding: 23px;
-    grid-column: 1;
-    min-height: 0;
-    border-radius: 17px;
-  }
-  .stack-copy h3 {
-    font-size: 18px;
-  }
-  .stack-copy p {
-    margin-top: 9px;
   }
   .stack-core-visual {
     --code-line-height: 16px;

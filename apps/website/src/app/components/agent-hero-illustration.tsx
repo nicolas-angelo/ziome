@@ -48,7 +48,7 @@ export function AgentHeroIllustration() {
               <span className="agent-hero-avatar">
                 <ZonosIcon />
               </span>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <strong>agent-01</strong>
                 <span className="agent-hero-overview-label block text-[length:clamp(12px,1.75cqw,13px)] leading-[1.35] text-[#aab4b0]">{agentEmail}</span>
               </div>
@@ -77,7 +77,7 @@ export function AgentHeroIllustration() {
               </div>
             </div>
           </div>
-          <div className="agent-hero-runtime-column">
+          <div className="flex flex-col justify-between gap-3 self-stretch [grid-area:proactivity]">
             <div className="agent-hero-runtime-region">
               <svg
                 className="absolute top-1/2 -right-[3px] -z-[1] w-[62%] max-w-[86px] -translate-y-1/2 [mask-image:linear-gradient(to_right,transparent,black_46%)]"
@@ -142,7 +142,7 @@ export function AgentHeroIllustration() {
           <div className="agent-hero-objectives">
             <span className="agent-hero-overview-label block text-[length:clamp(12px,1.75cqw,13px)] leading-[1.35] text-[#aab4b0]">Objectives</span>
             {objectives.map((objective) => (
-              <div key={objective}>
+              <div className="flex items-center gap-[7px]" key={objective}>
                 <IconTarget size={15} stroke={1.6} />
                 {objective}
               </div>

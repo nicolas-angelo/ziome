@@ -27,7 +27,15 @@ import { BentoCard, BentoGrid } from "@/components/ui/bento";
 import { AgentsSdkExample } from "./agents-sdk-example";
 import { SectionHeading } from "./section-heading";
 
-const stackCopyClass = "stack-copy relative z-[1] px-[var(--card-padding)] pb-[var(--card-padding)] first:pt-[var(--card-padding)] first:pb-0";
+const stackCopyClass = [
+  "relative z-[1] px-[var(--card-padding)] pb-[var(--card-padding)] first:pt-[var(--card-padding)] first:pb-0",
+  "[&>h3]:m-0 [&>h3]:text-[19px]/[1.3] [&>h3]:font-semibold [&>h3]:tracking-[-0.45px] [&>h3]:text-[#f1f2f3]",
+  "[&>p]:mx-0 [&>p]:mt-[11px] [&>p]:mb-0 [&>p]:max-w-[390px] [&>p]:text-[14px]/[1.65] [&>p]:font-[450] [&>p]:text-[#afb4bb]",
+  "[@media(max-width:640px)]:[&>h3]:text-[18px] [@media(max-width:640px)]:[&>p]:mt-[9px]",
+].join(" ");
+const stackCardClass =
+  "stack-card isolate flex min-h-[370px] flex-col p-0 [@media(min-width:641px)_and_(max-width:950px)]:[grid-column:span_6] [@media(max-width:640px)]:min-h-0 [@media(max-width:640px)]:rounded-[17px] [@media(max-width:640px)]:[grid-column:1]";
+const integrationCopyClass = `${stackCopyClass} flex flex-1 flex-col items-start [&>p]:flex-1`;
 
 function PlainLogo() {
   return (
@@ -276,9 +284,9 @@ export function ZonosStack() {
           id="stack-title"
           description="SDKs for writing and running agents, and a network for connecting them."
         />
-        <BentoGrid className="stack-grid mt-[54px] grid-cols-12 gap-[18px]">
+        <BentoGrid className="stack-grid mt-[54px] grid-cols-12 gap-[18px] [@media(max-width:640px)]:mt-9 [@media(max-width:640px)]:gap-[14px] [@media(max-width:640px)]:[grid-template-columns:1fr]">
           <BentoCard
-            className="stack-card flex min-h-[370px] flex-col isolate p-0 stack-core-card col-span-7 stack-artwork-fade stack-soft-artwork-fade"
+            className={`${stackCardClass} stack-core-card col-span-7 stack-artwork-fade stack-soft-artwork-fade`}
           >
             <div className={stackCopyClass}>
               <h3>Agents SDK</h3>
@@ -289,11 +297,11 @@ export function ZonosStack() {
             </div>
             <AgentsSdkExample />
           </BentoCard>
-          <BentoCard className="stack-card flex min-h-[370px] flex-col isolate p-0 col-span-5">
+          <BentoCard className={`${stackCardClass} col-span-5`}>
             <LivewireEmitter />
             <div className={stackCopyClass}>
               <h3>
-                Livewire<sup>™</sup> Signals SDK
+                Livewire<sup className="ml-[2px] text-[0.55em] font-medium">™</sup> Signals SDK
               </h3>
               <p>
                 Publish and subscribe to events across services, webhooks, and
@@ -302,7 +310,7 @@ export function ZonosStack() {
             </div>
           </BentoCard>
           <BentoCard
-            className="stack-card flex min-h-[370px] flex-col isolate p-0 stack-platform-card col-span-5 stack-artwork-fade"
+            className={`${stackCardClass} stack-platform-card col-span-5 stack-artwork-fade`}
           >
             <div className={stackCopyClass}>
               <h3>Platform SDK</h3>
@@ -314,7 +322,7 @@ export function ZonosStack() {
             <PlatformVisual />
           </BentoCard>
           <BentoCard
-            className="stack-card flex min-h-[370px] flex-col isolate p-0 col-span-7 stack-artwork-fade"
+            className={`${stackCardClass} col-span-7 stack-artwork-fade`}
           >
             <div className={stackCopyClass}>
               <h3>Zonos Network</h3>
@@ -337,10 +345,10 @@ export function ZonosStack() {
           id="agent-tools-title"
           description="Develop, run, and manage Zonos agents from your coding environment."
         />
-        <div className="stack-integration-grid mx-auto mt-[clamp(24px,4vw,44px)] grid max-w-[980px] grid-cols-2 gap-[clamp(28px,5vw,64px)]">
+        <div className="mx-auto mt-[clamp(24px,4vw,44px)] grid max-w-[980px] grid-cols-2 gap-[clamp(28px,5vw,64px)] [@media(max-width:640px)]:grid-cols-1">
           <article className="stack-integration flex min-w-0 flex-col">
             <McpVisual />
-            <div className={stackCopyClass}>
+            <div className={integrationCopyClass}>
               <h3>Talk to agents. Manage resources</h3>
               <p>
                 Connect your coding agent to Zonos over MCP to message running
@@ -353,7 +361,7 @@ export function ZonosStack() {
           </article>
           <article className="stack-integration flex min-w-0 flex-col">
             <SkillsVisual />
-            <div className={stackCopyClass}>
+            <div className={integrationCopyClass}>
               <h3>Teach your coding agent to use Zonos</h3>
               <p>
                 Official skills and plugins for working across the Zonos platform.
