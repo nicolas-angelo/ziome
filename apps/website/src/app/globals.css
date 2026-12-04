@@ -3,6 +3,7 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "site-navigation/styles.css" layer(components);
+/* Shared Vega tokens and utilities for workspace components. */
 @import "@zonos/ui/globals.css";
 @source "../";
 @custom-variant dark (&:where(.dark, .dark *):not(:where([data-nav-theme="light"], [data-nav-theme="light"] *)));
