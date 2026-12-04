@@ -150,7 +150,6 @@ export function TabbedSnippet({
             }}
             onClick={() => select(option.id)}
             onKeyDown={(event) => navigate(event, index)}
-            className="cursor-pointer rounded-full border-0 bg-transparent px-[13px] py-1.5 font-mono text-[13px] leading-[1.4] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary aria-selected:bg-secondary aria-selected:text-foreground motion-reduce:transition-none sm:px-[15px] sm:py-[7px] sm:text-sm"
           >
             {option.label}
           </button>
