@@ -104,6 +104,27 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.inbox {
+  position: relative;
+  flex: none;
+  width: clamp(26px, 4.2cqw, 33px);
+  margin-inline: auto 8px;
+}
+.inbox svg {
+  display: block;
+  width: 100%;
+}
+.unreadDot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  translate: 25% -10%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #84b5a4;
+  box-shadow: 0 0 0 1.5px #2c2c30;
+}
 .overviewLabel {
   display: block;
   color: #aab4b0;
@@ -394,6 +415,10 @@
   position: relative;
   isolation: isolate;
   width: min(100%, 156px);
+}
+.cardOpening {
+  display: flow-root;
+  clip-path: inset(-24px -24px -2px);
 }
 .virtualCard {
   position: relative;

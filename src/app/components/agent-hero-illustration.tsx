@@ -40,7 +40,7 @@ export function AgentHeroIllustration() {
     <figure
       ref={canvasRef}
       className={styles.canvas}
-      aria-label={`Workspace for agent-01 in region iad-1 with its own inbox at ${agentEmail}. Connected to GitHub, Slack, and Linear. Wallet with a virtual card, a $25.00 balance and a $10 per-purchase limit. Sandbox provider is Vercel. Proactivity is set to Unrestricted. Objectives: ${objectives.join(". ")}.`}
+      aria-label={`Workspace for agent-01 in region iad-1 with unread messages at ${agentEmail}. Connected to GitHub, Slack, and Linear. Wallet with a virtual card, a $25.00 balance and a $10 per-purchase limit. Sandbox provider is Vercel. Proactivity is set to Unrestricted. Objectives: ${objectives.join(". ")}.`}
     >
       <div ref={sceneRef} className={styles.scene} aria-hidden="true">
         <div className={styles.profile}>
@@ -53,6 +53,13 @@ export function AgentHeroIllustration() {
                 <strong>agent-01</strong>
                 <span className={styles.overviewLabel}>{agentEmail}</span>
               </div>
+              <span className={styles.inbox}>
+                <svg viewBox="0 0 28 22" fill="none" stroke="#b9c4bf" strokeWidth="1.4" aria-hidden="true">
+                  <rect x="1" y="2" width="26" height="18" rx="3" fill="#cdd6d2" fillOpacity=".16" />
+                  <path d="M2 3.5 13 12a1.6 1.6 0 0 0 2 0l11-8.5" strokeLinejoin="round" strokeLinecap="round" />
+                </svg>
+                <span className={styles.unreadDot} />
+              </span>
             </div>
           </div>
           <div className={styles.appsSlot}>
@@ -113,9 +120,11 @@ export function AgentHeroIllustration() {
           </div>
           <div className={styles.resources}>
             <div className={styles.wallet}>
-              <div className={styles.virtualCard}>
-                <i className={styles.chip} />
-                <ZonosIcon />
+              <div className={styles.cardOpening}>
+                <div className={styles.virtualCard}>
+                  <i className={styles.chip} />
+                  <ZonosIcon />
+                </div>
               </div>
               <div className={styles.pocket}>
                 <span>Wallet</span>
