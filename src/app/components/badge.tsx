@@ -11,6 +11,7 @@ const badgeVariants = cva(
           "border-border bg-[color-mix(in_srgb,var(--accent)_6%,var(--card))] px-[9px] py-[5px] text-accent",
         overlay:
           "border-accent/30 bg-background/80 px-[11px] py-[7px] text-foreground backdrop-blur-md",
+        new: "border-primary/30 bg-primary/10 px-[5px] text-[9px]/[14px] font-semibold text-primary",
       },
     },
     defaultVariants: { variant: "default" },

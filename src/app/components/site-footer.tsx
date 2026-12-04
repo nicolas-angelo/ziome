@@ -1,8 +1,15 @@
+import { Badge } from "./badge";
 import { Brand } from "./brand";
 import { PageLink } from "./page-link";
 
-const footerGroups = [
-  { title: "Products", items: [{ label: "Zonos", href: "/story#awakening" }] },
+const footerGroups: {
+  title: string;
+  items: { label: string; href?: string; isNew?: boolean }[];
+}[] = [
+  // {
+  //   title: "Products",
+  //   items: [{ label: "Proactive Agents", href: "/proactive", isNew: true }],
+  // },
   {
     title: "Developers",
     items: [{ label: "Documentation" }, { label: "MCP" }],
@@ -10,13 +17,12 @@ const footerGroups = [
   {
     title: "Company",
     items: [
-      { label: "Story", href: "/story" },
       { label: "Blog" },
       { label: "About" },
       { label: "Contact" },
     ],
   },
-] satisfies { title: string; items: { label: string; href?: string }[] }[];
+];
 
 export function SiteFooter() {
   return (
@@ -25,7 +31,7 @@ export function SiteFooter() {
         <Brand />
         <nav
           aria-label="Footer navigation"
-          className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-3 sm:gap-10"
+          className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-10"
         >
           {footerGroups.map(({ title, items }) => (
             <div key={title}>
@@ -38,9 +44,12 @@ export function SiteFooter() {
                     {"href" in item && item.href ? (
                       <PageLink
                         href={item.href}
-                        className="inline-flex min-h-11 items-center py-2 font-sans text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                        className="inline-flex min-h-11 items-center gap-2 py-2 font-sans text-sm font-semibold text-foreground transition-colors hover:text-primary"
                       >
                         {item.label}
+                        {"isNew" in item && item.isNew && (
+                          <Badge variant="new">New</Badge>
+                        )}
                       </PageLink>
                     ) : (
                       <span className="inline-flex min-h-11 items-center py-2 font-sans text-sm font-semibold text-foreground">

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Badge } from "./badge";
 import { Brand } from "./brand";
 import { PageLink } from "./page-link";
 
@@ -17,7 +18,7 @@ export function SiteHeader() {
     if (!pathname) return;
     // Re-evaluate the sections after a route change as the header persists.
     const lightSections = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-nav-theme="light"]'),
+      document.querySelectorAll<HTMLElement>('main [data-nav-theme="light"]'),
     );
     let frame = 0;
     const update = () => {
@@ -105,19 +106,41 @@ export function SiteHeader() {
 
   const brand = <Brand onClick={() => setOpen(false)} />;
   const links = [
-    { label: "Home", href: "/" },
-    { label: "Story", href: "/story" },
-  ].map(({ label, href }) => (
+    { label: "Home", href: "/", isNew: false },
+    // { label: "Story", href: "/story" },
+    // { label: "Proactive Agents", href: "/proactive", isNew: true },
+  ].map(({ label, href, isNew }) => (
     <PageLink
       key={href}
       href={href}
+      aria-current={pathname === href ? "page" : undefined}
+      className="inline-flex items-center gap-2"
       onClick={() => {
         setOpen(false);
       }}
     >
       {label}
+      {isNew && <Badge variant="new">New</Badge>}
     </PageLink>
   ));
+  const accountActions = (
+    <div className="nav-account-actions">
+      {[
+        { label: "Sign In", href: "/sign-in", className: "nav-sign-in" },
+        { label: "Early Access", href: "/early-access", className: "nav-access" },
+      ].map(({ label, href, className }) => (
+        <PageLink
+          key={href}
+          href={href}
+          className={className}
+          aria-current={pathname === href ? "page" : undefined}
+          onClick={() => setOpen(false)}
+        >
+          {label}
+        </PageLink>
+      ))}
+    </div>
+  );
   const glyph = (
     <span className="menu-glyph" aria-hidden="true">
       <span />
@@ -157,7 +180,10 @@ export function SiteHeader() {
           >
             {glyph}
           </button>
-          <div className="site-nav-links max-[640px]:hidden">{links}</div>
+          <div className="site-nav-links max-[640px]:hidden">
+            {links}
+            {accountActions}
+          </div>
         </nav>
         <div className="mobile-nav-fold" inert={!open}>
           <div className="mobile-nav-clip">
@@ -167,6 +193,7 @@ export function SiteHeader() {
               aria-label="Mobile navigation"
             >
               {links}
+              {accountActions}
             </nav>
           </div>
         </div>

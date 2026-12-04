@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import { socialImage } from "@/lib/social-image";
-import { FloatingMenu } from "./components/floating-menu";
+// import { FloatingMenu } from "./components/floating-menu";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 
@@ -78,10 +79,12 @@ export function SiteDocument({
       className={`${geist.variable} ${jetbrainsMono.variable} ${theme === "home" ? ioskeleyMono.variable : ""}`}
     >
       <body>
-        <SiteHeader />
+        <Suspense fallback={null}>
+          <SiteHeader />
+        </Suspense>
         {children}
         <SiteFooter />
-        <FloatingMenu />
+        {/* <FloatingMenu /> */}
       </body>
     </html>
   );
