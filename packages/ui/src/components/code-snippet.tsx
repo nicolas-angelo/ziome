@@ -18,11 +18,14 @@ const snippetTheme =
 const commandClassName =
   "min-w-0 flex-1 overflow-x-auto py-[3px] font-mono text-[13px] leading-normal font-semibold whitespace-nowrap text-[var(--foreground)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:text-sm";
 
+type HighlightedCommand = ReadonlyArray<ReadonlyArray<{ content: string; color?: string }>>;
+
 export type InlineSnippetProps = ComponentProps<"div"> & {
   command: string;
   prompt?: ReactNode;
   copy?: boolean;
   highlight?: boolean;
+  tokens?: HighlightedCommand;
 };
 
 export function InlineSnippet({
@@ -30,6 +33,7 @@ export function InlineSnippet({
   prompt = "$",
   copy = true,
   highlight = false,
+  tokens,
   className,
   ...props
 }: InlineSnippetProps) {
@@ -38,7 +42,7 @@ export function InlineSnippet({
       data-slot="inline-snippet"
       className={cn(
         snippetTheme,
-        "flex min-h-[52px] min-w-0 items-center gap-2.5 rounded-[20px] border-[3px] border-[var(--border)] bg-[var(--command-background)] py-[3px] pr-1.5 pl-3.5 text-left sm:min-h-14 sm:gap-3 sm:pl-[18px]",
+        "flex min-h-[52px] min-w-0 items-center gap-2.5 rounded-[var(--command-radius)] border-[length:var(--command-ring-width)] border-[var(--border)] bg-[var(--command-background)] py-[3px] pr-1.5 pl-3.5 text-left sm:min-h-14 sm:gap-3 sm:pl-[18px]",
         className,
       )}
       {...props}
@@ -51,7 +55,18 @@ export function InlineSnippet({
           {prompt}
         </span>
       )}
-      {highlight ? (
+      {tokens ? (
+        <code className={commandClassName}>
+          {tokens.map((line, row) => (
+            <span key={row}>
+              {row > 0 && "\n"}
+              {line.map(({ content, color }, column) => (
+                <span key={column} style={{ color }}>{content}</span>
+              ))}
+            </span>
+          ))}
+        </code>
+      ) : highlight ? (
         <ShellCommand command={command} className={commandClassName} />
       ) : (
         <code className={commandClassName}>{command}</code>
@@ -82,6 +97,7 @@ export type TabbedSnippetProps = Omit<
   value?: string;
   onValueChange?: (value: string) => void;
   label?: string;
+  highlightedCommands?: Readonly<Record<string, HighlightedCommand>>;
 };
 
 export function TabbedSnippet({
@@ -90,6 +106,7 @@ export function TabbedSnippet({
   value,
   onValueChange,
   label,
+  highlightedCommands,
   className,
   ...props
 }: TabbedSnippetProps) {
@@ -168,7 +185,7 @@ export function TabbedSnippet({
         role="tabpanel"
         aria-labelledby={`${id}-${active.id}`}
       >
-        <InlineSnippet command={active.command} highlight />
+        <InlineSnippet command={active.command} highlight tokens={highlightedCommands?.[active.command]} />
       </div>
     </div>
   );

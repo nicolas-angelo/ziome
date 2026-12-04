@@ -1,0 +1,21 @@
+---
+import { codeToTokens } from "shiki";
+import type { TabbedSnippetProps } from "@zonos/ui/components/code-snippet";
+import { packageManagers } from "@zonos/ui/components/code-snippet";
+import { zonosCodeTheme } from "../lib/code-theme";
+import TabbedSnippet from "./tabbed-snippet";
+
+type Props = TabbedSnippetProps;
+const props = Astro.props as Props;
+const { configuration } = props;
+const commands = configuration.type === "custom"
+  ? configuration.options.map(({ command }) => command)
+  : packageManagers.map(({ runner }) => `${runner} ${configuration.command}`);
+
+const highlightedCommands = Object.fromEntries(await Promise.all(commands.map(async (command) => {
+  const { tokens } = await codeToTokens(command, { lang: "sh", theme: zonosCodeTheme });
+  return [command, tokens.map((line) => line.map(({ content, color }) => ({ content, color })))] as const;
+})));
+---
+
+<TabbedSnippet {...props} highlightedCommands={highlightedCommands} client:load />

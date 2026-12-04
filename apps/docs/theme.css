@@ -115,10 +115,6 @@ body {
   background-repeat: no-repeat;
 }
 
-.prose [data-slot="inline-snippet"] code {
-  background: transparent;
-}
-
 @media (width < 64rem) {
   [data-blume-nav-drawer] {
     background-color: #090909;

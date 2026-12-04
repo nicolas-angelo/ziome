@@ -24,15 +24,18 @@
   --input: #303030;
   --ring: #525252;
   --brand: var(--primary);
-  --syntax-text: #c0c9d0;
+  --syntax-text: #fff;
   --syntax-declaration: #e2e9ee;
   --syntax-keyword: #a5b4fc;
   --syntax-function: #e2ecef;
   --syntax-property: #cbd7e4;
   --syntax-string: #9befce;
+  --syntax-inline: #baf8e2;
   --syntax-comment: #a1a1aa;
   --command-background: #0a0a0a;
   --command-border: #292929;
+  --command-radius: 20px;
+  --command-ring-width: 3px;
   --command-tab: #262626;
   --command-foreground: #e6e6e6;
   --command-muted: #9a9a9a;
@@ -99,7 +102,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--muted-foreground);
-  font-family: var(--blume-ff-mono, var(--font-mono, monospace));
+  font-family: var(--font-code, var(--font-mono, monospace));
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;

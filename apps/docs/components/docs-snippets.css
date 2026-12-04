@@ -1,0 +1,37 @@
+@import "@zonos/ui/code-font.css";
+
+.prose [data-slot="inline-snippet"] code {
+  background: transparent;
+}
+
+body:has([data-blume-header]) .prose [data-slot="tabbed-snippet"] > [role="tablist"] {
+  justify-content: flex-start;
+}
+
+.prose pre:is(
+  [data-icon="gnubash"][data-language],
+  [data-language="sh" i],
+  [data-language="shell" i],
+  [data-language="shellscript" i],
+  [data-language="bash" i],
+  [data-language="zsh" i]
+) {
+  border: var(--command-ring-width, 3px) solid var(--command-border);
+  border-radius: var(--command-radius, 20px);
+  background: var(--command-background) !important;
+
+  &::before {
+    border-bottom-color: var(--command-border);
+  }
+
+  &::after {
+    --terminal-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4 4 4-4 4m6 0h4'/%3E%3C/svg%3E");
+    -webkit-mask-image: var(--terminal-icon);
+    mask-image: var(--terminal-icon);
+  }
+}
+
+.prose [data-blume-copy],
+.prose [data-blume-copy]:hover {
+  background: transparent;
+}

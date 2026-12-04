@@ -21,10 +21,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 const ioskeleyMono = localFont({
   src: [
-    { path: "./fonts/ioskeley/IoskeleyMono-Regular.ttf", weight: "400" },
-    { path: "./fonts/ioskeley/IoskeleyMono-Medium.ttf", weight: "500" },
-    { path: "./fonts/ioskeley/IoskeleyMono-SemiBold.ttf", weight: "600" },
-    { path: "./fonts/ioskeley/IoskeleyMono-Bold.ttf", weight: "700" },
+    { path: "../../../../packages/ui/src/fonts/ioskeley/IoskeleyMono-Regular.ttf", weight: "400" },
+    { path: "../../../../packages/ui/src/fonts/ioskeley/IoskeleyMono-Medium.ttf", weight: "500" },
+    { path: "../../../../packages/ui/src/fonts/ioskeley/IoskeleyMono-SemiBold.ttf", weight: "600" },
+    { path: "../../../../packages/ui/src/fonts/ioskeley/IoskeleyMono-Bold.ttf", weight: "700" },
   ],
   variable: "--font-ioskeley-mono",
   display: "swap",
