@@ -5,9 +5,9 @@ import {
   CardFooter,
   CardMedia,
   cardVariants,
-} from "@/components/ui/card";
+} from "@zonos/ui/components/card";
 import type { SectorPost } from "@/lib/content/types";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 import { Badge } from "./badge";
 import { BadgeList } from "./badge-list";
 

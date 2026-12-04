@@ -2,7 +2,7 @@
 
 import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 import styles from "./animated-copy-button.module.css";
 
 // Motion reference: Lightswind's animated-copy-button (spring 300/20,

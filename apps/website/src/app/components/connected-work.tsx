@@ -8,7 +8,7 @@ import {
   IconMcp,
 } from "@tabler/icons-react";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 import { EventToast } from "./event-toast";
 import { SectionHeading } from "./section-heading";
 

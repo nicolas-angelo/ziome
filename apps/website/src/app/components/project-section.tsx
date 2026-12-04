@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Card, CardContent, CardMedia } from "@/components/ui/card";
+import { Card, CardContent, CardMedia } from "@zonos/ui/components/card";
 import { Badge } from "./badge";
 import { SectionHeading } from "./section-heading";
 

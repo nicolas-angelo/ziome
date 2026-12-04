@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 
 export function BentoGrid({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("grid min-w-0 gap-4", className)} {...props} />;

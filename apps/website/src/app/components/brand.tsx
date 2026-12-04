@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { ZonosIcon } from "@/components/icons/zonos";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 import { PageLink } from "./page-link";
 
 /** Shared Zonos identity for navigation and footer. */

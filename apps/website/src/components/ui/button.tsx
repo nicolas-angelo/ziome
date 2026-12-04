@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 
 export const buttonVariants = cva(
   "inline-flex cursor-pointer items-center justify-center gap-3 rounded-lg border border-solid px-[22px] py-[15px] text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",

@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 
 const badgeVariants = cva(
   "inline-flex max-w-full shrink-0 items-center overflow-hidden text-ellipsis whitespace-nowrap rounded-md border border-solid font-mono text-[10px]/4 tracking-[0.65px] uppercase",

@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 import styles from "./panel.module.css";
 
 export type PanelProps = ComponentProps<"div"> & {

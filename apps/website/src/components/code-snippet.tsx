@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 import { AnimatedCopyButton } from "./animated-copy-button";
 
 const snippetTheme =

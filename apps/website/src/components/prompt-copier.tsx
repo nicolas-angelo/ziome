@@ -3,7 +3,7 @@
 import { IconCheck } from "@tabler/icons-react";
 import Image from "next/image";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@zonos/ui/lib/utils";
 import styles from "./prompt-copier.module.css";
 
 const agentMarks = [

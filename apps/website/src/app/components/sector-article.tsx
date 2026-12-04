@@ -1,4 +1,4 @@
-import { CardMedia } from "@/components/ui/card";
+import { CardMedia } from "@zonos/ui/components/card";
 import type { SectorPost } from "@/lib/content/types";
 import { BadgeList } from "./badge-list";
 import { SectorCard } from "./sector-card";
