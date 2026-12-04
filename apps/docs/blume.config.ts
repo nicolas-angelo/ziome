@@ -7,6 +7,7 @@ export default defineConfig({
   title: "Zonos Docs",
   logo: { image: "/zonos-mark.svg", text: "Docs", href: "/" },
   content: { root: "content" },
+  navigation: { sidebar: { items: ["/docs"] } },
   description: "Documentation for the Zonos platform.",
   theme: {
     mode: "dark",
