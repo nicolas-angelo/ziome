@@ -144,11 +144,10 @@
 @media (max-width: 640px) {
   .site-nav {
     height: var(--nav-height-mobile, 82px);
-    padding-inline: 22px;
+    padding-inline: 19px 12px;
     gap: 14px;
   }
   .site-nav .brand {
-    font-size: 25px;
     gap: 8px;
   }
   .site-nav .brand img {
@@ -200,7 +199,7 @@
     color: var(--menu-toggle-text);
     cursor: pointer;
   }
-  .menu-toggle:hover {
+  .menu-toggle:active {
     background: color-mix(
       in srgb,
       var(--secondary-foreground) 3.9216%,
@@ -212,6 +211,9 @@
     width: 26px;
     height: 24px;
     display: block;
+  }
+  .menu-toggle .menu-glyph {
+    scale: 0.85;
   }
   .menu-glyph > span {
     position: absolute;
@@ -341,7 +343,7 @@
 }
 @media (max-width: 640px) {
   .site-header[data-scrolled="true"] .brand {
-    font-size: 23px;
+    font-size: 19px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -452,9 +454,7 @@
     background: var(--background);
   }
   .site-header[data-menu-open="true"] .menu-toggle {
-    color: var(--primary);
-    background: color-mix(in srgb, var(--primary) 10%, var(--background));
-    border-radius: 50%;
+    color: var(--foreground);
   }
   .mobile-nav-fold {
     position: fixed;
@@ -486,7 +486,7 @@
     gap: 0;
     height: 100dvh;
     overflow-y: auto;
-    padding: 98px 22px max(22px, env(safe-area-inset-bottom));
+    padding: 72px 20px max(22px, env(safe-area-inset-bottom));
   }
   .site-header[data-scrolled="true"] .mobile-nav-links {
     padding-top: 84px;
@@ -494,12 +494,13 @@
   }
   .mobile-nav-links a,
   .mobile-nav-links .nav-resources summary {
+    -webkit-tap-highlight-color: transparent;
     display: flex;
     align-items: center;
-    min-height: 50px;
-    padding: 12px 16px;
+    min-height: 60px;
+    padding: 12px 2px;
     border-radius: 10px;
-    font: 700 18px / 1.4 var(--font-body);
+    font: 500 20px / 1.4 var(--font-body);
     color: var(--foreground);
     transition:
       color 0.2s,
@@ -513,7 +514,7 @@
     border-radius: 18px;
   }
   .mobile-nav-links .nav-resource-links {
-    padding-inline: 10px;
+    padding-inline: 2px;
     padding-block-end: 8px;
   }
   .mobile-nav-links .nav-resource-links a {
@@ -522,13 +523,13 @@
     font-size: 16px;
     font-weight: 500;
   }
-  .mobile-nav-links > a:hover,
-  .mobile-nav-links .nav-resource-links a:hover,
-  .mobile-nav-links .nav-resource-links a[aria-current="page"],
-  .mobile-nav-links .nav-resources summary:hover,
-  .mobile-nav-links > a[aria-current="page"] {
-    color: var(--primary);
-    background: color-mix(in srgb, var(--foreground) 10%, var(--background));
+  @media (hover: hover) {
+    .mobile-nav-links > a:hover,
+    .mobile-nav-links .nav-resource-links a:hover,
+    .mobile-nav-links .nav-resources summary:hover {
+      color: var(--primary);
+      background: color-mix(in srgb, var(--foreground) 10%, var(--background));
+    }
   }
   .mobile-nav-links .nav-account-actions {
     margin-top: auto;
@@ -556,5 +557,5 @@
 .site-nav .brand svg { height: 1.16cap; width: auto; flex: none; color: var(--primary); }
 @media (max-width: 640px) {
   .site-nav .site-nav-links { display: none; }
-  .site-nav .brand { font-size: 25px; gap: 8px; }
+  .site-nav .brand { font-size: 20px; gap: 8px; }
 }
