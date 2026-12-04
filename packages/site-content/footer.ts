@@ -9,7 +9,7 @@ export const siteFooter = {
       title: "Resources",
       items: [
         { label: "Documentation", href: "/docs" },
-        { label: "Blog", href: "/blog" },
+        { label: "Blog" },
       ],
     },
     {

@@ -10,7 +10,8 @@ type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 type NavLink = ComponentType<LinkProps> | "a";
 
 type Item = { label: string; href: string; icon?: string; className?: string };
-type Group = { label: string; items: Item[] };
+type GroupItem = Omit<Item, "href"> & { href?: string };
+type Group = { label: string; items: GroupItem[] };
 
 function LinkGroup({ group, pathname, Link, onNavigate }: {
   group: Group;
@@ -54,22 +55,32 @@ function LinkGroup({ group, pathname, Link, onNavigate }: {
         </svg>
       </summary>
       <div className="nav-resource-links">
-        {group.items.map(({ label, href, icon }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={pathname === href ? "page" : undefined}
-            onClick={() => {
-              if (details.current) details.current.open = false;
-              onNavigate();
-            }}
-          >
-            {icon && <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d={icon} />
-            </svg>}
-            {label}
-          </Link>
-        ))}
+        {group.items.map(({ label, href, icon }) => {
+          const content = (
+            <>
+              {icon && <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d={icon} />
+              </svg>}
+              {label}
+            </>
+          );
+
+          return href ? (
+            <Link
+              key={label}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={() => {
+                if (details.current) details.current.open = false;
+                onNavigate();
+              }}
+            >
+              {content}
+            </Link>
+          ) : (
+            <span key={label} className="nav-resource-label">{content}</span>
+          );
+        })}
       </div>
     </details>
   );

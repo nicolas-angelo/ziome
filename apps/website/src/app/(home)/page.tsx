@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { AgentHeroIllustration } from "@/app/components/agent-hero-illustration";
-import { BlogGallery } from "@/app/components/blog-gallery";
+// import { BlogGallery } from "@/app/components/blog-gallery";
 import { GetStartedCta } from "@/app/components/get-started-cta";
 import { IntegrationsSection } from "@/app/components/integrations-section";
 import { PageArrival } from "@/app/components/page-link";
@@ -66,9 +65,7 @@ export default function HomePage() {
       <ProactiveRuntime />
       <ProactiveCallout />
       <ZonosStack />
-      <Suspense fallback={null}>
-        <BlogGallery />
-      </Suspense>
+      {/* <BlogGallery /> */}
       <IntegrationsSection />
       <GetStartedCta />
     </main>

@@ -15,7 +15,7 @@ export function ZonosNavbar(props: Pick<ComponentProps<typeof Navigation>, "path
           label: "Resources",
           items: [
             { label: "Documentation", href: "/docs", icon: "m8 8-4 4 4 4m8-8 4 4-4 4m-3-12-2 16" },
-            { label: "Blog", href: "/blog", icon: "M4 19V5h16v14H4Zm4-10h8m-8 5h5" },
+            { label: "Blog", icon: "M4 19V5h16v14H4Zm4-10h8m-8 5h5" },
           ],
         },
       ]}

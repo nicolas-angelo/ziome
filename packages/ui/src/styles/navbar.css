@@ -130,7 +130,7 @@
 .nav-resources[open] summary svg {
   transform: rotate(180deg);
 }
-.nav-resource-links a svg {
+.nav-resource-links :is(a, .nav-resource-label) svg {
   width: 17px;
   height: 17px;
   flex: none;
@@ -150,7 +150,7 @@
     color: var(--popover-foreground);
     box-shadow: 0 12px 30px #0003;
   }
-  .site-nav-links .nav-resource-links a {
+  .site-nav-links .nav-resource-links :is(a, .nav-resource-label) {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -538,11 +538,16 @@
     padding-inline: 2px;
     padding-block-end: 8px;
   }
-  .mobile-nav-links .nav-resource-links a {
+  .mobile-nav-links .nav-resource-links :is(a, .nav-resource-label) {
+    display: flex;
+    align-items: center;
     gap: 12px;
     min-height: 44px;
     font-size: 16px;
     font-weight: 500;
+  }
+  .mobile-nav-links .nav-resource-label {
+    padding: 12px 2px;
   }
   @media (hover: hover) {
     .mobile-nav-links > a:hover,
