@@ -5,7 +5,6 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   createContext,
   type ReactNode,
-  type ComponentProps,
   useCallback,
   useContext,
   useEffect,
@@ -117,20 +116,40 @@ export function RouteSheet({ href, title, description, children }: SheetEntry) {
 export function RoutedSheetPanel({
   entry,
   index = 0,
-  onTravelStatusChange,
+  onDrag,
+  onRequestDismiss,
 }: {
   entry: SheetEntry;
+  onRequestDismiss?: () => void;
   index?: number;
-  onTravelStatusChange?: ComponentProps<
-    typeof Sheet.View
-  >["onTravelStatusChange"];
+  onDrag?: () => void;
 }) {
   return (
     <Sheet.Portal>
       <Sheet.View
         className="z-[400] h-(--silk-100-lvh-dvh-pct)"
         contentPlacement="bottom"
-        onTravelStatusChange={onTravelStatusChange}
+        onTouchMoveCapture={onDrag}
+        onPointerMoveCapture={
+          onDrag &&
+          ((event) => {
+            if (event.buttons === 1) onDrag();
+          })
+        }
+        onClickOutside={
+          onRequestDismiss &&
+          ((event) => {
+            event.changeDefault({ dismiss: false });
+            onRequestDismiss();
+          })
+        }
+        onEscapeKeyDown={
+          onRequestDismiss &&
+          ((event) => {
+            event.changeDefault({ dismiss: false });
+            onRequestDismiss();
+          })
+        }
         nativeEdgeSwipePrevention
       >
         <Sheet.Backdrop
@@ -159,6 +178,13 @@ export function RoutedSheetPanel({
             >
               <Sheet.Trigger
                 action="dismiss"
+                onPress={
+                  onRequestDismiss &&
+                  ((event) => {
+                    event.changeDefault({ runAction: false });
+                    onRequestDismiss();
+                  })
+                }
                 className="absolute left-[14px] grid size-[42px] cursor-pointer place-items-center rounded-full border-0 bg-transparent text-brand hover:bg-secondary"
                 aria-label={`Close ${entry.title}`}
               >

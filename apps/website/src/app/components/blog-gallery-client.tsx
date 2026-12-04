@@ -2,7 +2,14 @@
 
 import { Sheet } from "@silk-hq/components";
 import { usePathname } from "next/navigation";
-import { lazy, Suspense, type MouseEvent } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
 import { RoutedSheetPanel } from "./routed-sheets";
 
 const BlogArticle = lazy(() => import("./blog-sheet-article"));
@@ -22,39 +29,82 @@ export function blogDate(value: string) {
   }).format(new Date(value));
 }
 
-function openInSheet(event: MouseEvent<HTMLAnchorElement>) {
-  if (
-    event.defaultPrevented ||
-    event.button !== 0 ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey
-  )
-    return;
-
-  event.preventDefault();
-  // Blume owns document requests. A local history entry keeps the gallery
-  // mounted during ordinary navigation and restores it on Back.
-  window.history.pushState(null, "", event.currentTarget.href);
-}
-
 export function BlogGalleryClient({ posts }: { posts: BlogPostSummary[] }) {
   const pathname = usePathname();
   const active = posts.find((post) => post.href === pathname);
+  const [lastOpened, setLastOpened] = useState<BlogPostSummary>();
+  const [presentation, setPresentation] = useState(0);
+  const dismissing = useRef(false);
+  const swipeInProgress = useRef(false);
+  const article = active ?? lastOpened ?? posts[0];
+
+  useEffect(() => {
+    function resetGestures() {
+      // A Forward navigation may arrive while the previous exit is animating.
+      if (posts.some((post) => post.href === window.location.pathname)) {
+        setPresentation((previous) => previous + 1);
+      }
+      dismissing.current = false;
+      swipeInProgress.current = false;
+    }
+    window.addEventListener("popstate", resetGestures);
+    return () => window.removeEventListener("popstate", resetGestures);
+  }, [posts]);
+
+  function openInSheet(
+    event: MouseEvent<HTMLAnchorElement>,
+    post: BlogPostSummary,
+  ) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    // A second tap during the entrance animation must not push another entry.
+    if (window.location.pathname === post.href) return;
+    dismissing.current = false;
+    swipeInProgress.current = false;
+    setLastOpened(post);
+    setPresentation((previous) => previous + 1);
+    window.history.pushState(null, "", post.href);
+  }
+
+  function dismissSheet() {
+    if (
+      !active ||
+      dismissing.current ||
+      window.location.pathname !== active.href
+    )
+      return;
+    dismissing.current = true;
+    window.history.back();
+  }
 
   return (
     <>
-      {active && (
+      {article && (
         <Sheet.Root
-          key={active.href}
+          key={presentation}
           className="contents"
           license="commercial"
-          defaultPresented
+          presented={Boolean(active)}
+          onPresentedChange={(presented) => {
+            // Controlled state changes during Back/Forward also generate this
+            // callback. Only a swipe should request history navigation here.
+            if (!presented && swipeInProgress.current) {
+              swipeInProgress.current = false;
+              dismissSheet();
+            }
+          }}
         >
           <RoutedSheetPanel
             entry={{
-              ...active,
+              ...article,
               children: (
                 <Suspense
                   fallback={
@@ -63,16 +113,13 @@ export function BlogGalleryClient({ posts }: { posts: BlogPostSummary[] }) {
                     </p>
                   }
                 >
-                  <BlogArticle post={active} />
+                  <BlogArticle key={article.href} post={article} />
                 </Suspense>
               ),
             }}
-            onTravelStatusChange={(status) => {
-              if (
-                status === "exiting" &&
-                window.location.pathname === active.href
-              )
-                window.history.back();
+            onRequestDismiss={dismissSheet}
+            onDrag={() => {
+              swipeInProgress.current = true;
             }}
           />
         </Sheet.Root>
@@ -85,7 +132,7 @@ export function BlogGalleryClient({ posts }: { posts: BlogPostSummary[] }) {
           >
             <a
               href={post.href}
-              onClick={openInSheet}
+              onClick={(event) => openInSheet(event, post)}
               className="flex h-full flex-col items-start rounded-[20px] border border-solid border-border bg-linear-to-br from-card to-background p-6 text-foreground no-underline hover:border-muted-foreground focus-visible:outline-2 focus-visible:outline-brand sm:p-8"
             >
               {post.date && (
