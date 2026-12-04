@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "blume dev --port 3001",
-    "build": "blume build && node scripts/stage-origin.mjs",
+    "build": "blume build",
     "preview": "blume preview"
   },
   "dependencies": {

@@ -2,7 +2,7 @@ import { defineConfig } from "blume";
 
 export default defineConfig({
   title: "Zonos Docs",
-  logo: { image: "/zonos-mark.svg", text: "Docs" },
+  logo: { image: "/zonos-mark.svg", text: "Docs", href: "/docs" },
   content: { root: "content" },
   description: "Documentation for the Zonos platform.",
   theme: {
@@ -14,6 +14,5 @@ export default defineConfig({
   },
   deployment: {
     site: process.env.NEXT_PUBLIC_SITE_URL ?? "https://zonos-ai.vercel.app",
-    base: "/docs",
   },
 });
