@@ -56,6 +56,12 @@
     0 0 0 4.5px color-mix(in srgb, var(--ring) 70.1961%, transparent),
     0 12px 32px var(--tui-window-box-shadow);
 }
+.site-header[data-scrolled="true"][data-nav-theme="dark"] .site-nav {
+  box-shadow:
+    0 0 0 3px var(--site-header-box-shadow),
+    0 0 0 4.5px color-mix(in srgb, var(--ring) 70.1961%, transparent),
+    var(--dark-nav-elevation);
+}
 .site-nav .brand {
   white-space: nowrap;
 }

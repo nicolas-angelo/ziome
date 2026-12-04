@@ -4,6 +4,7 @@
   "exports": {
     ".": "./index.tsx",
     "./styles.css": "./styles.css",
+    "./midnight.css": "./midnight.css",
     "./zonos-icon": "./zonos-icon.tsx"
   },
   "peerDependencies": { "react": "^19.3.0" },

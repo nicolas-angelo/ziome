@@ -1,3 +1,5 @@
+@import "site-navigation/midnight.css";
+
 /* Midnight: black and charcoal surfaces with a bold mint-green accent.
  * Imported only by the main-site route group layout.
  * Tokens are document-scoped, including body-mounted portals.
@@ -6,16 +8,11 @@
 html[data-site-theme="home"] {
   --font-code: var(--font-ioskeley-mono), monospace;
   --font-mono: var(--font-ioskeley-mono), monospace;
-  --nav-height: 85px;
-  --nav-height-mobile: 70px;
-  --nav-height-scrolled: 51px;
-  --nav-height-scrolled-mobile: 46px;
   --stack-code-panel-border: #353535;
   --stack-brand-tile: #292929;
   --stack-card-shadow: 0 12px 28px #00000080, 0 3px 8px #00000066;
   --surface-grain-opacity: 0.008;
   --font-label: var(--font-body);
-  --font-navigation: var(--font-body);
   --font-footer: var(--font-body);
   --hero-ambient-strength: 0%;
   --stack-ambient-strength: 0%;
@@ -267,17 +264,6 @@ html[data-site-theme="home"] {
   --story-cta-border: #7e7e7e;
   --story-cta-text: #d7ebe4;
   --story-cta-background: #292929;
-  --site-nav-box-shadow: #30303000;
-  --site-nav-box-shadow-2: #0000;
-  --site-header-border-color: #393939b3;
-  --site-header-background: #111111f5;
-  --dark-nav-elevation: 0 3px 6px #0002, 0 9px 22px #0003;
-  --site-header-box-shadow: #1b1b1be6;
-  --site-nav-links-text: #a1a1aa;
-  --site-nav-links-text-2: var(--foreground);
-  --menu-toggle-text: #b4b4bc;
-  --site-nav-links-background: #121212f5;
-  --site-nav-links-border: #393939;
   --hero-grid-mask-image: #000;
   --rune-carving-background: #0d0d0d;
   --rune-carving-filter: #87927b55;
@@ -305,16 +291,6 @@ html[data-colorway="midnight"] {
 
 html[data-colorway="midnight"] .home-hero {
   background: var(--home-graphite-wash);
-}
-
-html[data-colorway="midnight"]
-  .site-header[data-scrolled="false"][data-menu-open="false"]
-  .site-nav {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 /* The cutout reveals the section above the tab. A fine edge keeps it

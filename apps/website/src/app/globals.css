@@ -5120,12 +5120,6 @@
   .site-header:not([data-scrolled="true"]) .site-nav {
     box-shadow: none;
   }
-  .site-header[data-scrolled="true"][data-nav-theme="dark"] .site-nav {
-    box-shadow:
-      0 0 0 3px var(--site-header-box-shadow),
-      0 0 0 4.5px color-mix(in srgb, var(--ring) 70.1961%, transparent),
-      var(--dark-nav-elevation);
-  }
   .site-header[data-scrolled="true"][data-nav-theme="light"] .site-nav {
     background: var(--light-nav-pill-background);
     box-shadow: var(--light-nav-shadow);

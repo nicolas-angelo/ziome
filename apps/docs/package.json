@@ -12,6 +12,9 @@
   },
   "dependencies": {
     "blume": "^2.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "site-navigation": "workspace:*",
     "clsx": "^2.1.1",
     "shadcn": "^4.24.1",
     "tailwind-merge": "^3.7.0",

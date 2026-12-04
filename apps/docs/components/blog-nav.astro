@@ -1,0 +1,23 @@
+---
+import Navigation from "./blog-navigation";
+import "site-navigation/styles.css";
+import "site-navigation/midnight.css";
+---
+
+<div class="blog-site-navigation">
+  <Navigation pathname={Astro.url.pathname} client:load />
+</div>
+
+<style>
+  .blog-site-navigation {
+    --font-body: var(--blume-ff-geist, ui-sans-serif), sans-serif;
+    --background: #090909;
+    --foreground: #f4f4f5;
+    --secondary-foreground: #e4e4e7;
+    --primary: #79debb;
+    --ring: #525252;
+    --tui-window-box-shadow: #0005;
+    font-family: var(--font-body);
+    color: var(--foreground);
+  }
+</style>
