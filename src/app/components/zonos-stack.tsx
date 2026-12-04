@@ -11,103 +11,22 @@ import {
 import {
   IconActivity,
   IconArrowRight,
+  IconCloud,
   IconCode,
+  IconDeviceLaptop,
+  IconServer,
   IconMarkdown,
   IconTerminal2,
   IconWebhook,
 } from "@tabler/icons-react";
 import Image from "next/image";
-import { type CSSProperties, useId } from "react";
+import type { CSSProperties } from "react";
 import { DarkSection } from "@/components/dark-section";
 import { ZonosIcon } from "@/components/icons/zonos";
 import { BentoCard, BentoGrid } from "@/components/ui/bento";
-import { RuntimeBlueprint } from "./runtime-blueprint";
+import { AgentsSdkExample } from "./agents-sdk-example";
 import { SectionHeading } from "./section-heading";
 import styles from "./zonos-stack.module.css";
-
-function CoreVisual() {
-  return (
-    <div
-      className={styles.coreVisual}
-      role="img"
-      aria-label="This code example configures an API Maintainer with an objective. It alternates between a Sentry signal with a Daytona sandbox and a GitHub signal with a Vercel sandbox."
-    >
-      <div className={styles.codeFile} aria-hidden="true">
-        <pre className={styles.code}>
-          <code>
-            <span className={styles.codeImportKeyword}>import</span>
-            {" { "}
-            <span className={styles.codeFunction}>createAgent</span>
-            {" } "}
-            <span className={styles.codeImportKeyword}>from</span>{" "}
-            <span className={styles.codeString}>{"'@zonos/agents'"}</span>
-            {"\n"}
-            <span className={styles.codeImportKeyword}>import</span>
-            {" { "}
-            <span className={styles.codeCycle}>
-              <span className={styles.codeFunction}>daytona</span>
-              <span className={styles.codeFunction}>vercel</span>
-            </span>
-            {" } "}
-            <span className={styles.codeImportKeyword}>from</span>{" "}
-            <span className={styles.codeString}>
-              {"'@zonos/agents/sandbox'"}
-            </span>
-            {"\n\n"}
-            <span className={styles.codeDeclaration}>const agent</span>
-            {" = "}
-            <span className={styles.codeFunction}>createAgent</span>
-            {"({\n  "}
-            <span className={styles.codeProperty}>name</span>
-            {": "}
-            <span className={styles.codeString}>{"'API Maintainer'"}</span>
-            {",\n  "}
-            <span className={styles.codeProperty}>signals</span>
-            {": ["}
-            <span className={`${styles.codeCycle} ${styles.codeSignalCycle}`}>
-              <span className={styles.codeString}>
-                {"'sentry.issue.created'"}
-              </span>
-              <span className={styles.codeString}>
-                {"'github.pull_request.opened'"}
-              </span>
-            </span>
-            {"],\n  "}
-            <span className={styles.codeProperty}>sandbox</span>
-            {": "}
-            <span className={styles.codeCycle}>
-              <span>
-                <span className={styles.codeFunction}>daytona</span>
-                {"({ "}
-                <span className={styles.codeProperty}>image</span>
-                {": "}
-                <span className={styles.codeString}>{"'bun/latest'"}</span>
-                {" })"}
-              </span>
-              <span>
-                <span className={styles.codeFunction}>vercel</span>
-                {"({ "}
-                <span className={styles.codeProperty}>image</span>
-                {": "}
-                <span className={styles.codeString}>
-                  {"'vercel/universal'"}
-                </span>
-                {" })"}
-              </span>
-            </span>
-            {",\n  "}
-            <span className={styles.codeProperty}>objectives</span>
-            {": ["}
-            <span className={styles.codeString}>
-              {"'Catch API regressions before the next deploy'"}
-            </span>
-            {"]\n});"}
-          </code>
-        </pre>
-      </div>
-    </div>
-  );
-}
 
 function PlainLogo() {
   return (
@@ -273,9 +192,21 @@ function PlatformVisual() {
   );
 }
 
-function NetworkVisual() {
-  const filterId = useId();
+const networkRoutes = [
+  "M103 120H161Q167 120 172 115L207 80Q211 76 218 76H257",
+  "M103 128H162Q169 128 175 134L205 154Q210 159 219 159H336",
+  "M257 76H321Q328 76 334 82L349 97Q354 102 362 102H485",
+  "M336 159H395Q402 159 408 153L455 116Q461 110 468 110H485",
+];
 
+const networkPeers = [
+  { x: 103, y: 124, angle: -7, Icon: IconTerminal2 },
+  { x: 257, y: 76, angle: 4, Icon: IconCloud },
+  { x: 336, y: 159, angle: -4, Icon: IconDeviceLaptop },
+  { x: 485, y: 106, angle: 7, Icon: IconServer },
+];
+
+function NetworkVisual() {
   return (
     <div
       className={styles.networkVisual}
@@ -283,39 +214,50 @@ function NetworkVisual() {
       aria-label="The Zonos Network distributes signals to agents across the network."
     >
       <div className={styles.networkField} aria-hidden="true">
+        <div className={styles.networkLight} />
         <svg
-          className={styles.networkFilters}
-          width="0"
-          height="0"
-          aria-hidden="true"
+          className={styles.networkPeers}
+          viewBox="88 31 312 169"
+          preserveAspectRatio="xMinYMid slice"
+          fill="none"
         >
           <defs>
-            <filter id={filterId} x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.013"
-                numOctaves="2"
-                seed="7"
-                result="mist"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="mist"
-                scale="21"
-                xChannelSelector="R"
-                yChannelSelector="G"
-              />
-            </filter>
+            <linearGradient id="network-peer-face" x1="0" y1="0" x2="0.8" y2="1" gradientUnits="objectBoundingBox">
+              <stop stopColor="#666d6b" />
+              <stop offset=".23" stopColor="#454b49" />
+              <stop offset=".62" stopColor="#313636" />
+              <stop offset="1" stopColor="#222728" />
+            </linearGradient>
+            <linearGradient id="network-peer-edge" x2=".55" y2="1">
+              <stop stopColor="#959d9a" />
+              <stop offset=".48" stopColor="#555c5a" />
+              <stop offset="1" stopColor="#303534" />
+            </linearGradient>
           </defs>
+          {networkRoutes.map((d, index) => (
+            <g key={d} strokeLinecap="round">
+              <path d={d} stroke="#161b1a" strokeWidth="2" />
+              <path d={d} stroke="#66716a" strokeWidth=".8" />
+              <path
+                d={d}
+                pathLength="100"
+                className={styles.networkPacket}
+                style={{ animationDelay: `-${[1.1, 4.4, 5.7, 2.9][index]}s` }}
+              />
+            </g>
+          ))}
+          {networkPeers.map(({ x, y, angle, Icon }) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${angle}) scale(.85)`}>
+              <g className={styles.peerModule}>
+                <rect x="-32" y="-24" width="64" height="51" rx="10" fill="#1b201f" stroke="#343b38" />
+                <rect x="-32" y="-28" width="64" height="51" rx="10" fill="url(#network-peer-face)" stroke="url(#network-peer-edge)" />
+                <Icon x="-19" y="-18" width="23" height="23" stroke={1.65} color="#c2e0d5" />
+                <path d="M-19 11H-3 M1 11H5" stroke="#747c77" strokeOpacity=".55" strokeWidth="2" />
+                <circle cx="17" cy="-7" r="2" fill="#a2e8cf" className={styles.networkPulse} />
+              </g>
+            </g>
+          ))}
         </svg>
-        <div
-          className={styles.networkLight}
-          style={{ filter: `url("#${filterId}")` }}
-        />
-        <div className={styles.networkDots} />
-        <div className={styles.networkCore}>
-          <ZonosIcon />
-        </div>
       </div>
     </div>
   );
@@ -323,120 +265,106 @@ function NetworkVisual() {
 
 export function ZonosStack() {
   return (
-    <>
-      <DarkSection className={styles.blueprintSection} data-home-divider="">
-        <RuntimeBlueprint />
-      </DarkSection>
-      <DarkSection className={styles.stackSection} data-home-divider="">
-        <section id="zonos-stack" aria-labelledby="stack-title">
-          <SectionHeading
-            align="center"
-            className="mx-auto max-w-[900px] [&_.eyebrow]:font-semibold"
-            eyebrow="The Stack"
-            title="Ship advanced agents faster"
-            id="stack-title"
-            description="Build your first agent in minutes. Extend it with capabilities. Deploy anywhere."
-          />
-          <BentoGrid className={styles.grid}>
-            <BentoCard
-              className={`${styles.card} ${styles.coreCard} ${styles.artworkFade} ${styles.softArtworkFade}`}
-            >
-              <div className={styles.copy}>
-                <h3>Agents SDK</h3>
-                <p>
-                  Build durable, continuously running agents with modular
-                  primitives in TypeScript.
-                </p>
-              </div>
-              <CoreVisual />
-            </BentoCard>
-            <BentoCard className={`${styles.card} ${styles.signalsCard}`}>
-              <LivewireEmitter />
-              <div className={styles.copy}>
-                <h3>
-                  Livewire<sup>™</sup> Signals SDK
-                </h3>
-                <p>
-                  Publish and subscribe to events across services, webhooks, and
-                  peer agents using a lightweight dispatch and transport client.
-                </p>
-              </div>
-            </BentoCard>
-            <BentoCard
-              className={`${styles.card} ${styles.platformCard} ${styles.artworkFade}`}
-            >
-              <div className={styles.copy}>
-                <h3>Platform SDK</h3>
-                <p>
-                  Provision agents and environments, create inboxes, fund
-                  wallets, enforce spend caps, and query run history via API.
-                </p>
-              </div>
-              <PlatformVisual />
-            </BentoCard>
-            <BentoCard
-              className={`${styles.card} ${styles.networkCard} ${styles.artworkFade}`}
-            >
-              <div className={styles.copy}>
-                <h3>Zonos Network</h3>
-                <p>
-                  Sends live signals across the wire to Zonos agents, giving
-                  them the context to recognize work and act.
-                </p>
-              </div>
-              <NetworkVisual />
-            </BentoCard>
-          </BentoGrid>
-        </section>
-        <section
-          className={styles.integrations}
-          aria-labelledby="agent-tools-title"
-        >
-          <SectionHeading
-            align="center"
-            title="Build agents with your agents"
-            id="agent-tools-title"
-            description="Zonos tools were built with agents in mind. Use your coding agent to set up and run Zonos."
-          />
-          <div className={styles.integrationGrid}>
-            <article className={styles.integration}>
-              <McpVisual />
-              <div className={styles.copy}>
-                <h3>Hand off work through MCP</h3>
-                <p>
-                  Connect your agent to Zonos so it can manage resources, assign
-                  tasks, and talk to other agents.
-                </p>
-                <button
-                  className={styles.integrationCta}
-                  type="button"
-                  disabled
-                >
-                  Configure MCP <IconArrowRight aria-hidden="true" size={14} />
-                </button>
-              </div>
-            </article>
-            <article className={styles.integration}>
-              <SkillsVisual />
-              <div className={styles.copy}>
-                <h3>Build your first Zonos agent</h3>
-                <p>
-                  Ask Claude, Codex, Cursor or Grok to set up Zonos and scaffold
-                  an agent.
-                </p>
-                <button
-                  className={styles.integrationCta}
-                  type="button"
-                  disabled
-                >
-                  Discover Zonos for agents{" "}
-                  <IconArrowRight aria-hidden="true" size={14} />
-                </button>
-              </div>
-            </article>
-          </div>
-        </section>
-      </DarkSection>
-    </>
+    <DarkSection className={styles.stackSection} data-home-divider="">
+      <section id="zonos-stack" aria-labelledby="stack-title">
+        <SectionHeading
+          align="center"
+          className="mx-auto max-w-[900px] [&_.eyebrow]:font-semibold"
+          eyebrow="The Stack"
+          title="Build with Zonos"
+          id="stack-title"
+          description="SDKs for writing and running agents, and a network for connecting them."
+        />
+        <BentoGrid className={styles.grid}>
+          <BentoCard
+            className={`${styles.card} ${styles.coreCard} ${styles.artworkFade} ${styles.softArtworkFade}`}
+          >
+            <div className={styles.copy}>
+              <h3>Agents SDK</h3>
+              <p>
+                Build long-running agents in TypeScript and extend what they
+                can do as your needs evolve.
+              </p>
+            </div>
+            <AgentsSdkExample />
+          </BentoCard>
+          <BentoCard className={`${styles.card} ${styles.signalsCard}`}>
+            <LivewireEmitter />
+            <div className={styles.copy}>
+              <h3>
+                Livewire<sup>™</sup> Signals SDK
+              </h3>
+              <p>
+                Publish and subscribe to events across services, webhooks, and
+                peer agents using a lightweight dispatch and transport client.
+              </p>
+            </div>
+          </BentoCard>
+          <BentoCard
+            className={`${styles.card} ${styles.platformCard} ${styles.artworkFade}`}
+          >
+            <div className={styles.copy}>
+              <h3>Platform SDK</h3>
+              <p>
+                Provision agents and environments, create inboxes, fund wallets,
+                enforce spend caps, and query run history via API.
+              </p>
+            </div>
+            <PlatformVisual />
+          </BentoCard>
+          <BentoCard
+            className={`${styles.card} ${styles.networkCard} ${styles.artworkFade}`}
+          >
+            <div className={styles.copy}>
+              <h3>Zonos Network</h3>
+              <p>
+                Connects hosted agents across environments so they can discover
+                peers, delegate tasks, and share context in real time.
+              </p>
+            </div>
+            <NetworkVisual />
+          </BentoCard>
+        </BentoGrid>
+      </section>
+      <section
+        className={styles.integrations}
+        aria-labelledby="agent-tools-title"
+      >
+        <SectionHeading
+          align="center"
+          title="Zonos for coding agents"
+          id="agent-tools-title"
+          description="Develop, run, and manage Zonos agents from your coding environment."
+        />
+        <div className={styles.integrationGrid}>
+          <article className={styles.integration}>
+            <McpVisual />
+            <div className={styles.copy}>
+              <h3>Talk to agents. Manage resources</h3>
+              <p>
+                Connect your coding agent to Zonos over MCP to message running
+                agents, assign work, and manage resources.
+              </p>
+              <button className={styles.integrationCta} type="button" disabled>
+                Configure MCP <IconArrowRight aria-hidden="true" size={14} />
+              </button>
+            </div>
+          </article>
+          <article className={styles.integration}>
+            <SkillsVisual />
+            <div className={styles.copy}>
+              <h3>Teach your coding agent to use Zonos</h3>
+              <p>
+                Official skills and plugins for working across the Zonos platform.
+              </p>
+              <button className={styles.integrationCta} type="button" disabled>
+                Discover Zonos for agents{" "}
+                <IconArrowRight aria-hidden="true" size={14} />
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </DarkSection>
   );
 }
