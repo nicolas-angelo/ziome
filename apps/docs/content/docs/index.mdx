@@ -1,0 +1,22 @@
+---
+title: Introduction
+description: Build long-lived agents in TypeScript. Deploy them to Zonos Cloud and give them work through messages or scheduled events.
+---
+
+<CardGroup cols={3}>
+  <Card title="Quickstart" href="/docs/quickstart" icon="terminal" arrow>
+    Deploy your first agent and send it a message.
+  </Card>
+  <Card title="Building Agents" href="/docs/building-agents" icon="bot" arrow>
+    Define an agent, resume a session, and add memory or scheduled work.
+  </Card>
+  <Card title="AI Assistance" href="/docs/ai-assistance" icon="sparkles" arrow>
+    Set up your coding assistant with Zonos skills and connect it to your workspace over MCP.
+  </Card>
+</CardGroup>
+
+## How Zonos fits together [!toc]
+
+- **Agents SDK** defines the agent’s behavior in TypeScript. Your application uses the SDK client to start or resume a session and send it work.
+- **Zonos Cloud** runs your deployed agent registry in a workspace. Use the CLI to deploy updates and inspect agents from your terminal.
+- **Sessions** keep conversations separate. Save a session ID to continue the same conversation when the next message arrives.

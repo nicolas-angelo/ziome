@@ -1,0 +1,107 @@
+---
+title: Quickstart
+description: Deploy a starter agent to Zonos Cloud and send it a message from TypeScript.
+---
+
+Deploy an agent that echoes your message. You’ll go from a new project to a running agent and a session you can reopen.
+
+Before you start, make sure you can sign in to Zonos Cloud.
+
+## Install the Zonos CLI
+
+Use your preferred package manager.
+
+<TabbedSnippet
+  defaultValue="npm"
+  label="Package manager"
+  configuration={{
+    type: "custom",
+    options: [
+      { id: "npm", label: "npm", command: "npm install zonos" },
+      { id: "pnpm", label: "pnpm", command: "pnpm add zonos" },
+      { id: "yarn", label: "yarn", command: "yarn add zonos" },
+      { id: "bun", label: "bun", command: "bun install zonos" },
+    ],
+  }}
+/>
+
+## Create a project
+
+Scaffold the starter and install its dependencies.
+
+```sh
+zonos init my-agent --install
+```
+
+Move into the new project directory.
+
+```sh
+cd my-agent
+```
+
+The starter defines `assistant` in `agents.ts`. The project’s `.zonos.json` points the CLI at that registry file.
+
+## Connect to Zonos Cloud
+
+Sign in from the terminal and finish authorization in your browser.
+
+```sh
+zonos login
+```
+
+Create a workspace for the project. If you already have a workspace, skip this command and use its name when linking.
+
+```sh
+zonos workspace create my-agent
+```
+
+Link the workspace from your project directory.
+
+```sh
+zonos workspace link my-agent
+```
+
+## Deploy the agent
+
+Deploy the registry to the linked workspace. Save the deployment details so the SDK client can connect to it.
+
+```sh
+zonos deploy > deployment.json
+```
+
+The deployment file contains connection details and may include a token. Keep it server-side and out of source control.
+
+## Send a message
+
+Create `client.ts` alongside `agents.ts`.
+
+```ts
+import { createClient } from "@zonos/agents";
+import type { registry } from "./agents";
+import deployment from "./deployment.json";
+
+const zonos = createClient<typeof registry>(deployment);
+const assistant = await zonos.agents.get("assistant");
+const session = await assistant.sessions.create();
+
+const reply = await session.send("Hello, Zonos");
+console.log(reply.text);
+```
+
+<TabbedSnippet
+  defaultValue="npm"
+  label="Package manager"
+  configuration={{ type: "package-managers", command: "tsx client.ts" }}
+/>
+
+The agent replies with `Received: Hello, Zonos`.
+
+## Inspect the agent
+
+Check the deployed agent’s status and sessions.
+
+```sh
+zonos agents assistant info
+```
+
+Continue to [Building Agents](/docs/building-agents) to give the agent a job beyond echoing messages.

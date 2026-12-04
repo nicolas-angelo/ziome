@@ -8,7 +8,17 @@ export default defineConfig({
   title: "Zonos Docs",
   logo: { image: "/zonos-mark.svg", text: "Docs", href: "/" },
   content: { root: "content" },
-  navigation: { sidebar: { items: ["/docs", "/docs/cli"] } },
+  navigation: {
+    sidebar: {
+      items: [
+        "/docs",
+        "/docs/quickstart",
+        "/docs/building-agents",
+        "/docs/ai-assistance",
+        "/docs/cli",
+      ],
+    },
+  },
   markdown: { code: { theme: { dark: zonosCodeTheme, light: zonosCodeTheme } } },
   description: "Documentation for the Zonos platform.",
   theme: {
