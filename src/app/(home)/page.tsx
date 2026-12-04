@@ -3,6 +3,7 @@ import { AgentHeroIllustration } from "@/app/components/agent-hero-illustration"
 import { GetStartedCta } from "@/app/components/get-started-cta";
 import { IntegrationsSection } from "@/app/components/integrations-section";
 import { PageArrival } from "@/app/components/page-link";
+import { ProactiveCallout } from "@/app/components/proactive-callout";
 import { ProactiveRuntime } from "@/app/components/proactive-runtime";
 import { HomeHeroHeading, Lead } from "@/app/components/typography";
 import { ZonosStack } from "@/app/components/zonos-stack";
@@ -61,6 +62,7 @@ export default function HomePage() {
         </section>
       </div>
       <ProactiveRuntime />
+      <ProactiveCallout />
       <ZonosStack />
       <IntegrationsSection />
       <GetStartedCta />

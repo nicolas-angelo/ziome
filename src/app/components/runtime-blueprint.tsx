@@ -4,10 +4,7 @@ import { SectionHeading } from "./section-heading";
 
 export function RuntimeBlueprint() {
   return (
-    <section
-      className={styles.proactivityCallout}
-      aria-labelledby="initiative-title"
-    >
+    <div className={styles.proactivityCallout}>
       <SectionHeading
         as="h2"
         align="center"
@@ -20,6 +17,6 @@ export function RuntimeBlueprint() {
       <div className={styles.initiativeBody}>
         <ProactivityPrinciples />
       </div>
-    </section>
+    </div>
   );
 }

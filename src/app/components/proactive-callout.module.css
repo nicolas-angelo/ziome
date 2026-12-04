@@ -1,0 +1,4 @@
+.section {
+  --divider-surface: #252525;
+  --dark-section-background: var(--home-graphite-wash-raised);
+}
