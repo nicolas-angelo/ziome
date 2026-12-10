@@ -1,14 +1,26 @@
 .society-hero {
   --society-mint: #8cebc5;
+  /* Keep the next section's rising divider below the fold as browser controls retract. */
+  --society-divider-clearance: calc(100lvh - 100svh + var(--divider-rise));
   position: relative;
   isolation: isolate;
-  min-height: calc(100lvh + var(--divider-rise));
+  min-height: 100svh;
   display: grid;
   align-content: center;
   gap: clamp(28px, 5vw, 84px);
+  margin-block-end: var(--society-divider-clearance);
   padding: clamp(112px, 17svh, 180px) 5vw clamp(160px, 26svh, 290px);
   background: #06140f;
   color: #fff4dc;
+}
+
+.society-hero::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  height: var(--society-divider-clearance);
+  background: inherit;
 }
 
 .society-hero-background {
@@ -63,17 +75,26 @@
 @media (width < 900px) {
   .society-hero {
     justify-items: center;
-    grid-template-rows: auto minmax(clamp(112px, 26vw, 210px), 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
     gap: 0;
-    padding-bottom: calc(var(--divider-rise) + 24px);
+    padding: clamp(68px, 11svh, 112px) 0 calc(var(--divider-rise) + 14px);
   }
 
-  .society-copy { text-align: center; }
+  .society-copy {
+    padding-inline: 5vw;
+    text-align: center;
+  }
+
+  .society-copy h1 {
+    font-size: clamp(36px, min(11.5vw, 7.5svh), 56px);
+  }
+
   .society-copy p { margin-inline: auto; }
 
   .society-hero-background img { object-position: 63% bottom; }
   .society-hero-background::after {
-    background: linear-gradient(180deg, #020b08ed, #020b08ad 43%, transparent 66%, #06140f calc(100% - var(--scene-lift)));
+    background: linear-gradient(180deg, #020b08ed, #020b08ad 35%, transparent 56%, #06140f calc(100% - var(--scene-lift)));
   }
 
   .society-panels { display: none; }
@@ -82,7 +103,7 @@
     display: grid;
     grid-row: 3;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: min(100%, 540px);
+    width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;

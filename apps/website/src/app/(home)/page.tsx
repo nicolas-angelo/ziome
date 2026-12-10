@@ -49,7 +49,9 @@ export default function HomePage() {
         </div>
         <div className="society-copy">
           <h1 id="home-title">A society in the making.</h1>
-          <Lead>{description}</Lead>
+          <Lead className="max-[900px]:mt-[clamp(12px,2.5svh,26px)] max-[900px]:leading-[1.55]">
+            {description}
+          </Lead>
           {/* <div
             id="sdk-quickstart"
             className="mt-6 flex scroll-mt-24 flex-col items-start gap-5 px-[5%] sm:items-center"
