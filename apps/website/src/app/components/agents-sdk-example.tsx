@@ -6,7 +6,7 @@ export function AgentsSdkExample() {
     <div
       className="stack-agent-launch"
       role="img"
-      aria-label="Artemis comes online to map potential lunar ice deposits and flag sites for follow-up observations. Artemis searches the network for collaborators."
+      aria-label="Agent Artemis comes online to map potential lunar ice deposits and flag sites for follow-up observations. Artemis searches the network for collaborators."
     >
       <div className="stack-agent-command" aria-hidden="true">
         <IconTerminal2 />
@@ -16,7 +16,7 @@ export function AgentsSdkExample() {
       <div className="stack-agent-session" aria-hidden="true">
         <div className="stack-agent-session-header">
           <span className="stack-agent-avatar"><ZonosIcon /></span>
-          <strong>Artemis</strong>
+          <strong><span className="stack-agent-name-label">Agent:</span>{" "}Artemis</strong>
           <span className="stack-agent-status">Online</span>
         </div>
         <div className="stack-agent-objectives">

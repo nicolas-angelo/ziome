@@ -1822,6 +1822,10 @@
   font-size: 13px;
 }
 .stack-agent-session-header > strong { font: 600 12px var(--font-code); }
+.stack-agent-name-label {
+  color: #acbdb7;
+  font-weight: 400;
+}
 .stack-agent-avatar {
   display: grid;
   place-items: center;
