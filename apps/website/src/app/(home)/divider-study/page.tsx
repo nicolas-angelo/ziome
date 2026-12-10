@@ -1,6 +1,7 @@
+import { siteBrand } from "@zonos/site-content/brand";
 
 export const metadata = {
-  title: "Section divider studies · Zonos",
+  title: `Section divider studies · ${siteBrand.name}`,
   robots: { index: false, follow: false },
 };
 

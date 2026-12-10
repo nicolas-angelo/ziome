@@ -1,6 +1,6 @@
 ---
 title: Second Look
-description: A follow-up sample post in the Zonos blog.
+description: A follow-up sample post in the Ziome blog.
 type: blog
 featuredImage: ./image.webp
 category: Research

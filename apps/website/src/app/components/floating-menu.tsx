@@ -1,5 +1,6 @@
 "use client";
 
+import { siteBrand } from "@zonos/site-content/brand";
 import * as Popover from "@radix-ui/react-popover";
 import { Sheet } from "@silk-hq/components";
 import Link from "next/link";
@@ -55,12 +56,12 @@ export function FloatingMenu() {
     <button
       type="button"
       className={`fixed right-5 bottom-[max(20px,env(safe-area-inset-bottom))] z-[250] grid size-[54px] cursor-pointer place-items-center rounded-full border border-solid border-black p-0 text-primary shadow-[0_5px_18px_#0006,0_12px_32px_#0005,inset_0_1px_0_#ffffff08] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none md:right-[26px] md:bottom-[max(24px,env(safe-area-inset-bottom))] md:size-[58px] bg-linear-to-br from-zinc-700 to-zinc-900 ring-1 ring-black`}
-      aria-label={open ? "Close Zonos menu" : "Open Zonos menu"}
+      aria-label={open ? `Close ${siteBrand.name} menu` : `Open ${siteBrand.name} menu`}
     >
       <ZonosIcon className="h-7 w-[14px]" />
     </button>
   );
-  const title = view === "main" ? "Explore Zonos" : "From the lab";
+  const title = view === "main" ? `Explore ${siteBrand.name}` : "From the lab";
   const description =
     view === "main"
       ? "Find your next discovery."
@@ -101,7 +102,7 @@ export function FloatingMenu() {
           {description}
         </p>
         <nav
-          aria-label="Explore Zonos"
+          aria-label={`Explore ${siteBrand.name}`}
           className="grid animate-menu-enter gap-1 motion-reduce:animate-none [&_a]:flex [&_a]:w-full [&_a]:cursor-pointer [&_a]:items-center [&_a]:justify-between [&_a]:gap-[15px] [&_a]:rounded-xl [&_a]:border-0 [&_a]:bg-transparent [&_a]:px-3 [&_a]:py-[14px] [&_a]:text-left [&_a]:text-[15px] [&_a]:text-foreground [&_a:hover]:bg-secondary [&_button]:flex [&_button]:w-full [&_button]:cursor-pointer [&_button]:items-center [&_button]:justify-between [&_button]:gap-[15px] [&_button]:rounded-xl [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3 [&_button]:py-[14px] [&_button]:text-left [&_button]:text-[15px] [&_button]:text-foreground [&_button:hover]:bg-secondary [&_small]:mt-[5px] [&_small]:block [&_small]:text-xs [&_small]:text-muted-foreground [&>*>span:last-child]:text-brand"
           key={view}
         >
@@ -115,7 +116,7 @@ export function FloatingMenu() {
               </Link>
               <Link href="/story#awakening" onClick={close}>
                 <span>
-                  Meet Zonos<small>Intelligence with initiative</small>
+                  Meet {siteBrand.name}<small>Intelligence with initiative</small>
                 </span>
                 <span aria-hidden="true">↗</span>
               </Link>
@@ -148,7 +149,7 @@ export function FloatingMenu() {
               </Link>
               <Link href="/story#project-harness" onClick={close}>
                 <span>
-                  Zonos<small>The Agent</small>
+                  {siteBrand.name}<small>The Agent</small>
                 </span>
                 <span aria-hidden="true">↗</span>
               </Link>
@@ -223,7 +224,7 @@ export function FloatingMenu() {
           sideOffset={16}
           collisionPadding={20}
           className="z-[310] max-h-(--radix-popover-content-available-height) w-[350px] origin-(--radix-popover-content-transform-origin) animate-menu-enter overflow-y-auto rounded-[1.5rem] border border-solid border-border bg-popover text-popover-foreground shadow-[0_20px_60px_#0008] data-[state=closed]:animate-menu-leave motion-reduce:animate-none"
-          aria-label="Zonos menu"
+          aria-label={`${siteBrand.name} menu`}
         >
           {menu}
         </Popover.Content>

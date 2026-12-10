@@ -17,7 +17,7 @@ export function NavbarBrand({
   logo, title, divided, Link = "a", ...link
 }: Omit<ComponentProps<"a">, "className" | "title" | "href"> & {
   logo: ReactNode;
-  title: string;
+  title?: string;
   divided?: boolean;
   href: string;
   Link?: React.ComponentType<React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }> | "a";
@@ -26,7 +26,7 @@ export function NavbarBrand({
     <Link {...link} className="brand">
       {logo}
       {divided && <span aria-hidden="true" className="navbar-brand-divider" />}
-      <span>{title}</span>
+      {title && <span>{title}</span>}
     </Link>
   );
 }

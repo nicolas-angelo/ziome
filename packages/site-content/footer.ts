@@ -1,6 +1,9 @@
+import { siteBrand } from "./brand";
+
 export const siteFooter = {
-  copyright: "2026 Zonos",
+  copyright: `2026 ${siteBrand.name}`,
   groups: [
+    /*
     {
       title: "Developers",
       items: [{ label: "CLI", href: "/cli" }, { label: "MCP" }],
@@ -8,7 +11,7 @@ export const siteFooter = {
     {
       title: "Resources",
       items: [
-        { label: "Documentation", href: "/docs" },
+        // { label: "Documentation", href: "/docs" },
         { label: "Blog" },
       ],
     },
@@ -16,5 +19,6 @@ export const siteFooter = {
       title: "Company",
       items: [{ label: "About" }],
     },
+    */
   ],
 };

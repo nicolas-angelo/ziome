@@ -1,3 +1,4 @@
+import { siteBrand } from "@zonos/site-content/brand";
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
@@ -34,23 +35,23 @@ export const siteMetadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://zonos-ai.vercel.app",
   ),
-  title: "Zonos - Open, AI Native Tools",
+  title: `${siteBrand.name} - Open, AI Native Tools`,
   description:
-    "Proactive by nature, durable by design, and yours to extend. Run Zonos anywhere and everywhere.",
+    `Proactive by nature, durable by design, and yours to extend. Run ${siteBrand.name} anywhere and everywhere.`,
   openGraph: {
-    title: "Zonos - Open, AI Native Tools",
+    title: `${siteBrand.name} - Open, AI Native Tools`,
     description:
-      "Proactive by nature, durable by design, and yours to extend. Run Zonos anywhere and everywhere.",
-    siteName: "Zonos",
+      `Proactive by nature, durable by design, and yours to extend. Run ${siteBrand.name} anywhere and everywhere.`,
+    siteName: siteBrand.name,
     images: [socialImage],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     images: [socialImage],
-    title: "Zonos - Open, AI Native Tools",
+    title: `${siteBrand.name} - Open, AI Native Tools`,
     description:
-      "Proactive by nature, durable by design, and yours to extend. Run Zonos anywhere and everywhere.",
+      `Proactive by nature, durable by design, and yours to extend. Run ${siteBrand.name} anywhere and everywhere.`,
   },
   icons: {
     icon: [

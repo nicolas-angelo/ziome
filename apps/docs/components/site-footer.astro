@@ -1,12 +1,13 @@
 ---
+import { siteBrand } from "@zonos/site-content/brand";
+import { BrandLogo } from "@zonos/ui/components/brand-logo";
 import { siteFooter } from "@zonos/site-content/footer";
 import { Footer } from "@zonos/ui/components/footer";
 import { NavbarBrand } from "@zonos/ui/components/navbar-shell";
-import logoMarkup from "../zonos-mark.svg?raw";
 ---
 
 <Footer {...siteFooter} divider>
-  <NavbarBrand slot="brand" href="/" title="zonos" aria-label="Zonos home">
-    <span slot="logo" aria-hidden="true" class="site-footer-emblem" set:html={logoMarkup} />
+  <NavbarBrand slot="brand" href="/" aria-label={`${siteBrand.name} home`}>
+    <Fragment slot="logo"><BrandLogo /></Fragment>
   </NavbarBrand>
 </Footer>

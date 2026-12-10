@@ -1,12 +1,12 @@
 ---
-title: Meet the Zonos CLI
-description: Scaffold an agent project, deploy it to Zonos Cloud, and inspect it from your terminal.
+title: Meet the Ziome CLI
+description: Scaffold an agent project, deploy it to Ziome Cloud, and inspect it from your terminal.
 type: blog
 category: Announcements
 date: 2026-12-04
 ---
 
-The Zonos CLI takes you from a local TypeScript project to a deployed agent. Install it with Bun.
+The Ziome CLI takes you from a local TypeScript project to a deployed agent. Install it with Bun.
 
 ```sh
 bun install zonos
@@ -19,7 +19,7 @@ zonos init my-agent --install
 cd my-agent
 ```
 
-Sign in to your Zonos Cloud account.
+Sign in to your Ziome Cloud account.
 
 ```sh
 zonos login
@@ -44,4 +44,4 @@ The starter registers an agent named `assistant`. Check its status and active se
 zonos agents assistant info
 ```
 
-[Read the Quickstart](/docs/quickstart) for setup and deployment details.
+<!-- [Read the Quickstart](/docs/quickstart) for setup and deployment details. -->

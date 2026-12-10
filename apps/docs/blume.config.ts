@@ -1,3 +1,4 @@
+import { siteBrand } from "@zonos/site-content/brand";
 import { defineConfig } from "blume";
 
 import { z } from "zod";
@@ -5,8 +6,8 @@ import { zonosCodeTheme } from "./lib/code-theme";
 
 export default defineConfig({
   frontmatter: { extend: { featuredImage: z.string().optional(), category: z.string().optional() } },
-  title: "Zonos Docs",
-  logo: { image: "/zonos-mark.svg", text: "Docs", href: "/" },
+  title: `${siteBrand.name} Docs`,
+  logo: { image: siteBrand.logo.src, text: "Docs", href: "/" },
   content: { root: "content" },
   navigation: {
     sidebar: {
@@ -19,7 +20,7 @@ export default defineConfig({
     },
   },
   markdown: { code: { theme: { dark: zonosCodeTheme, light: zonosCodeTheme } } },
-  description: "Documentation for the Zonos platform.",
+  description: `Documentation for the ${siteBrand.name} platform.`,
   theme: {
     mode: "dark",
     toggle: false,

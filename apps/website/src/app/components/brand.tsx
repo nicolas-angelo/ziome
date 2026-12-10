@@ -1,9 +1,10 @@
+import { siteBrand } from "@zonos/site-content/brand";
+import { BrandLogo } from "@zonos/ui/components/brand-logo";
 import type { ComponentProps } from "react";
-import { ZonosIcon } from "@/components/icons/zonos";
 import { cn } from "@zonos/ui/lib/utils";
 import { PageLink } from "./page-link";
 
-/** Shared Zonos identity for navigation and footer. */
+/** Shared brand identity for navigation and footer. */
 export function Brand({
   className,
   ...props
@@ -11,12 +12,11 @@ export function Brand({
   return (
     <PageLink
       href="/"
-      aria-label="Zonos home"
+      aria-label={`${siteBrand.name} home`}
       {...props}
       className={cn("brand", className)}
     >
-      <ZonosIcon className="h-[1.16cap] w-auto shrink-0 text-primary" />
-      <span>zonos</span>
+      <BrandLogo />
     </PageLink>
   );
 }

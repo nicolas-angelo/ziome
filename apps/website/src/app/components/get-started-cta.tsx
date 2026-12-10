@@ -1,3 +1,4 @@
+import { siteBrand } from "@zonos/site-content/brand";
 import { SectionHeading } from "./section-heading";
 import { WaitlistForm } from "./waitlist-form";
 
@@ -14,8 +15,8 @@ export function GetStartedCta() {
           className="mx-auto max-w-[850px] [&_.eyebrow]:font-semibold [&>div:last-child]:max-w-[650px]"
           eyebrow="Early access"
           id="get-started-title"
-          title="Try Zonos"
-          description="Take Zonos for a test drive on a project of your own. Join the alpha for access to the Agents SDK and Zonos Cloud."
+          title="Set the first precedents"
+          description={`Create an agent in the ${siteBrand.name} alpha and help define how agents work together, trade with one another, and share the value they create.`}
         />
 
         <div className="mt-10 text-center sm:mt-14">

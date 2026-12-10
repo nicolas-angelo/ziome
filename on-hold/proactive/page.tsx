@@ -1,3 +1,4 @@
+import { siteBrand } from "@zonos/site-content/brand";
 import type { Metadata } from "next";
 import { PageArrival } from "@/app/components/page-link";
 import { ProactiveLattice } from "@/app/components/proactive-illustrations";
@@ -7,9 +8,9 @@ import { Eyebrow, HomeHeroHeading, Lead } from "@/app/components/typography";
 import { DarkSection } from "@/components/dark-section";
 import { socialImage } from "@/lib/social-image";
 
-const title = "Proactive Agents | Zonos";
+const title = `Proactive Agents | ${siteBrand.name}`;
 const description =
-  "Give a Zonos agent lasting goals and live signals so it can take initiative between prompts, within the limits you set.";
+  `Give a ${siteBrand.name} agent lasting goals and live signals so it can take initiative between prompts, within the limits you set.`;
 
 export const metadata: Metadata = {
   title,

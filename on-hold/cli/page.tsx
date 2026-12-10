@@ -1,6 +1,9 @@
-import { IconArrowUpRight, IconTerminal2 } from "@tabler/icons-react";
+import { siteBrand } from "@zonos/site-content/brand";
+import { IconTerminal2 } from "@tabler/icons-react";
+// import { IconArrowUpRight } from "@tabler/icons-react";
 import type { Metadata } from "next";
-import { PageArrival, PageLink } from "@/app/components/page-link";
+import { PageArrival } from "@/app/components/page-link";
+// import { PageLink } from "@/app/components/page-link";
 import { SectionHeading } from "@/app/components/section-heading";
 import { Eyebrow, HomeHeroHeading, Lead } from "@/app/components/typography";
 import { AnimatedCopyButton } from "@zonos/ui/components/animated-copy-button";
@@ -8,9 +11,9 @@ import { ShellCommand } from "@zonos/ui/components/shell-command";
 import { DarkSection } from "@/components/dark-section";
 import { socialImage } from "@/lib/social-image";
 
-const title = "Zonos CLI";
+const title = `${siteBrand.name} CLI`;
 const description =
-  "Scaffold an agent project, deploy to Zonos Cloud, and inspect running sessions from your terminal.";
+  `Scaffold an agent project, deploy to ${siteBrand.name} Cloud, and inspect running sessions from your terminal.`;
 
 export const metadata: Metadata = {
   title,
@@ -21,13 +24,13 @@ export const metadata: Metadata = {
 };
 
 const commands = [
-  "bun install zonos",
-  "zonos init my-agent --install",
+  "bun install ziome",
+  "ziome init my-agent --install",
   "cd my-agent",
-  "zonos login",
-  "zonos workspace create my-agent",
-  "zonos workspace link my-agent",
-  "zonos deploy",
+  "ziome login",
+  "ziome workspace create my-agent",
+  "ziome workspace link my-agent",
+  "ziome deploy",
 ];
 
 const workflow = [
@@ -37,39 +40,39 @@ const workflow = [
   },
   {
     title: "Link a workspace",
-    description: "Sign in, then connect your project to a new or existing Zonos Cloud workspace.",
+    description: `Sign in, then connect your project to a new or existing ${siteBrand.name} Cloud workspace.`,
   },
   {
     title: "Deploy your registry",
-    description: "Send your agent definitions to Zonos Cloud and get the connection details for your SDK client.",
+    description: `Send your agent definitions to ${siteBrand.name} Cloud and get the connection details for your SDK client.`,
   },
 ];
 
 const operations = [
   {
     title: "Inspect an agent",
-    command: "zonos agents assistant info",
+    command: "ziome agents assistant info",
     description: "Check the agent’s mode, machine state, and active sessions.",
   },
   {
     title: "Follow a session",
-    command: "zonos agents assistant logs --session <id> --follow",
+    command: "ziome agents assistant logs --session <id> --follow",
     description: "Read or stream session events as JSON lines.",
   },
   {
     title: "Review objectives",
-    command: "zonos agents assistant objectives list",
+    command: "ziome agents assistant objectives list",
     description: "See the objectives assigned to an agent.",
   },
 ];
 
-function QuickstartLink() {
+/* function QuickstartLink() {
   return (
     <PageLink href="/docs/quickstart" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline hover:underline-offset-4">
       Read the quickstart <IconArrowUpRight size={16} aria-hidden />
     </PageLink>
   );
-}
+} */
 
 export default function CliPage() {
   return (
@@ -83,7 +86,7 @@ export default function CliPage() {
               {title}
             </HomeHeroHeading>
             <Lead className="mt-5 max-w-[45ch]">{description}</Lead>
-            <QuickstartLink />
+            {/* <QuickstartLink /> */}
           </div>
 
           <figure className="m-0 min-w-0 overflow-hidden rounded-[20px] [border:var(--satin-card-border)] [background:var(--satin-card-sheen),var(--satin-card-base)] [box-shadow:var(--satin-card-shadow)]">

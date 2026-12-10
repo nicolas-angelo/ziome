@@ -1,10 +1,12 @@
-# Zonos
+# Ziome
 
 The Next.js website and Blume docs share a Bun workspace and a root lockfile.
 
 ## Development
 
-Run `bun install --frozen-lockfile` at the repository root, then `bun run dev`.
+Run `bun install --frozen-lockfile` at the repository root and follow the
+[one-time Armor setup](.agents/docs/env.md). Then run `bun run dev:apps` from the
+root to load the website environment and start both apps.
 Open the website at http://localhost:3000 and the docs at http://localhost:3000/docs.
 
 `bun run build` builds both apps. To build one, use `bun run build --filter=website`

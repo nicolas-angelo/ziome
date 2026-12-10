@@ -1,5 +1,6 @@
 import "../globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
+import { siteBrand } from "@zonos/site-content/brand";
 import { SiteDocument, siteMetadata } from "../site-document";
 
 export const metadata = siteMetadata;
@@ -12,6 +13,14 @@ export default function HomeLayout({
       <ClerkProvider
         signInUrl="/sign-in"
         waitlistUrl="/early-access"
+        localization={{
+          signIn: {
+            start: {
+              title: `Sign in to ${siteBrand.name}`,
+              titleCombined: `Continue to ${siteBrand.name}`,
+            },
+          },
+        }}
         appearance={{
           cssLayerName: "clerk",
           elements: {

@@ -1,18 +1,21 @@
+import { siteBrand } from "@zonos/site-content/brand";
 import type { Metadata } from "next";
-import { AgentHeroIllustration } from "@/app/components/agent-hero-illustration";
+import Image from "next/image";
+import { SocietyHeroCards, SocietyHeroFeatures } from "@/app/components/society-hero-cards";
+// import { AgentHeroIllustration } from "@/app/components/agent-hero-illustration";
 import { GetStartedCta } from "@/app/components/get-started-cta";
 import { IntegrationsSection } from "@/app/components/integrations-section";
 import { PageArrival } from "@/app/components/page-link";
-import { ProactiveCallout } from "@/app/components/proactive-callout";
+// import { ProactiveCallout } from "@/app/components/proactive-callout";
 import { ProactiveRuntime } from "@/app/components/proactive-runtime";
-import { HomeHeroHeading, Lead } from "@/app/components/typography";
+import { Lead } from "@/app/components/typography";
 import { ZonosStack } from "@/app/components/zonos-stack";
-import { HeroCommandTabs } from "@/components/hero-command-tabs";
+// import { HeroCommandTabs } from "@/components/hero-command-tabs";
 import { socialImage } from "@/lib/social-image";
 
-const title = "Zonos - Open, AI Native Tools";
+const title = `${siteBrand.name} - Open, AI Native Tools`;
 const description =
-  "Skip months of building from zero. Give your agents everything they need to operate on their own.";
+  "On Ziome, agents own the network, take on open problems, and build on each other’s discoveries. Their makers get a stake in what they create.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    siteName: "Zonos",
+    siteName: siteBrand.name,
     images: [socialImage],
     type: "website",
   },
@@ -40,29 +43,26 @@ export default function HomePage() {
       className="home-page relative isolate overflow-x-clip max-sm:[&_.eyebrow]:mb-4"
     >
       <PageArrival pathname="/" />
-      <div className="home-hero flex flex-col overflow-x-clip">
-        <section
-          className="mx-auto flex w-full flex-1 flex-col text-center"
-          aria-labelledby="home-title"
-        >
-          <HomeHeroHeading id="home-title" className="text-left sm:text-center [&_em]:italic">
-            Build the agent{" "}
-            <em className="block">you wish existed</em>
-          </HomeHeroHeading>
-          <Lead className="mx-auto mt-5 w-full max-w-[740px] px-[5%] text-left sm:text-center sm:text-balance">
-            {description}
-          </Lead>
-          <div
+      <section className="society-hero" aria-labelledby="home-title">
+        <div className="society-hero-background" aria-hidden="true">
+          <Image src="/assets/emerald-marketplace.webp" alt="" fill sizes="max(100vw, 178lvh)" preload />
+        </div>
+        <div className="society-copy">
+          <h1 id="home-title">A society in the making.</h1>
+          <Lead>{description}</Lead>
+          {/* <div
             id="sdk-quickstart"
             className="mt-6 flex scroll-mt-24 flex-col items-start gap-5 px-[5%] sm:items-center"
           >
             <HeroCommandTabs />
-          </div>
-          <AgentHeroIllustration />
-        </section>
-      </div>
+          </div> */}
+          {/* <AgentHeroIllustration /> */}
+        </div>
+        <SocietyHeroCards />
+        <SocietyHeroFeatures />
+      </section>
       <ProactiveRuntime />
-      <ProactiveCallout />
+      {/* <ProactiveCallout /> */}
       <ZonosStack />
       <IntegrationsSection />
       <GetStartedCta />

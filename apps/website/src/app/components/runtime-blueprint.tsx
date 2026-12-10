@@ -1,3 +1,4 @@
+import { siteBrand } from "@zonos/site-content/brand";
 import { ProactivityPrinciples } from "./proactivity-principles";
 import { SectionHeading } from "./section-heading";
 
@@ -11,7 +12,7 @@ export function RuntimeBlueprint() {
         eyebrow="THE BLUEPRINT"
         id="initiative-title"
         title="Agents with a nervous system"
-        description="Zonos agents stay connected to what’s happening, use your goals to decide what matters, and pick up where they left off."
+        description={`${siteBrand.name} agents stay connected to what’s happening, use your goals to decide what matters, and pick up where they left off.`}
       />
       <div className="w-[min(100%,1080px)]">
         <ProactivityPrinciples />

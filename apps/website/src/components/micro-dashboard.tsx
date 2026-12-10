@@ -1,5 +1,6 @@
 "use client";
 
+import { siteBrand } from "@zonos/site-content/brand";
 import "@/app/components/illustrations.css";
 import { GitHubDark, ResendDark, Slack } from "@ridemountainpig/svgl-react";
 import {
@@ -134,7 +135,7 @@ export function MicroDashboard() {
         data-stage={stage}
         data-motion={!reducedMotion}
         role="img"
-        aria-label="A Zonos Cloud agent workspace. An independent agent has connected accounts, a scoped wallet, a cloud sandbox, and a running cloud environment. It creates a service account and funds its cloud sandbox."
+        aria-label={`A ${siteBrand.name} Cloud agent workspace. An independent agent has connected accounts, a scoped wallet, a cloud sandbox, and a running cloud environment. It creates a service account and funds its cloud sandbox.`}
       >
         <div className="activity-hero-activity z-2 agent-profile-window">
           <div className="activity-hero-activity-header flex justify-between items-center agent-profile-chrome">
@@ -274,7 +275,7 @@ export function MicroDashboard() {
                     </span>
                     <div className="agent-profile-account-text grid gap-[3px] min-w-[0]">
                       <strong>GitHub</strong>
-                      <span>zonos · Organization</span>
+                      <span>{siteBrand.name} · Organization</span>
                     </div>
                     <span className="agent-profile-account-state inline-flex items-center gap-[5px] ml-auto text-[9px] whitespace-nowrap">
                       <IconDots className="agent-profile-account-menu" />
@@ -286,7 +287,7 @@ export function MicroDashboard() {
                     </span>
                     <div className="agent-profile-account-text grid gap-[3px] min-w-[0]">
                       <strong>Slack</strong>
-                      <span>Zonos · Workspace</span>
+                      <span>{siteBrand.name} · Workspace</span>
                     </div>
                     <span className="agent-profile-account-state inline-flex items-center gap-[5px] ml-auto text-[9px] whitespace-nowrap">
                       <IconDots className="agent-profile-account-menu" />

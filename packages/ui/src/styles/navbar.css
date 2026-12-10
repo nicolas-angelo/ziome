@@ -489,6 +489,9 @@
   background: linear-gradient(#98ebcd, #79debb 48%, #61c9a5);
   box-shadow: inset 0 1px #ffffff66, 0 1px 2px #0004;
 }
+.nav-account-actions .nav-access::before {
+  inset: 2px;
+}
 .nav-access:active::before,
 .account-submit:active::before {
   translate: 0 1px;
@@ -612,9 +615,13 @@
   font-size: var(--navbar-brand-size); font-weight: 650; letter-spacing: -1.5px;
 }
 .site-nav .brand :is(svg, img) { height: 1.16cap; width: auto; flex: none; color: var(--primary); }
+.brand [data-brand-logo] { height: 1.7cap; flex: none; }
 @media (max-width: 640px) {
+  .brand [data-brand-logo] { height: 1.9cap; }
   .site-nav .site-nav-links { display: none; }
 }
+
+.site-nav .brand astro-slot { display: contents; }
 
 .site-nav .navbar-brand-divider {
   height: .86em;

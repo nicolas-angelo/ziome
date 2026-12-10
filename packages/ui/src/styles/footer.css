@@ -1,5 +1,5 @@
 /* The same brand lockup and footer notch are used by both site runtimes. */
-.site-footer-brand :is(astro-slot, .site-footer-emblem) {
+.site-footer-brand astro-slot {
   display: contents;
 }
 
@@ -15,11 +15,9 @@
   text-decoration: none;
 }
 
-.site-footer-brand svg {
-  height: 1.16cap;
-  width: auto;
+.site-footer-brand [data-brand-logo] {
+  height: 1.7cap;
   flex: none;
-  color: var(--primary);
 }
 
 .site-footer-copyright {
@@ -70,6 +68,10 @@
 }
 
 @media (max-width: 640px) {
+  .site-footer-brand [data-brand-logo] {
+    height: 1.9cap;
+  }
+
   .site-footer .site-footer-brand .brand {
     font-size: 25px;
   }

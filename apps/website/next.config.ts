@@ -18,11 +18,14 @@ const nextConfig: NextConfig = {
           }))
         : []),
       ...[
-        "/docs/:path*", "/docs.md", "/docs.mdx", "/blog/:path*", "/blog.md", "/blog.mdx", "/_astro/:path*",
-        "/favicon.svg", "/.well-known/ai-catalog.json", "/.well-known/ard.json",
-        "/.well-known/api-catalog", "/.well-known/agent-skills/:path*",
-        "/agent-readability.json", "/llms.txt", "/llms-full.txt", "/skill.md", "/openapi.json",
-        "/blume-assets/:path*", "/blume-search.json", "/api/docs/:path*", "/og/:path*",
+        // Re-enable the docs and their discovery endpoints when ready to ship.
+        // "/docs/:path*", "/docs.md", "/docs.mdx", "/api/docs/:path*",
+        // "/.well-known/ai-catalog.json", "/.well-known/ard.json",
+        // "/.well-known/api-catalog", "/.well-known/agent-skills/:path*",
+        // "/agent-readability.json", "/llms.txt", "/llms-full.txt", "/skill.md", "/openapi.json",
+        // "/blume-search.json",
+        "/blog/:path*", "/blog.md", "/blog.mdx", "/_astro/:path*",
+        "/favicon.svg", "/blume-assets/:path*", "/og/:path*",
       ].map((source) => ({ source, destination: `${docsOrigin}${source}` })),
     ];
   },

@@ -1,3 +1,4 @@
+import { siteBrand } from "@zonos/site-content/brand";
 import { Swipeable } from "@/components/swipeable";
 
 const pillars = [
@@ -85,7 +86,7 @@ function PillarDrawing({
 export function ProactivityPrinciples() {
   return (
     <div className="proactive-runtime-pillars grid grid-cols-[minmax(0,_1fr)_auto] items-center gap-[12px]">
-      <Swipeable label="How Zonos agents work" itemLabel="step">
+      <Swipeable label={`How ${siteBrand.name} agents work`} itemLabel="step">
         {pillars.map(({ stage, title, description }) => (
           <article key={stage} className="proactive-runtime-pillar min-w-0 snap-start rounded-[18px]">
             <PillarDrawing stage={stage} />

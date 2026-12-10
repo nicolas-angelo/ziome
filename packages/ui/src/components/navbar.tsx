@@ -87,15 +87,17 @@ function LinkGroup({ group, pathname, Link, onNavigate }: {
 }
 
 export function Navigation({
-  pathname, Link = "a", logo, title, homeLabel, items, actions = [],
+  pathname, Link = "a", logo, title, homeLabel, items, actions = [], status, variant,
 }: {
   pathname: string;
   Link?: NavLink;
   logo: ReactNode;
-  title: string;
+  title?: string;
   homeLabel: string;
   items: (Item | Group)[];
   actions?: Item[];
+  status?: ReactNode;
+  variant?: "marketplace";
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [surface, setSurface] = useState<"dark" | "light">("dark");
@@ -193,6 +195,7 @@ export function Navigation({
     };
   }, [open]);
 
+  const hasMenu = items.length > 0 || actions.length > 0 || Boolean(status);
   const links = items.map((item) =>
     "items" in item ? (
       <LinkGroup key={item.label} group={item} pathname={pathname} Link={Link} onNavigate={() => setOpen(false)} />
@@ -202,8 +205,9 @@ export function Navigation({
       </Link>
     ),
   );
-  const accountActions = actions.length > 0 && (
+  const accountActions = (status || actions.length > 0) && (
     <div className="nav-account-actions">
+      {status}
       {actions.map(({ label, href, className }) => (
         <Link
           key={href}
@@ -230,38 +234,45 @@ export function Navigation({
       )}
       <NavbarShell
         ref={headerRef}
+        data-nav-variant={variant}
         data-scrolled={scrolled && !open}
         data-menu-open={open}
         data-nav-theme={open ? "dark" : surface}
         bar={
           <>
             <NavbarBrand Link={Link} href="/" aria-label={homeLabel} logo={logo} title={title} onClick={() => setOpen(false)} />
-            <NavbarToggle
-              ref={toggleRef}
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              aria-controls="mobile-navigation"
-              onClick={() => setOpen((value) => !value)}
-            />
-            <div className="site-nav-links">
-              {links}
-              {accountActions}
-            </div>
+            {hasMenu && (
+              <>
+                <NavbarToggle
+                  ref={toggleRef}
+                  aria-label={open ? "Close menu" : "Open menu"}
+                  aria-expanded={open}
+                  aria-controls="mobile-navigation"
+                  onClick={() => setOpen((value) => !value)}
+                />
+                <div className="site-nav-links">
+                  {links}
+                  {accountActions}
+                </div>
+              </>
+            )}
           </>
         }
       >
-        <div className="mobile-nav-fold" inert={!open}>
-          <div className="mobile-nav-clip">
-            <nav
-              id="mobile-navigation"
-              className="mobile-nav-links"
-              aria-label="Mobile navigation"
-            >
-              {links}
-              {accountActions}
-            </nav>
+        {hasMenu && (
+          <div className="mobile-nav-fold" inert={!open}>
+            <div className="mobile-nav-clip">
+              <nav
+                id="mobile-navigation"
+                className="mobile-nav-links"
+                aria-label="Mobile navigation"
+              >
+                {links}
+                {accountActions}
+              </nav>
+            </div>
           </div>
-        </div>
+        )}
       </NavbarShell>
     </>
   );

@@ -1,6 +1,6 @@
 ---
 title: Hello World
-description: A first post from the Zonos blog.
+description: A first post from the Ziome blog.
 type: blog
 featuredImage: ./image.webp
 category: Announcements

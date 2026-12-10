@@ -1,5 +1,6 @@
 "use client";
 
+import { siteBrand } from "@zonos/site-content/brand";
 import {
   type KeyboardEvent,
   useId,
@@ -11,7 +12,7 @@ import { InlineSnippet } from "@zonos/ui/components/code-snippet";
 import { PromptCopier } from "./prompt-copier";
 
 const quickstartPrompt =
-  "Set up Zonos in this project. Run bunx skills add zonos/zonos, then follow the installed Zonos skill.";
+  `Set up ${siteBrand.name} in this project. Run bunx skills add zonos/zonos, then follow the installed ${siteBrand.name} skill.`;
 
 const audiences = [
   { id: "humans", label: "For humans", command: "zonos init" },

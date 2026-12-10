@@ -1,6 +1,6 @@
 ---
 title: First Entry
-description: An earlier sample post in the Zonos blog.
+description: An earlier sample post in the Ziome blog.
 type: blog
 featuredImage: ./image.webp
 category: Engineering

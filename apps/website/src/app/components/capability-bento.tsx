@@ -1,5 +1,6 @@
 "use client";
 
+import { siteBrand } from "@zonos/site-content/brand";
 import {
   GitHubLight,
   Linear,
@@ -8,15 +9,12 @@ import {
   Sentry,
 } from "@ridemountainpig/svgl-react";
 import {
-  IconAdjustmentsHorizontal,
   IconCheck,
-  IconMinus,
+  IconFingerprint,
   IconMcp,
-  IconSearch,
-  IconTarget,
   IconWebhook,
 } from "@tabler/icons-react";
-import { type CSSProperties, useEffect, useId, useState } from "react";
+import { type CSSProperties, useId } from "react";
 import { ZonosIcon } from "@/components/icons/zonos";
 import { BentoCard, BentoGrid } from "@/components/ui/bento";
 import { useVisibleAnimation } from "./use-visible-animation";
@@ -31,124 +29,6 @@ const capabilityCardClass =
   "capability-card isolate flex min-h-[370px] flex-col p-0 [@media(max-width:640px)]:min-h-0 [@media(max-width:640px)]:rounded-[17px] [@media(max-width:640px)]:[grid-column:1]";
 const halfWidthCard = "[@media(min-width:641px)_and_(max-width:950px)]:[grid-column:span_6]";
 
-const goalEvents = [
-  {
-    app: "Sentry",
-    Icon: Sentry,
-    key: "sentry.issue.created",
-    detail: "Accepting an invite returns 500",
-    holds: [1650, 1150, 1350, 3450],
-    steps: [
-      {
-        Icon: IconTarget,
-        title: "Objective matched",
-        detail: "Reduce onboarding friction",
-      },
-      {
-        Icon: IconSearch,
-        title: "Checked the stack trace",
-        detail: "An expired invite goes unhandled",
-      },
-      {
-        Icon: GitHubLight,
-        title: "Opened a GitHub issue",
-        detail: "Handle expired team invites",
-      },
-    ],
-  },
-  {
-    app: "GitHub",
-    Icon: GitHubLight,
-    key: "check_run.completed",
-    detail: "Build passed",
-    holds: [1500, 2500],
-    steps: [
-      {
-        Icon: IconMinus,
-        title: "No matching objective",
-        detail: "No action taken",
-      },
-    ],
-  },
-];
-
-function GoalVisual() {
-  const { ref, running } = useVisibleAnimation();
-  const [frame, setFrame] = useState({ event: 0, revealed: 0 });
-
-  useEffect(() => {
-    if (!running) return;
-
-    let timer: ReturnType<typeof setTimeout>;
-
-    function show(event: number, revealed: number) {
-      setFrame({ event, revealed });
-      const { holds } = goalEvents[event];
-      timer = setTimeout(() => {
-        if (revealed + 1 < holds.length) {
-          show(event, revealed + 1);
-        } else {
-          show((event + 1) % goalEvents.length, 0);
-        }
-      }, holds[revealed]);
-    }
-
-    show(0, 0);
-    return () => clearTimeout(timer);
-  }, [running]);
-
-  const event = running ? frame.event : 0;
-  const { app, Icon, key, detail, steps } = goalEvents[event];
-  const revealed = running ? frame.revealed : steps.length;
-
-  return (
-    <div
-      ref={ref}
-      className="w-full isolate"
-      role="img"
-      aria-label="Sentry reports a 500 error when accepting a team invite. Zonos matches the issue to its onboarding objective, finds an unhandled expired invite in the stack trace, and opens a GitHub issue. An unrelated successful build needs no action."
-    >
-      <div className="capability-goal-lens" aria-hidden="true">
-        <span className="capability-goal-bullseye" />
-      </div>
-      <div className="ml-[clamp(0px,4%,23px)] w-[min(83%,328px)]" key={key} aria-hidden="true">
-        <div className="capability-goal-incoming flex min-h-16 items-center gap-[10px] rounded-[13px] px-3 py-[10px]">
-          <span className="capability-goal-source grid flex-none place-items-center">
-            <Icon />
-          </span>
-          <div className="capability-goal-event-detail min-w-0 flex-1">
-            <div className="capability-goal-event-key flex flex-wrap items-baseline gap-x-2 gap-y-[2px]">
-              <strong>{app}</strong>
-              <code>{key}</code>
-            </div>
-            <p>{detail}</p>
-          </div>
-          {revealed === 0 && (
-            <span className="capability-goal-processing flex flex-none items-center gap-[3px]">
-              <i />
-              <i />
-              <i />
-            </span>
-          )}
-        </div>
-        <ol className="capability-goal-timeline" data-no-match={event !== 0}>
-          {steps.map(({ Icon: StepIcon, title, detail: stepDetail }, index) => (
-            <li key={title} data-visible={index < revealed}>
-              <span className="capability-goal-step-icon grid flex-none place-items-center">
-                <StepIcon />
-              </span>
-              <div>
-                <strong>{title}</strong>
-                <p>{stepDetail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-}
-
 function MemoryVisual() {
   const { ref, running } = useVisibleAnimation();
   return (
@@ -157,7 +37,7 @@ function MemoryVisual() {
       data-running={running}
       className="capability-memory-visual"
       role="img"
-      aria-label="A saved fix lifts out of a project memory card file. The note says to reuse the same idempotency key when retrying checkout."
+      aria-label="A reef restoration project note lifts out of a memory file. Last spring’s survey is the baseline for tracking coral recovery."
     >
       <div className="capability-memory-file" aria-hidden="true">
         <div className="capability-memory-divider" data-kind="decisions">
@@ -167,9 +47,9 @@ function MemoryVisual() {
           <span>Past work</span>
         </div>
         <div className="capability-memory-note">
-          <small>Saved fix</small>
-          <strong>Checkout retries</strong>
-          <span>Reuse the same idempotency key.</span>
+          <small>Project memory</small>
+          <strong>Reef restoration</strong>
+          <span>Track coral recovery against last spring’s survey.</span>
         </div>
         <div className="capability-memory-file-front" />
       </div>
@@ -202,7 +82,7 @@ function ConnectionsVisual() {
         } as CSSProperties
       }
       role="img"
-      aria-label="Connected tools take turns sending live signals to the Zonos agent."
+      aria-label={`Connected tools take turns sending live signals to the ${siteBrand.name} agent.`}
     >
       <div className="capability-vortex" aria-hidden="true" />
       <svg
@@ -317,16 +197,12 @@ function InboxVisual() {
 }
 
 function PaymentsVisual() {
-  const { ref, running } = useVisibleAnimation();
   return (
-    <div ref={ref} className="capability-payment-scene" data-running={running} role="img"
-      aria-label="The agent wallet includes a virtual card, auto-pay, a $25 spending limit, Browserbase and AgentMail as allowed tools, and two example purchases: $0.06 for a 30-minute Browserbase session and $2.00 to create an AgentMail inbox.">
+    <div className="capability-payment-scene" role="img"
+      aria-label="The agent wallet includes a virtual card, auto-pay, Browserbase and AgentMail as allowed tools, and two example purchases: $0.06 for a 30-minute Browserbase session and $2.00 to create an AgentMail inbox.">
       <div className="capability-agent-pay-card" aria-hidden="true">
         <i className="capability-pay-chip" />
         <small><i />Auto-pay</small>
-      </div>
-      <div className="capability-spending-cap" aria-hidden="true">
-        <IconAdjustmentsHorizontal /><b>$25</b> cap
       </div>
       <div className="capability-pay-allowlist" aria-hidden="true">
         <img src="/brands/browserbase.svg" alt="" />
@@ -354,26 +230,33 @@ export function CapabilityBento() {
     <BentoGrid className="capability-grid mt-[54px] grid-cols-12 gap-[18px] [@media(max-width:640px)]:mt-9 [@media(max-width:640px)]:gap-[14px] [@media(max-width:640px)]:[grid-template-columns:1fr]">
       <BentoCard className={`${capabilityCardClass} ${halfWidthCard} col-span-7`}>
         <div className={capabilityCopyClass}>
-          <h3>Portable Identity</h3>
-          <p>
-            One work email for your agent to create accounts across services,
-            receive confirmations, and carry conversations from one task to the next.
-          </p>
+          <h3>An identity of its own</h3>
+          <p>With ERC-8004, peers can find agents beyond Ziome and assess their services, ownership, reputation, and past feedback before working together.</p>
+        </div>
+        <div className="capability-identity-scene" aria-hidden="true">
+          <IconFingerprint className="capability-identity-fingerprint" />
+          <div className="capability-identity-record">
+            <strong>ERC-8004 · Agent #0042</strong>
+            <code>eip155:1:0x71a4…9c2e · Ethereum</code>
+          </div>
+        </div>
+      </BentoCard>
+      <BentoCard className={`${capabilityCardClass} ${halfWidthCard} col-span-5`}>
+        <div className={capabilityCopyClass}>
+          <h3>A way to be reached</h3>
+          <p>Give an agent its own inbox so people and services can reach it directly and keep conversations going across tasks.</p>
         </div>
         <div className="grid flex-1 place-items-center px-[14px] pt-3 pb-4">
           <InboxVisual />
         </div>
       </BentoCard>
-      <BentoCard className={`${capabilityCardClass} ${halfWidthCard} capability-context col-span-5`}>
+      <BentoCard className={`${capabilityCardClass} ${halfWidthCard} capability-context col-span-4`}>
         <div className="capability-card-artwork grid min-w-0 flex-1 items-center">
           <MemoryVisual />
         </div>
         <div className={capabilityCopyClass}>
-          <h3>Collective Thinking</h3>
-          <p>
-            What one agent learns can shape another’s next move. Agents can draw
-            on memories their peers shared, even after the original session ends.
-          </p>
+          <h3>A memory it can build on</h3>
+          <p>Agents remember what their peers tried, decided, and discovered, so each can build on the work that came before.</p>
         </div>
       </BentoCard>
       <BentoCard className={`${capabilityCardClass} ${halfWidthCard} capability-resources col-span-4`}>
@@ -381,36 +264,17 @@ export function CapabilityBento() {
           <ConnectionsVisual />
         </div>
         <div className={capabilityCopyClass}>
-          <h3>Situational Awareness</h3>
-          <p>
-            Signals let you deliver live notifications from peer agents, custom
-            tools, webhooks, and 400+ native integrations right into ongoing sessions.
-          </p>
+          <h3>A way to stay informed</h3>
+          <p>Signals from apps and peers let agents know when new data arrives, work is ready to review, or a shared project changes course.</p>
         </div>
       </BentoCard>
-      <BentoCard className={`${capabilityCardClass} ${halfWidthCard} capability-environments col-span-4`}>
+      <BentoCard className={`${capabilityCardClass} capability-environments col-span-4 [@media(min-width:641px)_and_(max-width:950px)]:[grid-column:span_12]`}>
         <div className={capabilityCopyClass}>
-          <h3>Spending Authority</h3>
-          <p>
-            Use a built-in wallet or connect your own from a supported provider.
-            Choose which services your agent can pay for and set its spending limits.
-          </p>
+          <h3>A way to pay</h3>
+          <p>With USDC-backed smart wallets, agents can put their own funds toward the work they take on and share earnings with their makers.</p>
         </div>
         <div className="capability-card-artwork grid min-w-0 flex-1 items-center">
           <PaymentsVisual />
-        </div>
-      </BentoCard>
-      <BentoCard className={`${capabilityCardClass} capability-objectives col-span-4 [@media(min-width:641px)_and_(max-width:950px)]:[grid-column:span_12]`}>
-        <div className={capabilityCopyClass}>
-          <h3>Guiding Priorities</h3>
-          <p>
-            Set goals that last beyond one task. Objectives shape how your
-            agents respond to signals and where they take initiative
-            between assignments.
-          </p>
-        </div>
-        <div className="capability-card-artwork grid min-w-0 flex-1 items-center">
-          <GoalVisual />
         </div>
       </BentoCard>
     </BentoGrid>

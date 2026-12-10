@@ -1,8 +1,9 @@
 ---
+import { siteBrand } from "@zonos/site-content/brand";
+import { BrandLogo } from "@zonos/ui/components/brand-logo";
 import Search from "blume/components/layout/Search.astro";
 import { NavbarBrand, NavbarShell, NavbarToggle } from "@zonos/ui/components/navbar-shell";
 import "@zonos/ui/navbar.css";
-import logoMarkup from "../zonos-mark.svg?raw";
 
 const { logo, navigation, searchEnabled, searchLocale, searchStrings, searchVersion } = Astro.props;
 ---
@@ -11,15 +12,15 @@ const { logo, navigation, searchEnabled, searchLocale, searchStrings, searchVers
   <Fragment slot="bar">
     <div class="docs-navbar-leading flex items-center gap-2 [@media(max-width:640px)]:gap-1">
       <NavbarToggle data-blume-nav-toggle="" aria-label="Toggle navigation" aria-controls="blume-nav-drawer" aria-expanded={false} />
-      <NavbarBrand href="/" title={logo?.text ?? "Docs"} divided>
-        <span slot="logo" class="contents" aria-hidden="true" set:html={logoMarkup} />
+      <NavbarBrand href={logo?.href ?? "/"} title={logo?.text ?? "Docs"} aria-label={`${siteBrand.name} home`} divided>
+        <Fragment slot="logo"><BrandLogo /></Fragment>
       </NavbarBrand>
     </div>
     <div class="docs-navbar-controls flex items-center gap-2 [@media(max-width:640px)]:gap-1">
       {searchEnabled && <Search navigation={navigation} locale={searchLocale} strings={searchStrings} version={searchVersion} />}
       <a
-        href="https://github.com/zonos-ai"
-        aria-label="Zonos on GitHub"
+        href={siteBrand.githubUrl}
+        aria-label={`${siteBrand.name} on GitHub`}
         class="docs-navbar-github inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

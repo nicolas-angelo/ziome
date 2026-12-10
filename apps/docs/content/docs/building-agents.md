@@ -29,7 +29,7 @@ export const registry = createRegistry({ assistant });
 
 ## Give the agent a model
 
-For work that needs a model, connect a provider to your Zonos Cloud account. This example uses a Codex connection. Choose a model available to your connection and set it as `connection/model` in `agents.ts`.
+For work that needs a model, connect a provider to your Ziome Cloud account. This example uses a Codex connection. Choose a model available to your connection and set it as `connection/model` in `agents.ts`.
 
 ```sh
 zonos providers connect codex
@@ -62,8 +62,8 @@ import { createClient } from "@zonos/agents";
 import type { registry } from "./agents";
 import deployment from "./deployment.json";
 
-const zonos = createClient<typeof registry>(deployment);
-const support = await zonos.agents.get("support");
+const client = createClient<typeof registry>(deployment);
+const support = await client.agents.get("support");
 const ticket = await support.sessions.create();
 await ticket.send("A customer reports duplicate receipts for one order.");
 

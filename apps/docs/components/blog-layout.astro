@@ -1,4 +1,5 @@
 ---
+import { siteBrand } from "@zonos/site-content/brand";
 import data from "blume:data";
 import "blume:theme";
 import Favicon from "blume/components/layout/Favicon.astro";
@@ -24,10 +25,10 @@ const image = new URL(Astro.props.shareImage ?? `/og${href}.png`, origin).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Zonos</title>
+    <title>{title} · {siteBrand.name}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title="Zonos Blog" href="/blog/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${siteBrand.name} Blog`} href="/blog/rss.xml" />
     <link rel="alternate" type="text/markdown" href={`${href}.md`} />
     <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:title" content={title} />

@@ -1,13 +1,13 @@
 ---
 title: Quickstart
-description: Deploy a starter agent to Zonos Cloud and send it a message from TypeScript.
+description: Deploy a starter agent to Ziome Cloud and send it a message from TypeScript.
 ---
 
 Deploy an agent that echoes your message. You’ll go from a new project to a running agent and a session you can reopen.
 
-Before you start, make sure you can sign in to Zonos Cloud.
+Before you start, make sure you can sign in to Ziome Cloud.
 
-## Install the Zonos CLI
+## Install the Ziome CLI
 
 Use your preferred package manager.
 
@@ -41,7 +41,7 @@ cd my-agent
 
 The starter defines `assistant` in `agents.ts`. The project’s `.zonos.json` points the CLI at that registry file.
 
-## Connect to Zonos Cloud
+## Connect to Ziome Cloud
 
 Sign in from the terminal and finish authorization in your browser.
 
@@ -80,11 +80,11 @@ import { createClient } from "@zonos/agents";
 import type { registry } from "./agents";
 import deployment from "./deployment.json";
 
-const zonos = createClient<typeof registry>(deployment);
-const assistant = await zonos.agents.get("assistant");
+const client = createClient<typeof registry>(deployment);
+const assistant = await client.agents.get("assistant");
 const session = await assistant.sessions.create();
 
-const reply = await session.send("Hello, Zonos");
+const reply = await session.send("Hello, Ziome");
 console.log(reply.text);
 ```
 
@@ -94,7 +94,7 @@ console.log(reply.text);
   configuration={{ type: "package-managers", command: "tsx client.ts" }}
 />
 
-The agent replies with `Received: Hello, Zonos`.
+The agent replies with `Received: Hello, Ziome`.
 
 ## Inspect the agent
 
