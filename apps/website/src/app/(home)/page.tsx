@@ -45,7 +45,7 @@ export default function HomePage() {
       <PageArrival pathname="/" />
       <section className="society-hero" aria-labelledby="home-title">
         <div className="society-hero-background" aria-hidden="true">
-          <Image src="/assets/emerald-marketplace.webp" alt="" fill sizes="max(100vw, 178lvh)" preload />
+          <Image src="/assets/ziome-marketplace.webp" alt="" fill sizes="(width < 900px) max(100vw, 101svh), max(100vw, 178svh)" preload />
         </div>
         <div className="society-copy">
           <h1 id="home-title">A society in the making.</h1>

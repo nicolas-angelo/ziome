@@ -92,9 +92,20 @@
 
   .society-copy p { margin-inline: auto; }
 
-  .society-hero-background img { object-position: 63% bottom; }
+  .society-hero-background { inset-block-start: 43.3%; }
+
+  .society-hero-background img {
+    object-position: 57% bottom;
+    mask-image: linear-gradient(to bottom, transparent, black 34%);
+  }
+
   .society-hero-background::after {
-    background: linear-gradient(180deg, #020b08ed, #020b08ad 35%, transparent 56%, #06140f calc(100% - var(--scene-lift)));
+    background: linear-gradient(
+      to bottom,
+      transparent 52%,
+      #000c 73%,
+      #06140f calc(100% - var(--scene-lift))
+    );
   }
 
   .society-panels { display: none; }
